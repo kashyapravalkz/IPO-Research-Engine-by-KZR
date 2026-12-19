@@ -602,31 +602,32 @@ def _free_port(start: int) -> int:
     raise SystemExit("No free port found between %d and %d" % (start, start + 29))
 
 
-def make_server(port: int = 8501) -> ThreadingHTTPServer:
-    return ThreadingHTTPServer(("127.0.0.1", _free_port(port)), Handler)
+def make_server(port: int = 8501, host: str = "127.0.0.1") -> ThreadingHTTPServer:
+    actual_port = _free_port(port) if host == "127.0.0.1" else port
+    return ThreadingHTTPServer((host, actual_port), Handler)
 
 
 def main(argv: list[str] | None = None) -> None:
+    import os
+    env_port = os.environ.get("PORT")
     ap = argparse.ArgumentParser(description="Local IPO Model Research Score web app")
-    ap.add_argument("--port", type=int, default=8501)
-    ap.add_argument("--no-browser", action="store_true")
+    ap.add_argument("--host", default="0.0.0.0" if env_port else "127.0.0.1")
+    ap.add_argument("--port", type=int, default=int(env_port) if env_port else 8501)
+    ap.add_argument("--no-browser", action="store_true", default=bool(env_port))
     ap.add_argument("--no-enricher", action="store_true", help="do not fetch NSE in the background")
-    args, _unknown = ap.parse_known_args(argv)  # Spyder may pass extra arguments
-    estimator()  # load history once so the first request is fast
-    old = other_instance(args.port)
-    if old is not None:
-        print("=" * 78)
-        print(f"WARNING: another copy of this app ({old}) is already running at http://127.0.0.1:{args.port}")
-        print("         That tab shows the OLD code. Close the other Python / Spyder / Streamlit window,")
-        print("         or use the new address printed below.")
-        print("=" * 78)
-    httpd = make_server(args.port)
+    args, _unknown = ap.parse_known_args(argv)
+    estimator()
+    if args.host == "127.0.0.1":
+        old = other_instance(args.port)
+        if old is not None:
+            print("=" * 78)
+            print(f"WARNING: another copy of this app ({old}) is already running at http://127.0.0.1:{args.port}")
+            print("=" * 78)
+    httpd = make_server(args.port, args.host)
     if not args.no_enricher:
         threading.Thread(target=_enricher_loop, daemon=True, name="enricher").start()
-    url = f"http://127.0.0.1:{httpd.server_address[1]}"
+    url = f"http://{args.host}:{httpd.server_address[1]}"
     print(f"IPO Model Research Score {MODEL_VERSION} is running at {url}")
-    print(f"Code: {Path(__file__).resolve()}")
-    print("Press Ctrl+C (or Spyder's stop button) to stop.")
     if not args.no_browser:
         threading.Timer(0.8, lambda: webbrowser.open(url)).start()
     try:

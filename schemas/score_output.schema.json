@@ -1,0 +1,286 @@
+{
+  "$defs": {
+    "Mode": {
+      "enum": [
+        "DEFAULT",
+        "SNIPER"
+      ],
+      "title": "Mode",
+      "type": "string"
+    },
+    "PillarResult": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "points": {
+          "title": "Points",
+          "type": "number"
+        },
+        "max_points": {
+          "title": "Max Points",
+          "type": "number"
+        },
+        "available": {
+          "title": "Available",
+          "type": "boolean"
+        },
+        "counted_in_total": {
+          "default": true,
+          "title": "Counted In Total",
+          "type": "boolean"
+        },
+        "components": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "title": "Components",
+          "type": "object"
+        },
+        "metrics": {
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "title": "Metrics",
+          "type": "object"
+        },
+        "flags": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Flags",
+          "type": "array"
+        }
+      },
+      "required": [
+        "name",
+        "points",
+        "max_points",
+        "available"
+      ],
+      "title": "PillarResult",
+      "type": "object"
+    },
+    "SnapshotType": {
+      "enum": [
+        "PRELIM",
+        "FINAL_D3_1515"
+      ],
+      "title": "SnapshotType",
+      "type": "string"
+    },
+    "Verdict": {
+      "enum": [
+        "HIGH_CONFIDENCE_APPLY",
+        "NEUTRAL_SKIP",
+        "AVOID"
+      ],
+      "title": "Verdict",
+      "type": "string"
+    },
+    "VetoHit": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "title": "Code",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "detail": {
+          "title": "Detail",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "name",
+        "detail"
+      ],
+      "title": "VetoHit",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "model_version": {
+      "title": "Model Version",
+      "type": "string"
+    },
+    "label": {
+      "title": "Label",
+      "type": "string"
+    },
+    "ipo_id": {
+      "title": "Ipo Id",
+      "type": "string"
+    },
+    "company": {
+      "title": "Company",
+      "type": "string"
+    },
+    "segment": {
+      "const": "MAINBOARD",
+      "title": "Segment",
+      "type": "string"
+    },
+    "mode": {
+      "$ref": "#/$defs/Mode"
+    },
+    "snapshot_type": {
+      "$ref": "#/$defs/SnapshotType"
+    },
+    "decision_at": {
+      "format": "date-time",
+      "title": "Decision At",
+      "type": "string"
+    },
+    "data_age_min": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Data Age Min"
+    },
+    "pillars": {
+      "additionalProperties": {
+        "$ref": "#/$defs/PillarResult"
+      },
+      "title": "Pillars",
+      "type": "object"
+    },
+    "divergence_penalty": {
+      "title": "Divergence Penalty",
+      "type": "number"
+    },
+    "total_score": {
+      "title": "Total Score",
+      "type": "number"
+    },
+    "regime": {
+      "enum": [
+        "GREEN",
+        "AMBER",
+        "RED",
+        "UNKNOWN"
+      ],
+      "title": "Regime",
+      "type": "string"
+    },
+    "vetoes": {
+      "items": {
+        "$ref": "#/$defs/VetoHit"
+      },
+      "title": "Vetoes",
+      "type": "array"
+    },
+    "vetoes_unevaluable": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Vetoes Unevaluable",
+      "type": "array"
+    },
+    "gates_failed": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Gates Failed",
+      "type": "array"
+    },
+    "verdict": {
+      "$ref": "#/$defs/Verdict"
+    },
+    "explanations": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Explanations",
+      "type": "array"
+    },
+    "flags": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Flags",
+      "type": "array"
+    },
+    "evidence": {
+      "additionalProperties": {
+        "type": "integer"
+      },
+      "title": "Evidence",
+      "type": "object"
+    },
+    "config_hash": {
+      "title": "Config Hash",
+      "type": "string"
+    },
+    "input_hash": {
+      "title": "Input Hash",
+      "type": "string"
+    },
+    "sha256_hash": {
+      "title": "Sha256 Hash",
+      "type": "string"
+    },
+    "disclaimer": {
+      "title": "Disclaimer",
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema_version",
+    "model_version",
+    "label",
+    "ipo_id",
+    "company",
+    "segment",
+    "mode",
+    "snapshot_type",
+    "decision_at",
+    "data_age_min",
+    "pillars",
+    "divergence_penalty",
+    "total_score",
+    "regime",
+    "vetoes",
+    "vetoes_unevaluable",
+    "gates_failed",
+    "verdict",
+    "explanations",
+    "flags",
+    "evidence",
+    "config_hash",
+    "input_hash",
+    "sha256_hash",
+    "disclaimer"
+  ],
+  "title": "ScoreResult",
+  "type": "object"
+}

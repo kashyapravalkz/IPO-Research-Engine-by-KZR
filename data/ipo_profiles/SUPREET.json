@@ -1,0 +1,386 @@
+{
+  "symbol": "SUPREET",
+  "company": "Supreet Chemicals Limited",
+  "auto": {
+    "documents_status": {
+      "anchor": {
+        "url": "https://nsearchives.nseindia.com/content/ipo/PREANCHOR_PARAMETERS_SUPREET.zip",
+        "ok": false,
+        "entries": 0,
+        "note": "no allottee rows matched shares x price",
+        "at": "2026-12-18T19:45:22+05:30"
+      },
+      "rhp": {
+        "url": "https://nsearchives.nseindia.com/content/ipo/RHP_SUPREET.zip",
+        "via": "NSE",
+        "ok": true,
+        "fields": {
+          "document": "OK",
+          "issue_structure": "OK",
+          "peers": "OK",
+          "eps": "OK",
+          "financials": "OK",
+          "market_cap": "SECTION_NOT_FOUND",
+          "anchor": "ROW_NOT_FOUND"
+        },
+        "problems": [
+          {
+            "field": "issue_structure",
+            "code": "OK",
+            "detail": "from NSE's issue page (RHP cover amounts not found)"
+          },
+          {
+            "field": "peers",
+            "code": "OK",
+            "detail": "7 peers, P/E column by SEBI column order"
+          },
+          {
+            "field": "eps",
+            "code": "OK",
+            "detail": "from the restated summary's Basic EPS row"
+          },
+          {
+            "field": "financials",
+            "code": "UNIT_INFERRED",
+            "detail": "million"
+          },
+          {
+            "field": "financials",
+            "code": "OK",
+            "detail": "3 year(s), unspecified, unit inferred"
+          },
+          {
+            "field": "market_cap",
+            "code": "SECTION_NOT_FOUND",
+            "detail": "no 'market capitalisation at the upper end' sentence"
+          },
+          {
+            "field": "anchor",
+            "code": "ROW_NOT_FOUND",
+            "detail": "no allottee rows matched shares x price"
+          }
+        ],
+        "parsed": [
+          "eps",
+          "financials",
+          "issue_structure",
+          "peers"
+        ],
+        "reason": "Partly read. Market cap: section not found (no 'market capitalisation at the upper end' sentence); Anchor: row not found (no allottee rows matched shares x price).",
+        "note": "Partly read. Market cap: section not found (no 'market capitalisation at the upper end' sentence); Anchor: row not found (no allottee rows matched shares x price).",
+        "attempts": [
+          {
+            "url": "https://nsearchives.nseindia.com/content/ipo/RHP_SUPREET.zip",
+            "result": "ok"
+          }
+        ],
+        "text": {
+          "pages_read": 120,
+          "chars": 511307,
+          "ocr": false,
+          "bytes": 7072203
+        },
+        "at": "2026-12-18T19:45:22+05:30"
+      }
+    },
+    "rhp_url": "https://nsearchives.nseindia.com/content/ipo/RHP_SUPREET.zip",
+    "fresh_cr": 400.0,
+    "ofs_cr": 0.0,
+    "issue_size_cr": 400.0,
+    "lot_size": 105,
+    "price_low": 134.0,
+    "price_high": 142.0,
+    "open_date": "2026-12-22",
+    "close_date": "2026-12-24",
+    "status": "UPCOMING",
+    "documents": [
+      {
+        "title": "Ratios / Basis of Issue Price",
+        "url": "https://nsearchives.nseindia.com/content/ipo/RATIOS_SUPREET.zip"
+      },
+      {
+        "title": "Red Herring Prospectus",
+        "url": "https://nsearchives.nseindia.com/content/ipo/RHP_SUPREET.zip"
+      },
+      {
+        "title": "Bidding Centers",
+        "url": "https://nsearchives.nseindia.com/content/ipo/BIDDING_CENTERS_SUPREET.zip"
+      },
+      {
+        "title": "Sample Application Forms",
+        "url": "https://nsearchives.nseindia.com/content/ipo/FORMS_SUPREET.zip"
+      },
+      {
+        "title": "Security Parameters (Pre Anchor)",
+        "url": "https://nsearchives.nseindia.com/content/ipo/PREANCHOR_PARAMETERS_SUPREET.zip"
+      },
+      {
+        "title": "Processing of ASBA Applications",
+        "url": "https://archives.nseindia.com/content/circulars/IPO53197.pdf"
+      }
+    ],
+    "fetched_at": "2026-12-19T18:58:10+05:30"
+  },
+  "updated_at": "2026-12-19T18:58:10+05:30",
+  "rhp": {
+    "fundamentals": {
+      "years": [
+        {
+          "label": "FY24",
+          "revenue_cr": 239.756,
+          "ebitda_cr": null,
+          "pat_cr": 25.594,
+          "cfo_cr": null
+        },
+        {
+          "label": "FY25",
+          "revenue_cr": 362.547,
+          "ebitda_cr": null,
+          "pat_cr": 51.918,
+          "cfo_cr": null
+        },
+        {
+          "label": "FY26",
+          "revenue_cr": 407.29,
+          "ebitda_cr": null,
+          "pat_cr": 58.222,
+          "cfo_cr": null
+        }
+      ],
+      "stub_period": null,
+      "net_worth_pre_cr": null,
+      "total_debt_pre_cr": null,
+      "cash_pre_cr": null,
+      "total_assets_cr": null,
+      "capex_cr": null,
+      "working_capital_cr": null,
+      "debt_repayment_cr": null,
+      "gcp_cr": null,
+      "unidentified_acquisitions_cr": null,
+      "promoter_post_pct": null,
+      "no_identifiable_promoter": false,
+      "waca_18m_inr": null,
+      "waca_not_applicable": false,
+      "litigation_contingent_cr": null,
+      "rpt_pct_revenue": null,
+      "auditor_qualification": false,
+      "auditor_resigned_24m": false,
+      "enforcement_action": false,
+      "wilful_defaulter": false,
+      "citations": {}
+    },
+    "valuation": {
+      "peers": [
+        {
+          "name": "Deepak Nitrite Ltd Consolidated",
+          "pe": 9.81,
+          "ev_ebitda": null,
+          "pb": null,
+          "roe_pct": null,
+          "ev_sales": null,
+          "ltp": null,
+          "eps": null,
+          "bvps": null,
+          "source_page": null
+        },
+        {
+          "name": "Aarti Industries Ltd Consolidated",
+          "pe": 7.25,
+          "ev_ebitda": null,
+          "pb": null,
+          "roe_pct": null,
+          "ev_sales": null,
+          "ltp": null,
+          "eps": null,
+          "bvps": null,
+          "source_page": null
+        },
+        {
+          "name": "Atul Ltd Consolidated",
+          "pe": 11.47,
+          "ev_ebitda": null,
+          "pb": null,
+          "roe_pct": null,
+          "ev_sales": null,
+          "ltp": null,
+          "eps": null,
+          "bvps": null,
+          "source_page": null
+        },
+        {
+          "name": "Balaji Amines Ltd Consolidated",
+          "pe": 8.75,
+          "ev_ebitda": null,
+          "pb": null,
+          "roe_pct": null,
+          "ev_sales": null,
+          "ltp": null,
+          "eps": null,
+          "bvps": null,
+          "source_page": null
+        },
+        {
+          "name": "Alkyl Amines Chemicals Ltd Consolidated",
+          "pe": 12.26,
+          "ev_ebitda": null,
+          "pb": null,
+          "roe_pct": null,
+          "ev_sales": null,
+          "ltp": null,
+          "eps": null,
+          "bvps": null,
+          "source_page": null
+        },
+        {
+          "name": "Neogen Chemicals Ltd Consolidated",
+          "pe": 3.58,
+          "ev_ebitda": null,
+          "pb": null,
+          "roe_pct": null,
+          "ev_sales": null,
+          "ltp": null,
+          "eps": null,
+          "bvps": null,
+          "source_page": null
+        },
+        {
+          "name": "Rossari Biotech Ltd Consolidated",
+          "pe": 11.85,
+          "ev_ebitda": null,
+          "pb": null,
+          "roe_pct": null,
+          "ev_sales": null,
+          "ltp": null,
+          "eps": null,
+          "bvps": null,
+          "source_page": null
+        }
+      ],
+      "peer_table_page": null
+    },
+    "source": "auto_parser",
+    "saved_at": "2026-12-18T19:45:22+05:30"
+  },
+  "rhp_summary": {
+    "issue": {
+      "fresh_cr": 400.0,
+      "ofs_cr": 0.0,
+      "total_cr": 400.0,
+      "source": "NSE issue page",
+      "fresh_pct": 100.0
+    },
+    "financials": [
+      {
+        "year": "FY24",
+        "revenue_cr": 239.756,
+        "ebitda_cr": null,
+        "pat_cr": 25.594
+      },
+      {
+        "year": "FY25",
+        "revenue_cr": 362.547,
+        "ebitda_cr": null,
+        "pat_cr": 51.918
+      },
+      {
+        "year": "FY26",
+        "revenue_cr": 407.29,
+        "ebitda_cr": null,
+        "pat_cr": 58.222
+      }
+    ],
+    "financials_parsed": [
+      {
+        "year": "FY24",
+        "revenue_cr": 239.756,
+        "ebitda_cr": null,
+        "pat_cr": 25.594,
+        "eps": 4.03
+      },
+      {
+        "year": "FY25",
+        "revenue_cr": 362.547,
+        "ebitda_cr": null,
+        "pat_cr": 51.918,
+        "eps": 8.17
+      },
+      {
+        "year": "FY26",
+        "revenue_cr": 407.29,
+        "ebitda_cr": null,
+        "pat_cr": 58.222,
+        "eps": 9.17
+      }
+    ],
+    "eps_basic": 9.17,
+    "eps_year": "FY26",
+    "pe_at_upper_band": 15.49,
+    "pe_stated": null,
+    "peer_pe": [
+      {
+        "name": "Deepak Nitrite Ltd Consolidated",
+        "pe": 9.81
+      },
+      {
+        "name": "Aarti Industries Ltd Consolidated",
+        "pe": 7.25
+      },
+      {
+        "name": "Atul Ltd Consolidated",
+        "pe": 11.47
+      },
+      {
+        "name": "Balaji Amines Ltd Consolidated",
+        "pe": 8.75
+      },
+      {
+        "name": "Alkyl Amines Chemicals Ltd Consolidated",
+        "pe": 12.26
+      },
+      {
+        "name": "Neogen Chemicals Ltd Consolidated",
+        "pe": 3.58
+      },
+      {
+        "name": "Rossari Biotech Ltd Consolidated",
+        "pe": 11.85
+      }
+    ],
+    "peer_median_pe": 9.81,
+    "post_issue_mcap_cr": null,
+    "anchor": null,
+    "checks": [
+      {
+        "check": "NSE fresh + OFS = issue size",
+        "ok": true,
+        "detail": "400.0 + 0.0 vs 400.0"
+      },
+      {
+        "check": "At least one full year of restated results",
+        "ok": true,
+        "detail": "3 year(s)"
+      },
+      {
+        "check": "Revenue is positive in every year",
+        "ok": true,
+        "detail": "revenue of every year"
+      }
+    ],
+    "fields": {
+      "document": "OK",
+      "issue_structure": "OK",
+      "peers": "OK",
+      "eps": "OK",
+      "financials": "OK",
+      "market_cap": "SECTION_NOT_FOUND",
+      "anchor": "ROW_NOT_FOUND"
+    },
+    "reason": "Partly read. Market cap: section not found (no 'market capitalisation at the upper end' sentence); Anchor: row not found (no allottee rows matched shares x price).",
+    "sources": {
+      "anchor": "https://nsearchives.nseindia.com/content/ipo/PREANCHOR_PARAMETERS_SUPREET.zip",
+      "rhp": "https://nsearchives.nseindia.com/content/ipo/RHP_SUPREET.zip"
+    },
+    "engine_source": "auto_parser",
+    "parsed_at": "2026-12-18T19:45:22+05:30"
+  }
+}

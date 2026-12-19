@@ -1,0 +1,160 @@
+{
+  "tiers": [
+    {
+      "code": "STRONG_APPLY",
+      "label": "STRONG APPLY",
+      "from_pct": 20.0,
+      "to_pct": null,
+      "n": 145,
+      "opened_at_or_above_issue": 143,
+      "share": 0.986,
+      "wilson95": [
+        0.951,
+        0.996
+      ],
+      "avg_actual_pct": 45.3,
+      "median_actual_pct": 36.6,
+      "worst_actual_pct": -6.3,
+      "share_gained_10pct_plus": 0.862,
+      "share_lost_5pct_plus": 0.007
+    },
+    {
+      "code": "APPLY_GOOD",
+      "label": "APPLY / GOOD",
+      "from_pct": 10.0,
+      "to_pct": 20.0,
+      "n": 37,
+      "opened_at_or_above_issue": 29,
+      "share": 0.784,
+      "wilson95": [
+        0.628,
+        0.886
+      ],
+      "avg_actual_pct": 13.6,
+      "median_actual_pct": 11.8,
+      "worst_actual_pct": -14.3,
+      "share_gained_10pct_plus": 0.541,
+      "share_lost_5pct_plus": 0.081
+    },
+    {
+      "code": "WATCH_MODERATE",
+      "label": "WATCH / MODERATE",
+      "from_pct": 3.0,
+      "to_pct": 10.0,
+      "n": 65,
+      "opened_at_or_above_issue": 49,
+      "share": 0.754,
+      "wilson95": [
+        0.637,
+        0.842
+      ],
+      "avg_actual_pct": 6.4,
+      "median_actual_pct": 5.3,
+      "worst_actual_pct": -34.6,
+      "share_gained_10pct_plus": 0.369,
+      "share_lost_5pct_plus": 0.169
+    },
+    {
+      "code": "AVOID",
+      "label": "AVOID",
+      "from_pct": null,
+      "to_pct": 3.0,
+      "n": 132,
+      "opened_at_or_above_issue": 74,
+      "share": 0.561,
+      "wilson95": [
+        0.475,
+        0.642
+      ],
+      "avg_actual_pct": 0.6,
+      "median_actual_pct": 0.0,
+      "worst_actual_pct": -39.6,
+      "share_gained_10pct_plus": 0.114,
+      "share_lost_5pct_plus": 0.295
+    }
+  ],
+  "method": "kNN k=25, since 2012, weights QIB/NII/Retail = [1.5, 1.0, 0.7], post_apr2022_nii regime flag weight 1.0, test QIB/NII x 0.8",
+  "test_period": "2021-2026 (walk-forward, yearly refit)",
+  "n_test": 379,
+  "mae_pct_points": 16.6,
+  "mae_naive_median_pct_points": 21.9,
+  "share_inside_p10_p90": 0.726,
+  "share_inside_p25_p75": 0.433,
+  "spearman": 0.69,
+  "base_rate_opened_at_or_above_issue": 0.778,
+  "buckets": [
+    {
+      "bucket": "estimate >= +20%",
+      "n": 145,
+      "opened_at_or_above_issue": 143,
+      "share": 0.986,
+      "wilson95": [
+        0.951,
+        0.996
+      ],
+      "mean_actual_pct": 45.3
+    },
+    {
+      "bucket": "+10% to +20%",
+      "n": 37,
+      "opened_at_or_above_issue": 29,
+      "share": 0.784,
+      "wilson95": [
+        0.628,
+        0.886
+      ],
+      "mean_actual_pct": 13.6
+    },
+    {
+      "bucket": "0% to +10%",
+      "n": 145,
+      "opened_at_or_above_issue": 95,
+      "share": 0.655,
+      "wilson95": [
+        0.575,
+        0.728
+      ],
+      "mean_actual_pct": 3.8
+    },
+    {
+      "bucket": "below 0%",
+      "n": 52,
+      "opened_at_or_above_issue": 28,
+      "share": 0.538,
+      "wilson95": [
+        0.405,
+        0.667
+      ],
+      "mean_actual_pct": -1.1
+    }
+  ],
+  "per_year_mae": {
+    "2021": 23.9,
+    "2022": 10.0,
+    "2023": 17.3,
+    "2024": 19.8,
+    "2025": 12.3,
+    "2026": 10.9
+  },
+  "near_zero_pct": 3.0,
+  "feature_tests": {
+    "subscription_knn_mae": 17.0,
+    "plus_market_heat_mae": 16.8,
+    "plus_log_issue_size_mae": 16.8,
+    "gradient_boosting_6_features_mae": 17.3,
+    "post_apr2022_nii": {
+      "regime_flag_weight_1_mae": 16.56,
+      "regime_flag_weight_2_mae": 16.43,
+      "fixed_rescale_17_over_38_mae": 17.1,
+      "quantile_mapping_mae": 17.63,
+      "chosen": "regime flag, weight 1.0 (weight 2.0 blurred the AVOID/WATCH separation)"
+    },
+    "pre_open_heat_and_size_only": {
+      "mae": 22.3,
+      "spearman": 0.003
+    },
+    "conclusion": "Market mood (median of the last 15 listings), issue size and issue price add nothing measurable on top of QIB/NII/retail subscription, and alone they do not predict the listing gain. Valuation and anchor data could, but need parsed historical RHPs to test."
+  },
+  "early_estimate_note": "Pre-open and Day 1-2 estimates are not backtested: no day-by-day subscription history and no historical RHP data exist in the dataset. They are labelled 'early' in the app.",
+  "data_note": "History: amansingh2116/ipo_analysis (Mainboard list, capitalmarket scrape, to May 2026) with bebhuvan/ipo-performance-verification bhavcopy opens replacing list prices where matched (2020+)."
+}

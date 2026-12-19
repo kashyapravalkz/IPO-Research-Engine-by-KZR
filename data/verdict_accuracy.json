@@ -1,0 +1,112 @@
+{
+  "quick": {
+    "validated": true,
+    "period": "2022 to May 2026, walk-forward, out-of-sample",
+    "setup": "QUICK mode (model_v1.1): subscription + market pillars; AVOID only from hard vetoes; final QIB/NII x 0.80 to mimic 15:15",
+    "DEFAULT": {
+      "n": 320,
+      "tp": 131,
+      "fp": 6,
+      "n_apply": 137,
+      "coverage": 0.4281,
+      "precision": 0.9562,
+      "precision_ci_lo": 0.9077,
+      "precision_ci_hi": 0.9798,
+      "fpr": 0.0896,
+      "worst_loss_pct": -5.495,
+      "mean_open_ret_apply_pct": 33.1083,
+      "base_rate": 0.7906
+    },
+    "SNIPER": {
+      "n": 320,
+      "tp": 70,
+      "fp": 1,
+      "n_apply": 71,
+      "coverage": 0.2219,
+      "precision": 0.9859,
+      "precision_ci_lo": 0.9244,
+      "precision_ci_hi": 0.9975,
+      "fpr": 0.0149,
+      "worst_loss_pct": -3.4188,
+      "mean_open_ret_apply_pct": 43.5757,
+      "base_rate": 0.7906
+    },
+    "caveats": [
+      "Market data in the backtest used Nifty 100 as a Nifty 50 proxy and had no India VIX.",
+      "About half of the listing opens are bhavcopy-verified; the rest are scraped list prices.",
+      "Only IPOs with published category subscription are included; 2026 data ends in May."
+    ],
+    "BALANCED": {
+      "n": 320,
+      "tp": 146,
+      "fp": 13,
+      "n_apply": 159,
+      "coverage": 0.4969,
+      "precision": 0.9182,
+      "precision_ci_lo": 0.8651,
+      "precision_ci_hi": 0.9516,
+      "fpr": 0.194,
+      "worst_loss_pct": -14.2857,
+      "mean_open_ret_apply_pct": 28.8383,
+      "base_rate": 0.7906,
+      "threshold": 65
+    },
+    "score_bands": [
+      {
+        "band": "below 55",
+        "lo": 0,
+        "hi": 55,
+        "n": 125,
+        "opened_at_or_above_issue": 77,
+        "share": 0.616,
+        "avg_open_pct": 0.9,
+        "worst_open_pct": -39.6
+      },
+      {
+        "band": "55-65",
+        "lo": 55,
+        "hi": 65,
+        "n": 19,
+        "opened_at_or_above_issue": 14,
+        "share": 0.737,
+        "avg_open_pct": 8.3,
+        "worst_open_pct": -12.5
+      },
+      {
+        "band": "65-75",
+        "lo": 65,
+        "hi": 75,
+        "n": 26,
+        "opened_at_or_above_issue": 18,
+        "share": 0.692,
+        "avg_open_pct": 4.0,
+        "worst_open_pct": -14.3
+      },
+      {
+        "band": "75-85",
+        "lo": 75,
+        "hi": 85,
+        "n": 41,
+        "opened_at_or_above_issue": 36,
+        "share": 0.878,
+        "avg_open_pct": 16.7,
+        "worst_open_pct": -5.5
+      },
+      {
+        "band": "85+",
+        "lo": 85,
+        "hi": 101,
+        "n": 109,
+        "opened_at_or_above_issue": 108,
+        "share": 0.991,
+        "avg_open_pct": 41.2,
+        "worst_open_pct": -3.4
+      }
+    ]
+  },
+  "full": {
+    "validated": false,
+    "note": "FULL mode adds valuation, anchor and fundamentals. It has not been backtested yet: that needs Phase 2's RHP backfill."
+  },
+  "model_version": "model_v1.1"
+}

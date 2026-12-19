@@ -1,0 +1,210 @@
+{
+  "issue": {
+    "ipo_id": "SKYWAYS-2026",
+    "company": "Skyways Air Services Ltd",
+    "segment": "MAINBOARD",
+    "route": "REG_6_1",
+    "sector_class": "NON_FINANCIAL",
+    "sector": "Logistics",
+    "cap_price": 138.0,
+    "price_band_low": null,
+    "issue_size_cr": 582.8,
+    "fresh_cr": 398.8,
+    "ofs_cr": 184.0,
+    "post_issue_shares": null,
+    "post_issue_mcap_cr": 2303.5353263999996,
+    "open_date": null,
+    "close_date": "2026-09-10",
+    "lot_size": null
+  },
+  "fundamentals": {
+    "years": [
+      {
+        "label": "FY24",
+        "revenue_cr": 1500.0,
+        "ebitda_cr": 75.0,
+        "pat_cr": 40.0,
+        "cfo_cr": 30.0
+      },
+      {
+        "label": "FY25",
+        "revenue_cr": 1800.0,
+        "ebitda_cr": 85.0,
+        "pat_cr": 46.0,
+        "cfo_cr": 35.0
+      },
+      {
+        "label": "FY26",
+        "revenue_cr": 2082.679646017699,
+        "ebitda_cr": 93.09578017699113,
+        "pat_cr": 47.06855999999999,
+        "cfo_cr": 40.0
+      }
+    ],
+    "stub_period": null,
+    "net_worth_pre_cr": 332.64,
+    "total_debt_pre_cr": 624.06,
+    "cash_pre_cr": 24.0,
+    "total_assets_cr": null,
+    "capex_cr": 120.0,
+    "working_capital_cr": 40.0,
+    "debt_repayment_cr": 216.79,
+    "gcp_cr": 22.01,
+    "unidentified_acquisitions_cr": null,
+    "promoter_post_pct": 65.0,
+    "no_identifiable_promoter": false,
+    "waca_18m_inr": 85.0,
+    "waca_not_applicable": false,
+    "litigation_contingent_cr": 15.0,
+    "rpt_pct_revenue": null,
+    "auditor_qualification": false,
+    "auditor_resigned_24m": false,
+    "enforcement_action": false,
+    "wilful_defaulter": false,
+    "citations": {}
+  },
+  "valuation": {
+    "peers": [
+      {
+        "name": "Outlier peer",
+        "pe": 1853.0,
+        "ev_ebitda": 60.0,
+        "pb": null,
+        "roe_pct": null,
+        "ev_sales": null,
+        "ltp": null,
+        "eps": null,
+        "bvps": null,
+        "source_page": null
+      },
+      {
+        "name": "Logistics peer B",
+        "pe": 38.0,
+        "ev_ebitda": 22.0,
+        "pb": null,
+        "roe_pct": null,
+        "ev_sales": null,
+        "ltp": null,
+        "eps": null,
+        "bvps": null,
+        "source_page": null
+      },
+      {
+        "name": "Logistics peer C",
+        "pe": 30.0,
+        "ev_ebitda": 18.0,
+        "pb": null,
+        "roe_pct": null,
+        "ev_sales": null,
+        "ltp": null,
+        "eps": null,
+        "bvps": null,
+        "source_page": null
+      },
+      {
+        "name": "Logistics peer D",
+        "pe": 45.0,
+        "ev_ebitda": 25.0,
+        "pb": null,
+        "roe_pct": null,
+        "ev_sales": null,
+        "ltp": null,
+        "eps": null,
+        "bvps": null,
+        "source_page": null
+      }
+    ],
+    "peer_table_page": null
+  },
+  "anchor": {
+    "has_anchor_portion": true,
+    "anchor_price": 138.0,
+    "entries": [
+      {
+        "name": "SBI Mutual Fund A/C SBI Small Cap Fund",
+        "amount_cr": 20.0,
+        "category": null,
+        "tier": null
+      },
+      {
+        "name": "HDFC Mutual Fund - HDFC Mid-Cap Opportunities",
+        "amount_cr": 15.0,
+        "category": null,
+        "tier": null
+      },
+      {
+        "name": "ICICI Prudential Mutual Fund - Smallcap",
+        "amount_cr": 12.0,
+        "category": null,
+        "tier": null
+      },
+      {
+        "name": "Nippon Life India Trustee Ltd - Growth Fund",
+        "amount_cr": 10.0,
+        "category": null,
+        "tier": null
+      },
+      {
+        "name": "Kotak Mahindra Trustee Co - Emerging Equity",
+        "amount_cr": 8.0,
+        "category": null,
+        "tier": null
+      },
+      {
+        "name": "Life Insurance Corporation of India",
+        "amount_cr": 6.0,
+        "category": null,
+        "tier": null
+      },
+      {
+        "name": "HDFC Life Insurance Company Limited",
+        "amount_cr": 4.0,
+        "category": null,
+        "tier": null
+      },
+      {
+        "name": "Government of Singapore",
+        "amount_cr": 10.0,
+        "category": null,
+        "tier": null
+      },
+      {
+        "name": "Smallcap World Fund Inc",
+        "amount_cr": 8.0,
+        "category": null,
+        "tier": null
+      },
+      {
+        "name": "Alpha Opportunities Fund PCC",
+        "amount_cr": 7.0,
+        "category": null,
+        "tier": null
+      }
+    ]
+  },
+  "subscription": {
+    "captured_at": "2026-09-10T15:05:00+05:30",
+    "source": "NSE",
+    "qib_x": 139.69,
+    "nii_x": 87.24,
+    "bnii_x": null,
+    "snii_x": null,
+    "retail_x": 25.4,
+    "total_x": 71.25,
+    "qib_d2_close_x": null
+  },
+  "macro": {
+    "as_of": "2026-09-09",
+    "nifty_close": 25300.0,
+    "nifty_dma50": 25500.0,
+    "nifty_dma200": 24800.0,
+    "nifty_5d_ret_pct": -0.6,
+    "india_vix": 14.2,
+    "midcap150_20d_ret_pct": 0.5,
+    "trailing_hit_rate": 0.7,
+    "trailing_n": 10,
+    "sector_trailing_listing_median_pct": -8.6
+  },
+  "snapshot_type": "FINAL_D3_1515",
+  "decision_at": "2026-09-10T15:15:00+05:30"
+}

@@ -1,0 +1,12 @@
+pydantic>=2.6
+pandas>=2.1
+numpy>=1.26
+tzdata>=2024.1  # time-zone data for Windows
+curl_cffi>=0.7  # fetches NSE data the way a Chrome browser does
+pypdf>=4.0  # reads public RHP / anchor allocation PDFs (automatic enrichment)
+pytest>=8
+# optional: better anchor-name fuzzy matching
+# rapidfuzz>=3.6
+# optional: OCR for scanned RHPs (also install the Tesseract app: https://github.com/UB-Mannheim/tesseract/wiki)
+# pymupdf>=1.24
+# pytesseract>=0.3

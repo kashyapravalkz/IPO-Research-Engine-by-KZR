@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+reports/real/
+data/overrides/*.jsonl
+ext/
+.env
+data/app_history/
+data/subscription_log/
+data/doc_cache/
+data/early_growth_priors.json
+data/settings.json
+data/settings.tmp

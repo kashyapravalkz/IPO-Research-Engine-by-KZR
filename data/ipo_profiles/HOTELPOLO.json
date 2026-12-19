@@ -1,0 +1,333 @@
+{
+  "symbol": "HOTELPOLO",
+  "company": "Hotel Polo Towers Limited",
+  "auto": {
+    "documents_status": {
+      "anchor": {
+        "url": "https://nsearchives.nseindia.com/content/ipo/PREANCHOR_PARAMETERS_HOTELPOLO.zip",
+        "ok": false,
+        "entries": 0,
+        "note": "no allottee rows matched shares x price",
+        "at": "2026-12-18T19:19:13+05:30"
+      },
+      "rhp": {
+        "url": "https://nsearchives.nseindia.com/content/ipo/RHP_HOTELPOLO.zip",
+        "via": "NSE",
+        "ok": true,
+        "fields": {
+          "document": "OK",
+          "issue_structure": "OK",
+          "peers": "OK",
+          "eps": "OK",
+          "financials": "OK",
+          "market_cap": "SECTION_NOT_FOUND",
+          "anchor": "ROW_NOT_FOUND"
+        },
+        "problems": [
+          {
+            "field": "issue_structure",
+            "code": "OK",
+            "detail": "fresh issue: amount stated; offer for sale: shares x upper band"
+          },
+          {
+            "field": "peers",
+            "code": "OK",
+            "detail": "1 peers, P/E column by SEBI column order"
+          },
+          {
+            "field": "financials",
+            "code": "OK",
+            "detail": "revenue taken from 'Total income' (no 'Revenue from operations' row)"
+          },
+          {
+            "field": "financials",
+            "code": "OK",
+            "detail": "revenue taken from 'Total income' (no 'Revenue from operations' row)"
+          },
+          {
+            "field": "financials",
+            "code": "OK",
+            "detail": "revenue taken from 'Total income' (no 'Revenue from operations' row)"
+          },
+          {
+            "field": "financials",
+            "code": "OK",
+            "detail": "revenue taken from 'Total income' (no 'Revenue from operations' row)"
+          },
+          {
+            "field": "financials",
+            "code": "OK",
+            "detail": "revenue taken from 'Total income' (no 'Revenue from operations' row)"
+          },
+          {
+            "field": "financials",
+            "code": "OK",
+            "detail": "revenue taken from 'Total income' (no 'Revenue from operations' row)"
+          },
+          {
+            "field": "financials",
+            "code": "OK",
+            "detail": "revenue taken from 'Total income' (no 'Revenue from operations' row)"
+          },
+          {
+            "field": "financials",
+            "code": "OK",
+            "detail": "revenue taken from 'Total income' (no 'Revenue from operations' row)"
+          },
+          {
+            "field": "eps",
+            "code": "OK",
+            "detail": "from the restated summary's Basic EPS row"
+          },
+          {
+            "field": "financials",
+            "code": "OK",
+            "detail": "3 year(s), consolidated, unit million"
+          },
+          {
+            "field": "market_cap",
+            "code": "SECTION_NOT_FOUND",
+            "detail": "no 'market capitalisation at the upper end' sentence"
+          },
+          {
+            "field": "anchor",
+            "code": "ROW_NOT_FOUND",
+            "detail": "no allottee rows matched shares x price"
+          }
+        ],
+        "parsed": [
+          "eps",
+          "financials",
+          "issue_structure",
+          "peers"
+        ],
+        "reason": "Partly read. Market cap: section not found (no 'market capitalisation at the upper end' sentence); Anchor: row not found (no allottee rows matched shares x price).",
+        "note": "Partly read. Market cap: section not found (no 'market capitalisation at the upper end' sentence); Anchor: row not found (no allottee rows matched shares x price).",
+        "attempts": [
+          {
+            "url": "https://nsearchives.nseindia.com/content/ipo/RHP_HOTELPOLO.zip",
+            "result": "ok"
+          }
+        ],
+        "text": {
+          "pages_read": 131,
+          "chars": 436291,
+          "ocr": false,
+          "bytes": 10482566
+        },
+        "at": "2026-12-18T19:19:13+05:30"
+      }
+    },
+    "rhp_url": "https://nsearchives.nseindia.com/content/ipo/RHP_HOTELPOLO.zip",
+    "fresh_cr": 250.0,
+    "issue_size_cr": 250.0,
+    "lot_size": 55,
+    "price_low": 255.0,
+    "price_high": 268.0,
+    "route_inferred": "REG_6_1",
+    "open_date": "2026-12-17",
+    "close_date": "2026-12-21",
+    "status": "OPEN",
+    "documents": [
+      {
+        "title": "Ratios / Basis of Issue Price",
+        "url": "https://nsearchives.nseindia.com/content/ipo/RATIOS_HOTELPOLO.zip"
+      },
+      {
+        "title": "Red Herring Prospectus",
+        "url": "https://nsearchives.nseindia.com/content/ipo/RHP_HOTELPOLO.zip"
+      },
+      {
+        "title": "Bidding Centers",
+        "url": "https://nsearchives.nseindia.com/content/ipo/BIDDING_CENTERS_HOTELPOLO.zip"
+      },
+      {
+        "title": "Sample Application Forms",
+        "url": "https://nsearchives.nseindia.com/content/ipo/FORMS_HOTELPOLO.zip"
+      },
+      {
+        "title": "Security Parameters (Pre Anchor)",
+        "url": "https://nsearchives.nseindia.com/content/ipo/PREANCHOR_PARAMETERS_HOTELPOLO.zip"
+      },
+      {
+        "title": "Security Parameters (Post Anchor)",
+        "url": "https://nsearchives.nseindia.com/content/ipo/POSTANCHOR_PARAMETERS_HOTELPOLO.zip"
+      },
+      {
+        "title": "Anchor Allocation Report",
+        "url": "https://nsearchives.nseindia.com/content/ipo/ANCHOR_HOTELPOLO.zip"
+      },
+      {
+        "title": "Processing of ASBA Applications",
+        "url": "https://archives.nseindia.com/content/circulars/IPO53197.pdf"
+      }
+    ],
+    "fetched_at": "2026-12-19T18:58:10+05:30"
+  },
+  "updated_at": "2026-12-19T18:58:10+05:30",
+  "rhp": {
+    "fundamentals": {
+      "years": [
+        {
+          "label": "FY24",
+          "revenue_cr": 89.933,
+          "ebitda_cr": null,
+          "pat_cr": 12.004,
+          "cfo_cr": null
+        },
+        {
+          "label": "FY25",
+          "revenue_cr": 117.973,
+          "ebitda_cr": null,
+          "pat_cr": 22.088,
+          "cfo_cr": null
+        },
+        {
+          "label": "FY26",
+          "revenue_cr": 131.264,
+          "ebitda_cr": null,
+          "pat_cr": 21.673,
+          "cfo_cr": null
+        }
+      ],
+      "stub_period": null,
+      "net_worth_pre_cr": null,
+      "total_debt_pre_cr": null,
+      "cash_pre_cr": null,
+      "total_assets_cr": null,
+      "capex_cr": null,
+      "working_capital_cr": null,
+      "debt_repayment_cr": null,
+      "gcp_cr": null,
+      "unidentified_acquisitions_cr": null,
+      "promoter_post_pct": null,
+      "no_identifiable_promoter": false,
+      "waca_18m_inr": null,
+      "waca_not_applicable": false,
+      "litigation_contingent_cr": null,
+      "rpt_pct_revenue": null,
+      "auditor_qualification": false,
+      "auditor_resigned_24m": false,
+      "enforcement_action": false,
+      "wilful_defaulter": false,
+      "citations": {}
+    },
+    "valuation": {
+      "peers": [
+        {
+          "name": "Consolidated",
+          "pe": 22.55,
+          "ev_ebitda": null,
+          "pb": null,
+          "roe_pct": null,
+          "ev_sales": null,
+          "ltp": null,
+          "eps": null,
+          "bvps": null,
+          "source_page": null
+        }
+      ],
+      "peer_table_page": null
+    },
+    "source": "auto_parser",
+    "saved_at": "2026-12-18T19:19:13+05:30"
+  },
+  "rhp_summary": {
+    "issue": {
+      "fresh_cr": 250.0,
+      "ofs_cr": 168.0,
+      "total_cr": 418.0,
+      "source": "RHP cover page",
+      "fresh_pct": 59.8
+    },
+    "financials": [
+      {
+        "year": "FY24",
+        "revenue_cr": 89.933,
+        "ebitda_cr": null,
+        "pat_cr": 12.004
+      },
+      {
+        "year": "FY25",
+        "revenue_cr": 117.973,
+        "ebitda_cr": null,
+        "pat_cr": 22.088
+      },
+      {
+        "year": "FY26",
+        "revenue_cr": 131.264,
+        "ebitda_cr": null,
+        "pat_cr": 21.673
+      }
+    ],
+    "financials_parsed": [
+      {
+        "year": "FY24",
+        "revenue_cr": 89.933,
+        "ebitda_cr": null,
+        "pat_cr": 12.004,
+        "eps": 2.01
+      },
+      {
+        "year": "FY25",
+        "revenue_cr": 117.973,
+        "ebitda_cr": null,
+        "pat_cr": 22.088,
+        "eps": 3.47
+      },
+      {
+        "year": "FY26",
+        "revenue_cr": 131.264,
+        "ebitda_cr": null,
+        "pat_cr": 21.673,
+        "eps": 3.4
+      }
+    ],
+    "eps_basic": 3.4,
+    "eps_year": "FY26",
+    "pe_at_upper_band": 78.82,
+    "pe_stated": null,
+    "peer_pe": [
+      {
+        "name": "Consolidated",
+        "pe": 22.55
+      }
+    ],
+    "peer_median_pe": 22.55,
+    "post_issue_mcap_cr": null,
+    "anchor": null,
+    "checks": [
+      {
+        "check": "RHP cover matches NSE issue size",
+        "ok": false,
+        "detail": "RHP 418.0 vs NSE 250.0 crore"
+      },
+      {
+        "check": "At least one full year of restated results",
+        "ok": true,
+        "detail": "3 year(s)"
+      },
+      {
+        "check": "Revenue is positive in every year",
+        "ok": true,
+        "detail": "revenue of every year"
+      }
+    ],
+    "fields": {
+      "document": "OK",
+      "issue_structure": "OK",
+      "peers": "OK",
+      "eps": "OK",
+      "financials": "OK",
+      "market_cap": "SECTION_NOT_FOUND",
+      "anchor": "ROW_NOT_FOUND"
+    },
+    "reason": "Partly read. Market cap: section not found (no 'market capitalisation at the upper end' sentence); Anchor: row not found (no allottee rows matched shares x price).",
+    "sources": {
+      "anchor": "https://nsearchives.nseindia.com/content/ipo/PREANCHOR_PARAMETERS_HOTELPOLO.zip",
+      "rhp": "https://nsearchives.nseindia.com/content/ipo/RHP_HOTELPOLO.zip"
+    },
+    "engine_source": "auto_parser",
+    "parsed_at": "2026-12-18T19:19:13+05:30"
+  }
+}

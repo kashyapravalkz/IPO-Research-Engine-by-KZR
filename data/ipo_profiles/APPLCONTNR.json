@@ -1,0 +1,328 @@
+{
+  "symbol": "APPLCONTNR",
+  "company": "APPL Containers Limited",
+  "auto": {
+    "documents_status": {
+      "anchor": {
+        "url": "https://nsearchives.nseindia.com/content/ipo/PREANCHOR_PARAMETERS_APPLCONTNR.zip",
+        "ok": false,
+        "entries": 0,
+        "note": "no allottee rows matched shares x price",
+        "at": "2026-12-18T19:18:30+05:30"
+      },
+      "rhp": {
+        "url": "https://nsearchives.nseindia.com/content/ipo/RHP_APPLCONTNR.zip",
+        "via": "NSE",
+        "ok": true,
+        "fields": {
+          "document": "OK",
+          "issue_structure": "OK",
+          "peers": "OK",
+          "eps": "ROW_NOT_FOUND",
+          "financials": "OK",
+          "market_cap": "SECTION_NOT_FOUND",
+          "anchor": "ROW_NOT_FOUND"
+        },
+        "problems": [
+          {
+            "field": "issue_structure",
+            "code": "OK",
+            "detail": "fresh issue: shares x upper band; offer for sale: shares x upper band"
+          },
+          {
+            "field": "peers",
+            "code": "OK",
+            "detail": "from the 'Industry Peer Group P/E' summary (highest / lowest / average); no peer table read"
+          },
+          {
+            "field": "financials",
+            "code": "OK",
+            "detail": "'Loss for the year' row read as negative profit"
+          },
+          {
+            "field": "eps",
+            "code": "ROW_NOT_FOUND",
+            "detail": "no Basic EPS in 'Basis for Offer Price' or the restated summary"
+          },
+          {
+            "field": "financials",
+            "code": "OK",
+            "detail": "3 year(s), consolidated, unit lakhs"
+          },
+          {
+            "field": "market_cap",
+            "code": "SECTION_NOT_FOUND",
+            "detail": "no 'market capitalisation at the upper end' sentence"
+          },
+          {
+            "field": "anchor",
+            "code": "ROW_NOT_FOUND",
+            "detail": "no allottee rows matched shares x price"
+          }
+        ],
+        "parsed": [
+          "financials",
+          "issue_structure",
+          "peers"
+        ],
+        "reason": "Partly read. Eps: row not found (no Basic EPS in 'Basis for Offer Price' or the restated summary); Market cap: section not found (no 'market capitalisation at the upper end' sentence); Anchor: row not found (no allottee rows matched shares x price).",
+        "note": "Partly read. Eps: row not found (no Basic EPS in 'Basis for Offer Price' or the restated summary); Market cap: section not found (no 'market capitalisation at the upper end' sentence); Anchor: row not found (no allottee rows matched shares x price).",
+        "attempts": [
+          {
+            "url": "https://nsearchives.nseindia.com/content/ipo/RHP_APPLCONTNR.zip",
+            "result": "ok"
+          }
+        ],
+        "text": {
+          "pages_read": 130,
+          "chars": 453639,
+          "ocr": false,
+          "bytes": 7613484
+        },
+        "at": "2026-12-18T19:18:30+05:30"
+      }
+    },
+    "rhp_url": "https://nsearchives.nseindia.com/content/ipo/RHP_APPLCONTNR.zip",
+    "issue_size_cr": 306.72,
+    "lot_size": 18,
+    "price_low": 774.0,
+    "price_high": 819.0,
+    "route_inferred": "REG_6_1",
+    "open_date": "2026-12-17",
+    "close_date": "2026-12-21",
+    "status": "OPEN",
+    "documents": [
+      {
+        "title": "Ratios / Basis of Issue Price",
+        "url": "https://nsearchives.nseindia.com/content/ipo/RATIOS_APPLCONTNR.zip"
+      },
+      {
+        "title": "Red Herring Prospectus",
+        "url": "https://nsearchives.nseindia.com/content/ipo/RHP_APPLCONTNR.zip"
+      },
+      {
+        "title": "Bidding Centers",
+        "url": "https://nsearchives.nseindia.com/content/ipo/BIDDING_CENTERS_APPLCONTNR.zip"
+      },
+      {
+        "title": "Sample Application Forms",
+        "url": "https://nsearchives.nseindia.com/content/ipo/FORMS_APPLCONTNR.zip"
+      },
+      {
+        "title": "Security Parameters (Pre Anchor)",
+        "url": "https://nsearchives.nseindia.com/content/ipo/PREANCHOR_PARAMETERS_APPLCONTNR.zip"
+      },
+      {
+        "title": "Security Parameters (Post Anchor)",
+        "url": "https://nsearchives.nseindia.com/content/ipo/POSTANCHOR_PARAMETERS_APPLCONTNR.zip"
+      },
+      {
+        "title": "Anchor Allocation Report",
+        "url": "https://nsearchives.nseindia.com/content/ipo/ANCHOR_APPLCONTNR.zip"
+      },
+      {
+        "title": "Processing of ASBA Applications",
+        "url": "https://archives.nseindia.com/content/circulars/IPO53197.pdf"
+      }
+    ],
+    "fetched_at": "2026-12-19T18:58:10+05:30"
+  },
+  "updated_at": "2026-12-19T18:58:10+05:30",
+  "rhp": {
+    "fundamentals": {
+      "years": [
+        {
+          "label": "FY24",
+          "revenue_cr": 243.9414,
+          "ebitda_cr": null,
+          "pat_cr": 26.1948,
+          "cfo_cr": null
+        },
+        {
+          "label": "FY25",
+          "revenue_cr": 325.8196,
+          "ebitda_cr": null,
+          "pat_cr": 51.9153,
+          "cfo_cr": null
+        },
+        {
+          "label": "FY26",
+          "revenue_cr": 117.5638,
+          "ebitda_cr": null,
+          "pat_cr": 15.7392,
+          "cfo_cr": null
+        }
+      ],
+      "stub_period": null,
+      "net_worth_pre_cr": null,
+      "total_debt_pre_cr": null,
+      "cash_pre_cr": null,
+      "total_assets_cr": null,
+      "capex_cr": null,
+      "working_capital_cr": null,
+      "debt_repayment_cr": null,
+      "gcp_cr": null,
+      "unidentified_acquisitions_cr": null,
+      "promoter_post_pct": null,
+      "no_identifiable_promoter": false,
+      "waca_18m_inr": null,
+      "waca_not_applicable": false,
+      "litigation_contingent_cr": null,
+      "rpt_pct_revenue": null,
+      "auditor_qualification": false,
+      "auditor_resigned_24m": false,
+      "enforcement_action": false,
+      "wilful_defaulter": false,
+      "citations": {}
+    },
+    "valuation": {
+      "peers": [
+        {
+          "name": "Industry P/E (highest)",
+          "pe": 48.64,
+          "ev_ebitda": null,
+          "pb": null,
+          "roe_pct": null,
+          "ev_sales": null,
+          "ltp": null,
+          "eps": null,
+          "bvps": null,
+          "source_page": null
+        },
+        {
+          "name": "Industry P/E (lowest)",
+          "pe": 40.94,
+          "ev_ebitda": null,
+          "pb": null,
+          "roe_pct": null,
+          "ev_sales": null,
+          "ltp": null,
+          "eps": null,
+          "bvps": null,
+          "source_page": null
+        },
+        {
+          "name": "Industry P/E (average)",
+          "pe": 44.79,
+          "ev_ebitda": null,
+          "pb": null,
+          "roe_pct": null,
+          "ev_sales": null,
+          "ltp": null,
+          "eps": null,
+          "bvps": null,
+          "source_page": null
+        }
+      ],
+      "peer_table_page": null
+    },
+    "source": "auto_parser",
+    "saved_at": "2026-12-18T19:18:30+05:30"
+  },
+  "rhp_summary": {
+    "issue": {
+      "fresh_cr": 100.74,
+      "ofs_cr": 205.98,
+      "total_cr": 306.72,
+      "source": "RHP cover page",
+      "fresh_pct": 32.8
+    },
+    "financials": [
+      {
+        "year": "FY24",
+        "revenue_cr": 243.9414,
+        "ebitda_cr": null,
+        "pat_cr": 26.1948
+      },
+      {
+        "year": "FY25",
+        "revenue_cr": 325.8196,
+        "ebitda_cr": null,
+        "pat_cr": 51.9153
+      },
+      {
+        "year": "FY26",
+        "revenue_cr": 117.5638,
+        "ebitda_cr": null,
+        "pat_cr": 15.7392
+      }
+    ],
+    "financials_parsed": [
+      {
+        "year": "FY24",
+        "revenue_cr": 243.9414,
+        "ebitda_cr": null,
+        "pat_cr": 26.1948,
+        "eps": null
+      },
+      {
+        "year": "FY25",
+        "revenue_cr": 325.8196,
+        "ebitda_cr": null,
+        "pat_cr": 51.9153,
+        "eps": null
+      },
+      {
+        "year": "FY26",
+        "revenue_cr": 117.5638,
+        "ebitda_cr": null,
+        "pat_cr": 15.7392,
+        "eps": null
+      }
+    ],
+    "eps_basic": null,
+    "eps_year": null,
+    "pe_at_upper_band": null,
+    "pe_stated": null,
+    "peer_pe": [
+      {
+        "name": "Industry P/E (highest)",
+        "pe": 48.64
+      },
+      {
+        "name": "Industry P/E (lowest)",
+        "pe": 40.94
+      },
+      {
+        "name": "Industry P/E (average)",
+        "pe": 44.79
+      }
+    ],
+    "peer_median_pe": 44.79,
+    "post_issue_mcap_cr": null,
+    "anchor": null,
+    "checks": [
+      {
+        "check": "RHP cover matches NSE issue size",
+        "ok": true,
+        "detail": "RHP 306.72 vs NSE 306.72 crore"
+      },
+      {
+        "check": "At least one full year of restated results",
+        "ok": true,
+        "detail": "3 year(s)"
+      },
+      {
+        "check": "Revenue is positive in every year",
+        "ok": true,
+        "detail": "revenue of every year"
+      }
+    ],
+    "fields": {
+      "document": "OK",
+      "issue_structure": "OK",
+      "peers": "OK",
+      "eps": "ROW_NOT_FOUND",
+      "financials": "OK",
+      "market_cap": "SECTION_NOT_FOUND",
+      "anchor": "ROW_NOT_FOUND"
+    },
+    "reason": "Partly read. Eps: row not found (no Basic EPS in 'Basis for Offer Price' or the restated summary); Market cap: section not found (no 'market capitalisation at the upper end' sentence); Anchor: row not found (no allottee rows matched shares x price).",
+    "sources": {
+      "anchor": "https://nsearchives.nseindia.com/content/ipo/PREANCHOR_PARAMETERS_APPLCONTNR.zip",
+      "rhp": "https://nsearchives.nseindia.com/content/ipo/RHP_APPLCONTNR.zip"
+    },
+    "engine_source": "auto_parser",
+    "parsed_at": "2026-12-18T19:18:30+05:30"
+  }
+}

@@ -1,0 +1,167 @@
+{
+  "issue": {
+    "ipo_id": "AMAGI-2026",
+    "company": "Amagi Media Labs Ltd",
+    "segment": "MAINBOARD",
+    "route": "REG_6_2",
+    "sector_class": "NON_FINANCIAL",
+    "sector": null,
+    "cap_price": 361.0,
+    "price_band_low": null,
+    "issue_size_cr": 1788.62,
+    "fresh_cr": 815.61,
+    "ofs_cr": 973.01,
+    "post_issue_shares": null,
+    "post_issue_mcap_cr": 7764.0,
+    "open_date": null,
+    "close_date": "2026-01-16",
+    "lot_size": null
+  },
+  "fundamentals": {
+    "years": [
+      {
+        "label": "FY23",
+        "revenue_cr": 700.0,
+        "ebitda_cr": -250.0,
+        "pat_cr": -320.0,
+        "cfo_cr": -180.0
+      },
+      {
+        "label": "FY24",
+        "revenue_cr": 880.0,
+        "ebitda_cr": -150.0,
+        "pat_cr": -245.0,
+        "cfo_cr": -90.0
+      },
+      {
+        "label": "FY25",
+        "revenue_cr": 1160.0,
+        "ebitda_cr": 30.0,
+        "pat_cr": -68.71,
+        "cfo_cr": 40.0
+      }
+    ],
+    "stub_period": {
+      "label": "H1FY26",
+      "revenue_cr": 705.0,
+      "ebitda_cr": null,
+      "pat_cr": 6.47,
+      "cfo_cr": null
+    },
+    "net_worth_pre_cr": 1400.0,
+    "total_debt_pre_cr": 50.0,
+    "cash_pre_cr": 600.0,
+    "total_assets_cr": null,
+    "capex_cr": 300.0,
+    "working_capital_cr": 0.0,
+    "debt_repayment_cr": null,
+    "gcp_cr": 200.0,
+    "unidentified_acquisitions_cr": 315.61,
+    "promoter_post_pct": 14.14,
+    "no_identifiable_promoter": false,
+    "waca_18m_inr": 180.0,
+    "waca_not_applicable": false,
+    "litigation_contingent_cr": 30.0,
+    "rpt_pct_revenue": null,
+    "auditor_qualification": false,
+    "auditor_resigned_24m": false,
+    "enforcement_action": false,
+    "wilful_defaulter": false,
+    "citations": {}
+  },
+  "valuation": {
+    "peers": [],
+    "peer_table_page": null
+  },
+  "anchor": {
+    "has_anchor_portion": true,
+    "anchor_price": 361.0,
+    "entries": [
+      {
+        "name": "SBI Mutual Fund A/C SBI Small Cap Fund",
+        "amount_cr": 160.0,
+        "category": null,
+        "tier": null
+      },
+      {
+        "name": "HDFC Mutual Fund - HDFC Mid-Cap Opportunities",
+        "amount_cr": 120.0,
+        "category": null,
+        "tier": null
+      },
+      {
+        "name": "ICICI Prudential Mutual Fund - Smallcap",
+        "amount_cr": 96.0,
+        "category": null,
+        "tier": null
+      },
+      {
+        "name": "Nippon Life India Trustee Ltd - Growth Fund",
+        "amount_cr": 80.0,
+        "category": null,
+        "tier": null
+      },
+      {
+        "name": "Kotak Mahindra Trustee Co - Emerging Equity",
+        "amount_cr": 64.0,
+        "category": null,
+        "tier": null
+      },
+      {
+        "name": "Life Insurance Corporation of India",
+        "amount_cr": 48.0,
+        "category": null,
+        "tier": null
+      },
+      {
+        "name": "HDFC Life Insurance Company Limited",
+        "amount_cr": 32.0,
+        "category": null,
+        "tier": null
+      },
+      {
+        "name": "Government of Singapore",
+        "amount_cr": 80.0,
+        "category": null,
+        "tier": null
+      },
+      {
+        "name": "Smallcap World Fund Inc",
+        "amount_cr": 64.0,
+        "category": null,
+        "tier": null
+      },
+      {
+        "name": "Alpha Opportunities Fund PCC",
+        "amount_cr": 56.0,
+        "category": null,
+        "tier": null
+      }
+    ]
+  },
+  "subscription": {
+    "captured_at": "2026-01-16T15:05:00+05:30",
+    "source": "NSE",
+    "qib_x": 33.13,
+    "nii_x": 38.26,
+    "bnii_x": null,
+    "snii_x": null,
+    "retail_x": 15.0,
+    "total_x": 30.24,
+    "qib_d2_close_x": null
+  },
+  "macro": {
+    "as_of": "2026-01-15",
+    "nifty_close": 25800.0,
+    "nifty_dma50": 25900.0,
+    "nifty_dma200": 25100.0,
+    "nifty_5d_ret_pct": -0.5,
+    "india_vix": 13.8,
+    "midcap150_20d_ret_pct": -1.0,
+    "trailing_hit_rate": 0.6,
+    "trailing_n": 10,
+    "sector_trailing_listing_median_pct": null
+  },
+  "snapshot_type": "FINAL_D3_1515",
+  "decision_at": "2026-01-16T15:15:00+05:30"
+}

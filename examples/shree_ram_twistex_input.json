@@ -1,0 +1,150 @@
+{
+  "issue": {
+    "ipo_id": "SHREERAM-2026",
+    "company": "Shree Ram Twistex Ltd",
+    "segment": "MAINBOARD",
+    "route": "REG_6_2",
+    "sector_class": "NON_FINANCIAL",
+    "sector": "Textiles",
+    "cap_price": 104.0,
+    "price_band_low": null,
+    "issue_size_cr": 110.24,
+    "fresh_cr": 110.24,
+    "ofs_cr": 0.0,
+    "post_issue_shares": null,
+    "post_issue_mcap_cr": 544.6464000000001,
+    "open_date": null,
+    "close_date": "2026-03-12",
+    "lot_size": null
+  },
+  "fundamentals": {
+    "years": [
+      {
+        "label": "FY23",
+        "revenue_cr": 300.0,
+        "ebitda_cr": 24.0,
+        "pat_cr": 8.0,
+        "cfo_cr": 5.0
+      },
+      {
+        "label": "FY24",
+        "revenue_cr": 330.0,
+        "ebitda_cr": 27.0,
+        "pat_cr": 9.5,
+        "cfo_cr": 6.0
+      },
+      {
+        "label": "FY25",
+        "revenue_cr": 361.7834394904459,
+        "ebitda_cr": 30.0,
+        "pat_cr": 11.360000000000001,
+        "cfo_cr": 7.0
+      }
+    ],
+    "stub_period": null,
+    "net_worth_pre_cr": 100.0,
+    "total_debt_pre_cr": 90.0,
+    "cash_pre_cr": 5.0,
+    "total_assets_cr": null,
+    "capex_cr": 60.0,
+    "working_capital_cr": 35.0,
+    "debt_repayment_cr": null,
+    "gcp_cr": 15.24,
+    "unidentified_acquisitions_cr": null,
+    "promoter_post_pct": 55.0,
+    "no_identifiable_promoter": false,
+    "waca_18m_inr": 70.0,
+    "waca_not_applicable": false,
+    "litigation_contingent_cr": 3.0,
+    "rpt_pct_revenue": null,
+    "auditor_qualification": false,
+    "auditor_resigned_24m": false,
+    "enforcement_action": false,
+    "wilful_defaulter": false,
+    "citations": {}
+  },
+  "valuation": {
+    "peers": [
+      {
+        "name": "Textile peer A",
+        "pe": 25.0,
+        "ev_ebitda": 12.0,
+        "pb": null,
+        "roe_pct": null,
+        "ev_sales": null,
+        "ltp": null,
+        "eps": null,
+        "bvps": null,
+        "source_page": null
+      },
+      {
+        "name": "Textile peer B",
+        "pe": 18.0,
+        "ev_ebitda": 9.0,
+        "pb": null,
+        "roe_pct": null,
+        "ev_sales": null,
+        "ltp": null,
+        "eps": null,
+        "bvps": null,
+        "source_page": null
+      },
+      {
+        "name": "Textile peer C",
+        "pe": 30.0,
+        "ev_ebitda": 14.0,
+        "pb": null,
+        "roe_pct": null,
+        "ev_sales": null,
+        "ltp": null,
+        "eps": null,
+        "bvps": null,
+        "source_page": null
+      }
+    ],
+    "peer_table_page": null
+  },
+  "anchor": {
+    "has_anchor_portion": true,
+    "anchor_price": 104.0,
+    "entries": [
+      {
+        "name": "Minor Opportunities Fund PCC",
+        "amount_cr": 12.0,
+        "category": null,
+        "tier": null
+      },
+      {
+        "name": "Small Cat III AIF Scheme",
+        "amount_cr": 10.0,
+        "category": null,
+        "tier": null
+      }
+    ]
+  },
+  "subscription": {
+    "captured_at": "2026-03-12T15:05:00+05:30",
+    "source": "NSE",
+    "qib_x": 3.94,
+    "nii_x": null,
+    "bnii_x": 240.94,
+    "snii_x": 179.0,
+    "retail_x": 76.63,
+    "total_x": 43.66,
+    "qib_d2_close_x": null
+  },
+  "macro": {
+    "as_of": "2026-03-11",
+    "nifty_close": 22900.0,
+    "nifty_dma50": 23600.0,
+    "nifty_dma200": 23800.0,
+    "nifty_5d_ret_pct": -1.8,
+    "india_vix": 17.5,
+    "midcap150_20d_ret_pct": -4.0,
+    "trailing_hit_rate": 0.5,
+    "trailing_n": 10,
+    "sector_trailing_listing_median_pct": 0.8
+  },
+  "snapshot_type": "FINAL_D3_1515",
+  "decision_at": "2026-03-12T15:15:00+05:30"
+}

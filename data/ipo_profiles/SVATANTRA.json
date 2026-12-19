@@ -1,0 +1,409 @@
+{
+  "symbol": "SVATANTRA",
+  "company": "Svatantra Microfin Limited",
+  "auto": {
+    "documents_status": {
+      "anchor": {
+        "url": "https://nsearchives.nseindia.com/content/ipo/PREANCHOR_PARAMETERS_SVATANTRA.zip",
+        "ok": false,
+        "entries": 0,
+        "note": "no allottee rows matched shares x price",
+        "at": "2026-12-18T19:18:21+05:30"
+      },
+      "rhp": {
+        "url": "https://nsearchives.nseindia.com/content/ipo/RHP_SVATANTRA.zip",
+        "via": "NSE",
+        "ok": true,
+        "fields": {
+          "document": "OK",
+          "issue_structure": "OK",
+          "peers": "OK",
+          "eps": "OK",
+          "financials": "OK",
+          "market_cap": "SECTION_NOT_FOUND",
+          "anchor": "ROW_NOT_FOUND"
+        },
+        "problems": [
+          {
+            "field": "financials",
+            "code": "OK",
+            "detail": "revenue taken from 'Total income' (no 'Revenue from operations' row)"
+          },
+          {
+            "field": "financials",
+            "code": "OK",
+            "detail": "revenue taken from 'Total income' (no 'Revenue from operations' row)"
+          },
+          {
+            "field": "financials",
+            "code": "OK",
+            "detail": "revenue taken from 'Total income' (no 'Revenue from operations' row)"
+          },
+          {
+            "field": "financials",
+            "code": "OK",
+            "detail": "revenue taken from 'Total income' (no 'Revenue from operations' row)"
+          },
+          {
+            "field": "financials",
+            "code": "OK",
+            "detail": "revenue taken from 'Total income' (no 'Revenue from operations' row)"
+          },
+          {
+            "field": "financials",
+            "code": "OK",
+            "detail": "revenue taken from 'Total income' (no 'Revenue from operations' row)"
+          },
+          {
+            "field": "financials",
+            "code": "OK",
+            "detail": "revenue taken from 'Total income' (no 'Revenue from operations' row)"
+          },
+          {
+            "field": "financials",
+            "code": "OK",
+            "detail": "revenue taken from 'Total income' (no 'Revenue from operations' row)"
+          },
+          {
+            "field": "financials",
+            "code": "OK",
+            "detail": "revenue taken from 'Total income' (no 'Revenue from operations' row)"
+          },
+          {
+            "field": "financials",
+            "code": "OK",
+            "detail": "revenue taken from 'Total income' (no 'Revenue from operations' row)"
+          },
+          {
+            "field": "financials",
+            "code": "OK",
+            "detail": "revenue taken from 'Total income' (no 'Revenue from operations' row)"
+          },
+          {
+            "field": "financials",
+            "code": "OK",
+            "detail": "revenue taken from 'Total income' (no 'Revenue from operations' row)"
+          },
+          {
+            "field": "financials",
+            "code": "OK",
+            "detail": "revenue taken from 'Total income' (no 'Revenue from operations' row)"
+          },
+          {
+            "field": "financials",
+            "code": "OK",
+            "detail": "revenue taken from 'Total income' (no 'Revenue from operations' row)"
+          },
+          {
+            "field": "financials",
+            "code": "OK",
+            "detail": "revenue taken from 'Total income' (no 'Revenue from operations' row)"
+          },
+          {
+            "field": "financials",
+            "code": "OK",
+            "detail": "revenue taken from 'Total income' (no 'Revenue from operations' row)"
+          },
+          {
+            "field": "eps",
+            "code": "OK",
+            "detail": "from the restated summary's Basic EPS row"
+          },
+          {
+            "field": "financials",
+            "code": "OK",
+            "detail": "5 year(s), consolidated, unit million"
+          },
+          {
+            "field": "market_cap",
+            "code": "SECTION_NOT_FOUND",
+            "detail": "no 'market capitalisation at the upper end' sentence"
+          },
+          {
+            "field": "anchor",
+            "code": "ROW_NOT_FOUND",
+            "detail": "no allottee rows matched shares x price"
+          }
+        ],
+        "parsed": [
+          "eps",
+          "financials",
+          "issue_structure",
+          "peers"
+        ],
+        "reason": "Partly read. Market cap: section not found (no 'market capitalisation at the upper end' sentence); Anchor: row not found (no allottee rows matched shares x price).",
+        "note": "Partly read. Market cap: section not found (no 'market capitalisation at the upper end' sentence); Anchor: row not found (no allottee rows matched shares x price).",
+        "attempts": [
+          {
+            "url": "https://nsearchives.nseindia.com/content/ipo/RHP_SVATANTRA.zip",
+            "result": "ok"
+          }
+        ],
+        "text": {
+          "pages_read": 622,
+          "chars": 2433886,
+          "ocr": false,
+          "bytes": 10753354
+        },
+        "at": "2026-12-18T19:18:21+05:30"
+      }
+    },
+    "rhp_url": "https://nsearchives.nseindia.com/content/ipo/RHP_SVATANTRA.zip",
+    "fresh_cr": 1365.0,
+    "ofs_cr": 750.0,
+    "issue_size_cr": 2115.0,
+    "lot_size": 136,
+    "price_low": 104.0,
+    "price_high": 110.0,
+    "route_inferred": "REG_6_1",
+    "open_date": "2026-12-16",
+    "close_date": "2026-12-18",
+    "status": "OPEN",
+    "documents": [
+      {
+        "title": "Ratios / Basis of Issue Price",
+        "url": "https://nsearchives.nseindia.com/content/ipo/RATIOS_SVATANTRA.zip"
+      },
+      {
+        "title": "Red Herring Prospectus",
+        "url": "https://nsearchives.nseindia.com/content/ipo/RHP_SVATANTRA.zip"
+      },
+      {
+        "title": "Bidding Centers",
+        "url": "https://nsearchives.nseindia.com/content/ipo/BIDDING_CENTERS_SVATANTRA.zip"
+      },
+      {
+        "title": "Sample Application Forms",
+        "url": "https://nsearchives.nseindia.com/content/ipo/FORMS_SVATANTRA.zip"
+      },
+      {
+        "title": "Security Parameters (Pre Anchor)",
+        "url": "https://nsearchives.nseindia.com/content/ipo/PREANCHOR_PARAMETERS_SVATANTRA.zip"
+      },
+      {
+        "title": "Security Parameters (Post Anchor)",
+        "url": "https://nsearchives.nseindia.com/content/ipo/POSTANCHOR_PARAMETERS_SVATANTRA.zip"
+      },
+      {
+        "title": "Anchor Allocation Report",
+        "url": "https://nsearchives.nseindia.com/content/ipo/ANCHOR_SVATANTRA.zip"
+      },
+      {
+        "title": "Processing of ASBA Applications",
+        "url": "https://archives.nseindia.com/content/circulars/IPO53197.pdf"
+      }
+    ],
+    "fetched_at": "2026-12-18T19:32:08+05:30"
+  },
+  "updated_at": "2026-12-18T19:32:08+05:30",
+  "rhp": {
+    "fundamentals": {
+      "years": [
+        {
+          "label": "Y0",
+          "revenue_cr": 2209.802,
+          "ebitda_cr": null,
+          "pat_cr": 345.138,
+          "cfo_cr": null
+        },
+        {
+          "label": "Y1",
+          "revenue_cr": 3160.951,
+          "ebitda_cr": null,
+          "pat_cr": 445.382,
+          "cfo_cr": null
+        },
+        {
+          "label": "Y2",
+          "revenue_cr": 3742.517,
+          "ebitda_cr": null,
+          "pat_cr": 649.399,
+          "cfo_cr": null
+        },
+        {
+          "label": "Y3",
+          "revenue_cr": 1679.629,
+          "ebitda_cr": null,
+          "pat_cr": 158.601,
+          "cfo_cr": null
+        },
+        {
+          "label": "Y4",
+          "revenue_cr": 2645.704,
+          "ebitda_cr": null,
+          "pat_cr": 695.306,
+          "cfo_cr": null
+        }
+      ],
+      "stub_period": null,
+      "net_worth_pre_cr": null,
+      "total_debt_pre_cr": null,
+      "cash_pre_cr": null,
+      "total_assets_cr": null,
+      "capex_cr": null,
+      "working_capital_cr": null,
+      "debt_repayment_cr": null,
+      "gcp_cr": null,
+      "unidentified_acquisitions_cr": null,
+      "promoter_post_pct": null,
+      "no_identifiable_promoter": false,
+      "waca_18m_inr": null,
+      "waca_not_applicable": false,
+      "litigation_contingent_cr": null,
+      "rpt_pct_revenue": null,
+      "auditor_qualification": false,
+      "auditor_resigned_24m": false,
+      "enforcement_action": false,
+      "wilful_defaulter": false,
+      "citations": {}
+    },
+    "valuation": {
+      "peers": [
+        {
+          "name": "March",
+          "pe": 130.0,
+          "ev_ebitda": null,
+          "pb": null,
+          "roe_pct": null,
+          "ev_sales": null,
+          "ltp": null,
+          "eps": null,
+          "bvps": null,
+          "source_page": null
+        }
+      ],
+      "peer_table_page": null
+    },
+    "source": "auto_parser",
+    "saved_at": "2026-12-18T19:18:21+05:30"
+  },
+  "rhp_summary": {
+    "issue": {
+      "fresh_cr": 1365.0,
+      "ofs_cr": 750.0,
+      "total_cr": 2115.0,
+      "source": "RHP cover page",
+      "fresh_pct": 64.5
+    },
+    "financials": [
+      {
+        "year": "Y0",
+        "revenue_cr": 2209.802,
+        "ebitda_cr": null,
+        "pat_cr": 345.138
+      },
+      {
+        "year": "Y1",
+        "revenue_cr": 3160.951,
+        "ebitda_cr": null,
+        "pat_cr": 445.382
+      },
+      {
+        "year": "Y2",
+        "revenue_cr": 3742.517,
+        "ebitda_cr": null,
+        "pat_cr": 649.399
+      },
+      {
+        "year": "Y3",
+        "revenue_cr": 1679.629,
+        "ebitda_cr": null,
+        "pat_cr": 158.601
+      },
+      {
+        "year": "Y4",
+        "revenue_cr": 2645.704,
+        "ebitda_cr": null,
+        "pat_cr": 695.306
+      }
+    ],
+    "financials_parsed": [
+      {
+        "year": "Y-1",
+        "revenue_cr": 2209.802,
+        "ebitda_cr": null,
+        "pat_cr": 345.138,
+        "eps": 7.21
+      },
+      {
+        "year": "Y-2",
+        "revenue_cr": 3160.951,
+        "ebitda_cr": null,
+        "pat_cr": 445.382,
+        "eps": 8.18
+      },
+      {
+        "year": "Y-3",
+        "revenue_cr": 3742.517,
+        "ebitda_cr": null,
+        "pat_cr": 649.399,
+        "eps": 9.17
+      },
+      {
+        "year": "Y-4",
+        "revenue_cr": 1679.629,
+        "ebitda_cr": null,
+        "pat_cr": 158.601,
+        "eps": 2.24
+      },
+      {
+        "year": "Y-5",
+        "revenue_cr": 2645.704,
+        "ebitda_cr": null,
+        "pat_cr": 695.306,
+        "eps": 8.66
+      }
+    ],
+    "eps_basic": 8.66,
+    "eps_year": "FY05",
+    "pe_at_upper_band": 12.7,
+    "pe_stated": null,
+    "peer_pe": [
+      {
+        "name": "March",
+        "pe": 130.0
+      }
+    ],
+    "peer_median_pe": 130.0,
+    "post_issue_mcap_cr": null,
+    "anchor": null,
+    "checks": [
+      {
+        "check": "NSE fresh + OFS = issue size",
+        "ok": true,
+        "detail": "1365.0 + 750.0 vs 2115.0"
+      },
+      {
+        "check": "RHP cover matches NSE issue size",
+        "ok": true,
+        "detail": "RHP 2115.0 vs NSE 2115.0 crore"
+      },
+      {
+        "check": "At least one full year of restated results",
+        "ok": true,
+        "detail": "5 year(s)"
+      },
+      {
+        "check": "Revenue is positive in every year",
+        "ok": true,
+        "detail": "revenue of every year"
+      }
+    ],
+    "fields": {
+      "document": "OK",
+      "issue_structure": "OK",
+      "peers": "OK",
+      "eps": "OK",
+      "financials": "OK",
+      "market_cap": "SECTION_NOT_FOUND",
+      "anchor": "ROW_NOT_FOUND"
+    },
+    "reason": "Partly read. Market cap: section not found (no 'market capitalisation at the upper end' sentence); Anchor: row not found (no allottee rows matched shares x price).",
+    "sources": {
+      "anchor": "https://nsearchives.nseindia.com/content/ipo/PREANCHOR_PARAMETERS_SVATANTRA.zip",
+      "rhp": "https://nsearchives.nseindia.com/content/ipo/RHP_SVATANTRA.zip"
+    },
+    "engine_source": "auto_parser",
+    "parsed_at": "2026-12-18T19:18:21+05:30"
+  }
+}

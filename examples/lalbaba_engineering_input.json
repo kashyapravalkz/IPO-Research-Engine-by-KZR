@@ -1,0 +1,213 @@
+{
+  "issue": {
+    "ipo_id": "LALBABA-2026",
+    "company": "Lalbaba Engineering Ltd",
+    "segment": "MAINBOARD",
+    "route": "REG_6_1",
+    "sector_class": "NON_FINANCIAL",
+    "sector": null,
+    "cap_price": 200.0,
+    "price_band_low": null,
+    "issue_size_cr": 400.0,
+    "fresh_cr": 250.0,
+    "ofs_cr": 150.0,
+    "post_issue_shares": 100000000.0,
+    "post_issue_mcap_cr": null,
+    "open_date": null,
+    "close_date": "2026-12-09",
+    "lot_size": 75
+  },
+  "fundamentals": {
+    "years": [
+      {
+        "label": "FY24",
+        "revenue_cr": 600.0,
+        "ebitda_cr": 96.0,
+        "pat_cr": 55.0,
+        "cfo_cr": 70.0
+      },
+      {
+        "label": "FY25",
+        "revenue_cr": 750.0,
+        "ebitda_cr": 125.0,
+        "pat_cr": 72.0,
+        "cfo_cr": 85.0
+      },
+      {
+        "label": "FY26",
+        "revenue_cr": 900.0,
+        "ebitda_cr": 155.0,
+        "pat_cr": 91.0,
+        "cfo_cr": 110.0
+      }
+    ],
+    "stub_period": null,
+    "net_worth_pre_cr": 450.0,
+    "total_debt_pre_cr": 120.0,
+    "cash_pre_cr": 30.0,
+    "total_assets_cr": null,
+    "capex_cr": 150.0,
+    "working_capital_cr": 70.0,
+    "debt_repayment_cr": 20.0,
+    "gcp_cr": 10.0,
+    "unidentified_acquisitions_cr": null,
+    "promoter_post_pct": 62.0,
+    "no_identifiable_promoter": false,
+    "waca_18m_inr": 120.0,
+    "waca_not_applicable": false,
+    "litigation_contingent_cr": 10.0,
+    "rpt_pct_revenue": null,
+    "auditor_qualification": false,
+    "auditor_resigned_24m": false,
+    "enforcement_action": false,
+    "wilful_defaulter": false,
+    "citations": {
+      "fy_financials": 4,
+      "waca": 9
+    }
+  },
+  "valuation": {
+    "peers": [
+      {
+        "name": "Peer A",
+        "pe": 32.0,
+        "ev_ebitda": 18.0,
+        "pb": null,
+        "roe_pct": null,
+        "ev_sales": null,
+        "ltp": null,
+        "eps": null,
+        "bvps": null,
+        "source_page": null
+      },
+      {
+        "name": "Peer B",
+        "pe": 28.0,
+        "ev_ebitda": 16.0,
+        "pb": null,
+        "roe_pct": null,
+        "ev_sales": null,
+        "ltp": null,
+        "eps": null,
+        "bvps": null,
+        "source_page": null
+      },
+      {
+        "name": "Peer C",
+        "pe": 35.0,
+        "ev_ebitda": 20.0,
+        "pb": null,
+        "roe_pct": null,
+        "ev_sales": null,
+        "ltp": null,
+        "eps": null,
+        "bvps": null,
+        "source_page": null
+      },
+      {
+        "name": "Peer D",
+        "pe": 26.0,
+        "ev_ebitda": 15.0,
+        "pb": null,
+        "roe_pct": null,
+        "ev_sales": null,
+        "ltp": null,
+        "eps": null,
+        "bvps": null,
+        "source_page": null
+      }
+    ],
+    "peer_table_page": null
+  },
+  "anchor": {
+    "has_anchor_portion": true,
+    "anchor_price": 200.0,
+    "entries": [
+      {
+        "name": "SBI Mutual Fund A/C SBI Small Cap Fund",
+        "amount_cr": 20.0,
+        "category": null,
+        "tier": null
+      },
+      {
+        "name": "HDFC Mutual Fund - HDFC Mid-Cap Opportunities",
+        "amount_cr": 15.0,
+        "category": null,
+        "tier": null
+      },
+      {
+        "name": "ICICI Prudential Mutual Fund - Smallcap",
+        "amount_cr": 12.0,
+        "category": null,
+        "tier": null
+      },
+      {
+        "name": "Nippon Life India Trustee Ltd - Growth Fund",
+        "amount_cr": 10.0,
+        "category": null,
+        "tier": null
+      },
+      {
+        "name": "Kotak Mahindra Trustee Co - Emerging Equity",
+        "amount_cr": 8.0,
+        "category": null,
+        "tier": null
+      },
+      {
+        "name": "Life Insurance Corporation of India",
+        "amount_cr": 6.0,
+        "category": null,
+        "tier": null
+      },
+      {
+        "name": "HDFC Life Insurance Company Limited",
+        "amount_cr": 4.0,
+        "category": null,
+        "tier": null
+      },
+      {
+        "name": "Government of Singapore",
+        "amount_cr": 10.0,
+        "category": null,
+        "tier": null
+      },
+      {
+        "name": "Smallcap World Fund Inc",
+        "amount_cr": 8.0,
+        "category": null,
+        "tier": null
+      },
+      {
+        "name": "Alpha Opportunities Fund PCC",
+        "amount_cr": 7.0,
+        "category": null,
+        "tier": null
+      }
+    ]
+  },
+  "subscription": {
+    "captured_at": "2026-12-09T15:05:00+05:30",
+    "source": "NSE",
+    "qib_x": 141.1,
+    "nii_x": 67.1,
+    "bnii_x": null,
+    "snii_x": null,
+    "retail_x": 25.0,
+    "total_x": 62.7,
+    "qib_d2_close_x": null
+  },
+  "macro": {
+    "as_of": "2026-12-08",
+    "nifty_close": 26100.0,
+    "nifty_dma50": 25600.0,
+    "nifty_dma200": 24900.0,
+    "nifty_5d_ret_pct": 0.8,
+    "india_vix": 12.6,
+    "midcap150_20d_ret_pct": 3.6,
+    "trailing_hit_rate": 0.8,
+    "trailing_n": 10,
+    "sector_trailing_listing_median_pct": null
+  },
+  "snapshot_type": "FINAL_D3_1515",
+  "decision_at": "2026-12-09T15:15:00+05:30"
+}

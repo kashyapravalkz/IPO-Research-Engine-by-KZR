@@ -1,0 +1,14 @@
+[project]
+name = "ipo-research-engine"
+version = "1.0.0"
+description = "Mainboard IPO Model Research Score: deterministic scoring engine + walk-forward backtester (Phase 1)"
+requires-python = ">=3.12"
+dependencies = ["pydantic>=2.6", "pandas>=2.1", "numpy>=1.26"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+fuzzy = ["rapidfuzz>=3.6"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

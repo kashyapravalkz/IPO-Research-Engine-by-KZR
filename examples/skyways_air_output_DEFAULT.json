@@ -1,0 +1,188 @@
+{
+  "schema_version": "1.0.0",
+  "model_version": "model_v1.3",
+  "label": "Model Research Score",
+  "ipo_id": "SKYWAYS-2026",
+  "company": "Skyways Air Services Ltd",
+  "segment": "MAINBOARD",
+  "mode": "DEFAULT",
+  "snapshot_type": "FINAL_D3_1515",
+  "decision_at": "2026-09-10T15:15:00+05:30",
+  "data_age_min": 10.0,
+  "pillars": {
+    "subscription": {
+      "name": "subscription",
+      "points": 33.6841,
+      "max_points": 34.0,
+      "available": true,
+      "counted_in_total": true,
+      "components": {
+        "qib": 22.0,
+        "bnii": 5.8244,
+        "snii": 3.0,
+        "retail": 2.8597
+      },
+      "metrics": {
+        "qib_x": 139.69,
+        "bnii_x": 87.24,
+        "snii_x": 87.24,
+        "nii_x": 87.24,
+        "retail_x": 25.4,
+        "total_x": 71.25,
+        "qib_velocity": null,
+        "hni_breakeven_gain_pct": 16.6636,
+        "data_age_min": 10.0,
+        "source": "NSE"
+      },
+      "flags": []
+    },
+    "valuation": {
+      "name": "valuation",
+      "points": 10.034,
+      "max_points": 22.0,
+      "available": true,
+      "counted_in_total": true,
+      "components": {
+        "vsm": 7.034,
+        "abs_multiple": 1.0,
+        "peg": 0.0,
+        "waca": 2.0
+      },
+      "metrics": {
+        "route": "STANDARD",
+        "pe_ipo": 48.94,
+        "ev_ebitda_ipo": 26.9056,
+        "ev_sales_ipo": 1.2027,
+        "pb_ipo": 3.1493,
+        "peer_n_valid": 4.0,
+        "peer_median_pe": 41.5,
+        "peer_median_ev_ebitda": 23.5,
+        "peer_median_ev_sales": null,
+        "peer_median_pb_over_roe": null,
+        "vsm_pe_pct": -17.9277,
+        "vsm_ev_ebitda_pct": -14.4918,
+        "vsm_pb_roe_pct": null,
+        "vsm_ev_sales_pct": null,
+        "vsm_pct": -16.5533,
+        "peg": 5.7736,
+        "waca_ratio": 1.6235,
+        "rule_of_40": 22.3026
+      },
+      "flags": []
+    },
+    "anchor": {
+      "name": "anchor",
+      "points": 14.664,
+      "max_points": 15.0,
+      "available": true,
+      "counted_in_total": true,
+      "components": {
+        "tier_quality": 5.664,
+        "dii_share": 4.0,
+        "t1_breadth": 3.0,
+        "concentration": 1.0,
+        "upper_band_price": 1.0
+      },
+      "metrics": {
+        "anchor_total_cr": 100.0,
+        "dii_mf_insurer_share": 0.75,
+        "insurer_pension_share": 0.1,
+        "t1_share": 0.93,
+        "t1_families": 9.0,
+        "top1_family_share": 0.2,
+        "obscure_t3_unknown_share": 0.07,
+        "tier_quality": 0.944
+      },
+      "flags": []
+    },
+    "fundamentals": {
+      "name": "fundamentals",
+      "points": 12.25,
+      "max_points": 19.0,
+      "available": true,
+      "counted_in_total": true,
+      "components": {
+        "rev_growth": 1.5,
+        "pat_growth": 0.75,
+        "hockey_stick": 0.0,
+        "roe": 1.25,
+        "margin_or_roa": 0.5,
+        "leverage": 2.0,
+        "cash_conversion": 1.25,
+        "fresh_share": 1.5,
+        "objects": 0.5,
+        "promoter": 1.0,
+        "litigation": 2.0,
+        "rpt": 0.0
+      },
+      "metrics": {
+        "rev_cagr": 0.1783,
+        "pat_cagr": 0.0848,
+        "pat_margin_pct": 2.26,
+        "ebitda_margin_pct": 4.47,
+        "roe_pct": 14.15,
+        "roa_pct": null,
+        "cash_conversion_cfo_over_ebitda": 0.4149,
+        "profit_spike_ratio": 1.0946,
+        "de_pre": 1.8761,
+        "net_debt_to_equity_post": 0.2752,
+        "fresh_share": 0.6843,
+        "debt_repay_share_of_fresh": 0.5436,
+        "litigation_to_networth_post": 0.0205,
+        "promoter_post_pct": 65.0
+      },
+      "flags": [
+        "HEAVY_DEBT_REPAYMENT_OBJECT"
+      ]
+    },
+    "macro": {
+      "name": "macro",
+      "points": 5.0,
+      "max_points": 10.0,
+      "available": true,
+      "counted_in_total": true,
+      "components": {
+        "nifty_trend": 1.5,
+        "india_vix": 1.5,
+        "midcap_momentum": 1.2,
+        "trailing_hit_rate": 1.8,
+        "sector": -1.0
+      },
+      "metrics": {
+        "as_of": "2026-09-09",
+        "nifty_5d_ret_pct": -0.6,
+        "india_vix": 14.2,
+        "midcap150_20d_ret_pct": 0.5,
+        "trailing_hit_rate": 0.7,
+        "trailing_n": 10.0
+      },
+      "flags": []
+    }
+  },
+  "divergence_penalty": 0.0,
+  "total_score": 75.6321,
+  "regime": "AMBER",
+  "vetoes": [
+    {
+      "code": "V06",
+      "name": "LEVERAGED_DEBT_BAILOUT",
+      "detail": "PAT margin 2.26% (<3.5), D/E pre 1.88 (>1.5), debt repayment 54.4% of fresh (>=40%), IPO P/E 48.9 (>35)"
+    }
+  ],
+  "vetoes_unevaluable": [],
+  "gates_failed": [],
+  "verdict": "AVOID",
+  "explanations": [
+    "VETO V06 LEVERAGED_DEBT_BAILOUT: PAT margin 2.26% (<3.5), D/E pre 1.88 (>1.5), debt repayment 54.4% of fresh (>=40%), IPO P/E 48.9 (>35)",
+    "QIB (ex-anchor) 139.7x, NII 87.2x, retail 25.4x, total 71.2x; implied HNI break-even gain 16.7%",
+    "Valuation (STANDARD): winsorized-peer VSM -16.6% across 4 valid peers",
+    "Anchor: DII (MF+insurer+pension) 75%, 9 Tier-1 families, top family 20%",
+    "Macro regime AMBER"
+  ],
+  "flags": [],
+  "evidence": {},
+  "config_hash": "ece870d2ebad32c8fdd69dc85dc8bfe232fd57cafca3ae392aae566ed1abddf2",
+  "input_hash": "f9850cd901938e89367f3b9d7c68ba91a55d62d268533226feb65cf10f39aa4d",
+  "sha256_hash": "47bc06362bd5d949368429fec4161b5b4f1fe9750029d9877bb9608d55c6e093",
+  "disclaimer": "Private model research output for an invite-only, unpaid test group (<=15 people). Not investment advice and not a SEBI-registered research service. No grey-market premium (GMP) data is collected, stored or shown."
+}

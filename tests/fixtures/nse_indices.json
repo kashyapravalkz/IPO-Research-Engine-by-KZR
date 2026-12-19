@@ -1,0 +1,20 @@
+{
+ "data": [
+  {
+   "index": "NIFTY 50",
+   "last": 26100.5,
+   "oneWeekAgo": 25900.0,
+   "oneMonthAgo": 25500
+  },
+  {
+   "index": "INDIA VIX",
+   "last": 12.8
+  },
+  {
+   "index": "NIFTY MIDCAP 150",
+   "last": 22000,
+   "oneMonthAgo": 21300,
+   "perChange30d": 3.2
+  }
+ ]
+}

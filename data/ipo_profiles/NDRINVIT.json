@@ -1,0 +1,275 @@
+{
+  "symbol": "NDRINVIT",
+  "company": "NDR InvIT Trust",
+  "auto": {
+    "documents_status": {
+      "anchor": {
+        "url": "https://nsearchives.nseindia.com/content/ipo/PREANCHOR_PARAMETERS_NDRINVIT.zip",
+        "ok": false,
+        "entries": 0,
+        "note": "no allottee rows matched shares x price",
+        "at": "2026-12-18T19:20:26+05:30"
+      },
+      "rhp": {
+        "url": "https://nsearchives.nseindia.com/content/ipo/RHP_NDRINVIT.zip",
+        "via": "NSE",
+        "ok": true,
+        "fields": {
+          "document": "OK",
+          "issue_structure": "OK",
+          "peers": "HEADER_NOT_FOUND",
+          "eps": "ROW_NOT_FOUND",
+          "financials": "OK",
+          "market_cap": "SECTION_NOT_FOUND",
+          "anchor": "ROW_NOT_FOUND"
+        },
+        "problems": [
+          {
+            "field": "issue_structure",
+            "code": "OK",
+            "detail": "fresh issue: amount stated; offer for sale: amount stated"
+          },
+          {
+            "field": "peers",
+            "code": "HEADER_NOT_FOUND",
+            "detail": "no P/E column in the header"
+          },
+          {
+            "field": "eps",
+            "code": "ROW_NOT_FOUND",
+            "detail": "no Basic EPS in 'Basis for Offer Price' or the restated summary"
+          },
+          {
+            "field": "financials",
+            "code": "OK",
+            "detail": "3 year(s), consolidated, unit million"
+          },
+          {
+            "field": "market_cap",
+            "code": "SECTION_NOT_FOUND",
+            "detail": "no 'market capitalisation at the upper end' sentence"
+          },
+          {
+            "field": "anchor",
+            "code": "ROW_NOT_FOUND",
+            "detail": "no allottee rows matched shares x price"
+          }
+        ],
+        "parsed": [
+          "financials",
+          "issue_structure"
+        ],
+        "reason": "Partly read. Peers: table header not recognised (no P/E column in the header); Eps: row not found (no Basic EPS in 'Basis for Offer Price' or the restated summary); Market cap: section not found (no 'market capitalisation at the upper end' sentence); Anchor: row not found (no allottee rows matched shares x price).",
+        "note": "Partly read. Peers: table header not recognised (no P/E column in the header); Eps: row not found (no Basic EPS in 'Basis for Offer Price' or the restated summary); Market cap: section not found (no 'market capitalisation at the upper end' sentence); Anchor: row not found (no allottee rows matched shares x price).",
+        "attempts": [
+          {
+            "url": "https://nsearchives.nseindia.com/content/ipo/RHP_NDRINVIT.zip",
+            "result": "ok"
+          }
+        ],
+        "text": {
+          "pages_read": 700,
+          "chars": 2356698,
+          "ocr": false,
+          "bytes": 28454852
+        },
+        "at": "2026-12-18T19:20:26+05:30"
+      }
+    },
+    "industry": "Diversified Commercial Services",
+    "fresh_cr": 450.0,
+    "ofs_cr": 300.0,
+    "issue_size_cr": 750.0,
+    "lot_size": 103,
+    "price_low": 144.0,
+    "price_high": 145.0,
+    "route_inferred": "REG_6_2",
+    "open_date": "2026-12-18",
+    "close_date": "2026-12-22",
+    "status": "OPEN",
+    "documents": [
+      {
+        "title": "Ratios / Basis of Issue Price",
+        "url": "https://nsearchives.nseindia.com/content/ipo/RATIOS_NDRINVIT.zip"
+      },
+      {
+        "title": "Offer Documents",
+        "url": "https://nsearchives.nseindia.com/content/ipo/RHP_NDRINVIT.zip"
+      },
+      {
+        "title": "Bidding Centers",
+        "url": "https://nsearchives.nseindia.com/content/ipo/BIDDING_CENTERS_NDRINVIT.zip"
+      },
+      {
+        "title": "Sample Application Forms",
+        "url": "https://nsearchives.nseindia.com/content/ipo/FORMS_NDRINVIT.zip"
+      },
+      {
+        "title": "Security Parameters (Pre Anchor)",
+        "url": "https://nsearchives.nseindia.com/content/ipo/PREANCHOR_PARAMETERS_NDRINVIT.zip"
+      },
+      {
+        "title": "Security Parameters (Post Anchor)",
+        "url": "https://nsearchives.nseindia.com/content/ipo/POSTANCHOR_PARAMETERS_NDRINVIT.zip"
+      },
+      {
+        "title": "Anchor Allocation Report",
+        "url": "https://nsearchives.nseindia.com/content/ipo/ANCHOR_NDRINVIT.zip"
+      },
+      {
+        "title": "Processing of ASBA Applications",
+        "url": "https://archives.nseindia.com/content/circulars/IPO53197.pdf"
+      }
+    ],
+    "fetched_at": "2026-12-19T18:58:10+05:30"
+  },
+  "updated_at": "2026-12-19T18:58:10+05:30",
+  "rhp": {
+    "fundamentals": {
+      "years": [
+        {
+          "label": "FY24",
+          "revenue_cr": 324.11,
+          "ebitda_cr": null,
+          "pat_cr": 136.73,
+          "cfo_cr": null
+        },
+        {
+          "label": "FY25",
+          "revenue_cr": 420.239,
+          "ebitda_cr": null,
+          "pat_cr": 113.443,
+          "cfo_cr": null
+        },
+        {
+          "label": "FY26",
+          "revenue_cr": 101.559,
+          "ebitda_cr": null,
+          "pat_cr": 37.936,
+          "cfo_cr": null
+        }
+      ],
+      "stub_period": null,
+      "net_worth_pre_cr": null,
+      "total_debt_pre_cr": null,
+      "cash_pre_cr": null,
+      "total_assets_cr": null,
+      "capex_cr": null,
+      "working_capital_cr": null,
+      "debt_repayment_cr": null,
+      "gcp_cr": null,
+      "unidentified_acquisitions_cr": null,
+      "promoter_post_pct": null,
+      "no_identifiable_promoter": false,
+      "waca_18m_inr": null,
+      "waca_not_applicable": false,
+      "litigation_contingent_cr": null,
+      "rpt_pct_revenue": null,
+      "auditor_qualification": false,
+      "auditor_resigned_24m": false,
+      "enforcement_action": false,
+      "wilful_defaulter": false,
+      "citations": {}
+    },
+    "source": "auto_parser",
+    "saved_at": "2026-12-18T19:20:26+05:30"
+  },
+  "rhp_summary": {
+    "issue": {
+      "fresh_cr": 450.0,
+      "ofs_cr": 300.0,
+      "total_cr": 750.0,
+      "source": "RHP cover page",
+      "fresh_pct": 60.0
+    },
+    "financials": [
+      {
+        "year": "FY24",
+        "revenue_cr": 324.11,
+        "ebitda_cr": null,
+        "pat_cr": 136.73
+      },
+      {
+        "year": "FY25",
+        "revenue_cr": 420.239,
+        "ebitda_cr": null,
+        "pat_cr": 113.443
+      },
+      {
+        "year": "FY26",
+        "revenue_cr": 101.559,
+        "ebitda_cr": null,
+        "pat_cr": 37.936
+      }
+    ],
+    "financials_parsed": [
+      {
+        "year": "FY24",
+        "revenue_cr": 324.11,
+        "ebitda_cr": null,
+        "pat_cr": 136.73,
+        "eps": null
+      },
+      {
+        "year": "FY25",
+        "revenue_cr": 420.239,
+        "ebitda_cr": null,
+        "pat_cr": 113.443,
+        "eps": null
+      },
+      {
+        "year": "FY26",
+        "revenue_cr": 101.559,
+        "ebitda_cr": null,
+        "pat_cr": 37.936,
+        "eps": null
+      }
+    ],
+    "eps_basic": null,
+    "eps_year": null,
+    "pe_at_upper_band": null,
+    "pe_stated": null,
+    "peer_pe": [],
+    "peer_median_pe": null,
+    "post_issue_mcap_cr": null,
+    "anchor": null,
+    "checks": [
+      {
+        "check": "NSE fresh + OFS = issue size",
+        "ok": true,
+        "detail": "450.0 + 300.0 vs 750.0"
+      },
+      {
+        "check": "RHP cover matches NSE issue size",
+        "ok": true,
+        "detail": "RHP 750.0 vs NSE 750.0 crore"
+      },
+      {
+        "check": "At least one full year of restated results",
+        "ok": true,
+        "detail": "3 year(s)"
+      },
+      {
+        "check": "Revenue is positive in every year",
+        "ok": true,
+        "detail": "revenue of every year"
+      }
+    ],
+    "fields": {
+      "document": "OK",
+      "issue_structure": "OK",
+      "peers": "HEADER_NOT_FOUND",
+      "eps": "ROW_NOT_FOUND",
+      "financials": "OK",
+      "market_cap": "SECTION_NOT_FOUND",
+      "anchor": "ROW_NOT_FOUND"
+    },
+    "reason": "Partly read. Peers: table header not recognised (no P/E column in the header); Eps: row not found (no Basic EPS in 'Basis for Offer Price' or the restated summary); Market cap: section not found (no 'market capitalisation at the upper end' sentence); Anchor: row not found (no allottee rows matched shares x price).",
+    "sources": {
+      "anchor": "https://nsearchives.nseindia.com/content/ipo/PREANCHOR_PARAMETERS_NDRINVIT.zip",
+      "rhp": "https://nsearchives.nseindia.com/content/ipo/RHP_NDRINVIT.zip"
+    },
+    "engine_source": "auto_parser",
+    "parsed_at": "2026-12-18T19:20:26+05:30"
+  }
+}

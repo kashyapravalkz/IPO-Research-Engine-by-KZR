@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IPO Model Research Score · Mainboard</title>
+<link rel="icon" href="data:,">
+<style>
+  :root {
+    --paper:#f3f5f4; --surface:#fff; --ink:#1a2230; --muted:#5e6b7a; --line:#dce2e0; --soft:#eef1f0; --link:#1d4ed8;
+    --strong:#0a7a48; --good-bg:#d7f0e1; --good-ink:#0b5a37; --watch-bg:#fcebc6; --watch-ink:#7a4d00;
+    --avoid:#b42318; --avoid-bg:#fde2df; --pending-bg:#eceff2; --pending-ink:#4b5563;
+    --num: Bahnschrift, "DIN Alternate", "Roboto Condensed", "Arial Narrow", sans-serif;
+    --text: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, Roboto, "Noto Sans", sans-serif;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; font:14px/1.45 var(--text); background:var(--paper); color:var(--ink); }
+  a { color:var(--link); }
+  .wrap { max-width:1320px; margin:0 auto; padding:0 20px; }
+  header.top { display:flex; flex-wrap:wrap; gap:12px 24px; align-items:flex-end; justify-content:space-between; padding:18px 0 10px; }
+  h1 { font:600 24px/1.1 var(--num); font-stretch:87.5%; margin:0; letter-spacing:.2px; }
+  .lede { color:var(--muted); font-size:13px; margin-top:4px; max-width:70ch; }
+  .ver { font:500 12px var(--text); color:#fff; background:var(--ink); border-radius:5px; padding:2px 7px; vertical-align:4px; margin-left:6px; }
+  .statusbar { display:flex; flex-wrap:wrap; gap:6px 18px; font-size:12.5px; background:var(--surface); border:1px solid var(--line); border-radius:8px; padding:7px 12px; margin:0 0 10px; }
+  .statusbar b { font-weight:600; } .statusbar .on { color:var(--strong); font-weight:600; }
+  .sent-ctl { display:inline-flex; flex-wrap:wrap; align-items:center; gap:4px 10px; }
+  .switch { display:inline-flex; align-items:center; gap:6px; height:24px; padding:0 9px 0 3px; border-radius:999px; border:1px solid #aeb7c1;
+            background:var(--pending-bg); color:var(--pending-ink); font:700 11.5px/1 var(--num); letter-spacing:.5px; cursor:pointer; }
+  .switch .knob { width:18px; height:18px; border-radius:50%; background:#fff; box-shadow:0 0 0 1px #aeb7c1, 0 1px 2px rgba(26,34,48,.25); }
+  .switch.on { flex-direction:row-reverse; padding:0 3px 0 9px; background:var(--strong); border-color:var(--strong); color:#fff; }
+  .switch.on .knob { box-shadow:0 1px 2px rgba(0,0,0,.3); }
+  .switch[aria-busy="true"], select[aria-busy="true"] { opacity:.55; cursor:progress; }
+  .statusbar .sent-ctl label { display:inline-flex; align-items:center; gap:5px; font-size:12.5px; }
+  .statusbar .sent-ctl select { width:auto; margin:0; font:500 12.5px var(--text); border:1px solid var(--line); border-radius:6px; padding:2px 4px; background:var(--surface); color:var(--ink); }
+  .mix { font:600 13px var(--num); font-stretch:87.5%; font-variant-numeric:tabular-nums; }
+  .crowd-tag { display:inline-block; font:600 10.5px/1.6 var(--text); color:#24409a; background:#e3eaff; border-radius:4px; padding:0 6px; margin:3px 0 1px; }
+  .crowd-pill { font:500 12px var(--text); border:1px solid var(--ink); color:var(--ink); border-radius:5px; padding:1px 7px; vertical-align:4px; margin-left:4px; }
+  .crowd-pill.on { border-color:#24409a; background:#e3eaff; color:#24409a; }
+  .market { display:flex; flex-wrap:wrap; gap:6px 18px; font-size:12px; color:var(--muted); }
+  .market b { font:600 15px var(--num); color:var(--ink); margin-left:4px; }
+  nav.tabs { display:flex; gap:4px; border-bottom:1px solid var(--line); margin-top:6px; }
+  nav.tabs button { font:500 14px var(--text); background:none; border:0; border-bottom:3px solid transparent; padding:10px 14px 9px; color:var(--muted); cursor:pointer; }
+  nav.tabs button.on { color:var(--ink); border-bottom-color:var(--ink); }
+  nav.tabs button:focus-visible, button:focus-visible, .chip:focus-visible, tr.ipo-row:focus-visible { outline:2px solid var(--link); outline-offset:2px; }
+  .tab { display:none; padding:14px 0 40px; } .tab.on { display:block; }
+  .toolbar { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:2px 0 12px; }
+  .toolbar .grow { flex:1; }
+  .chip { font:500 13px var(--text); border:1px solid var(--line); background:var(--surface); color:var(--ink); border-radius:999px; padding:5px 12px; cursor:pointer; }
+  .chip .n { font-family:var(--num); color:var(--muted); margin-left:4px; }
+  .chip.on { background:var(--ink); color:#fff; border-color:var(--ink); } .chip.on .n { color:#cfd6dd; }
+  button.act { font:500 13px var(--text); border-radius:8px; border:1px solid var(--ink); background:var(--ink); color:#fff; padding:7px 14px; cursor:pointer; }
+  button.ghost { background:var(--surface); color:var(--ink); }
+  .note { font-size:12px; color:var(--muted); }
+
+  /* the board */
+  .board { background:var(--surface); border:1px solid var(--line); border-radius:10px; overflow:hidden; }
+  table.tbl { width:100%; border-collapse:collapse; table-layout:fixed; }
+  table.tbl th { font:500 12px var(--text); color:var(--muted); text-align:left; padding:9px 10px; border-bottom:1px solid var(--line); background:#fafbfb; }
+  table.tbl td { padding:11px 10px; border-bottom:1px solid var(--line); vertical-align:top; overflow-wrap:anywhere; }
+  table.tbl th.r, table.tbl td.r { text-align:right; }
+  tr.ipo-row { cursor:pointer; }
+  tr.ipo-row:hover > td { background:#f8faf9; }
+  tr.ipo-row > td:first-child, tr.card-row > td:first-child { box-shadow: inset 5px 0 0 var(--stripe, transparent); padding-left:16px; }
+  .r-STRONG_APPLY { --stripe:var(--strong); } .r-APPLY_GOOD { --stripe:#58b984; } .r-WATCH_MODERATE { --stripe:#e0a43a; }
+  .r-AVOID { --stripe:var(--avoid); } .r-PENDING { --stripe:#b9c1ca; }
+  .name { font-weight:600; font-size:14.5px; line-height:1.25; }
+  .meta { font-size:12px; color:var(--muted); margin-top:2px; }
+  .fig { font-family:var(--num); font-stretch:87.5%; font-variant-numeric:tabular-nums; }
+  .px { font:600 18px/1.1 var(--num); font-stretch:87.5%; font-variant-numeric:tabular-nums; }
+  .g-pos { color:var(--strong); } .g-neg { color:var(--avoid); } .g-flat { color:var(--watch-ink); }
+  .st { display:inline-block; font:600 11px/1.6 var(--text); padding:0 7px; border-radius:5px; margin-right:6px; }
+  .st-OPEN { background:var(--good-bg); color:var(--good-ink); } .st-UPCOMING { background:#e3eaff; color:#24409a; }
+  .st-CLOSING_TODAY { background:var(--avoid); color:#fff; } .st-CLOSED { background:var(--soft); color:var(--pending-ink); }
+  .sub { display:grid; grid-template-columns:auto 1fr auto 1fr; gap:1px 6px; font-size:12px; align-items:baseline; }
+  .sub span { color:var(--muted); white-space:nowrap; overflow-wrap:normal; } .sub b { white-space:nowrap; font:500 14px var(--num); font-stretch:87.5%; font-variant-numeric:tabular-nums; }
+  .sub b.tot { font-weight:700; }
+  .sig { display:inline-block; font:700 12.5px/1 var(--num); letter-spacing:.3px; padding:6px 9px 5px; border-radius:6px; white-space:nowrap; }
+  .s-STRONG_APPLY { background:var(--strong); color:#fff; } .s-APPLY_GOOD { background:var(--good-bg); color:var(--good-ink); }
+  .s-WATCH_MODERATE { background:var(--watch-bg); color:var(--watch-ink); } .s-AVOID { background:var(--avoid); color:#fff; }
+  .s-PENDING { background:var(--pending-bg); color:var(--pending-ink); }
+  .meta.rhp { color:var(--good-ink); }
+  .rhp-why { cursor:help; } .rhp-why .info { color:var(--link); } .bad-why { color:#8a4b00; }
+  .ext-sent { margin-top:16px; border:1px dashed #b9c1ca; background:#f7f8fa; border-radius:10px; padding:12px 14px; }
+  .ext-sent h3 { font:600 15px var(--text); margin:0 0 4px; }
+  .ext-sent .facts { margin:10px 0; }
+  .warnbox { background:#fff4e0; border-left:4px solid #e0a43a; padding:8px 10px; border-radius:4px; font-size:13px; margin:6px 0; }
+  .infobox { background:#e8efff; border-left:4px solid #4a6fd8; padding:8px 10px; border-radius:4px; font-size:13px; margin:6px 0; }
+  .tone { display:inline-block; font:600 11px/1.6 var(--text); padding:0 6px; border-radius:4px; margin-right:6px; }
+  .tone-BULLISH { background:var(--good-bg); color:var(--good-ink); } .tone-BEARISH { background:var(--avoid-bg); color:var(--avoid); }
+  .tone-NEUTRAL { background:var(--pending-bg); color:var(--pending-ink); }
+  ul.mentions { list-style:none; padding:0; margin:6px 0 0; } ul.mentions li { padding:5px 0; border-bottom:1px solid var(--line); font-size:13px; }
+  .tag-qib { color:var(--good-ink); border-color:#9fd6b5; background:#f1faf4; }
+  .tag { display:inline-block; font-size:11px; color:var(--muted); border:1px solid var(--line); border-radius:4px; padding:0 5px; margin-left:6px; vertical-align:2px; }
+  .why { font-size:12.5px; color:var(--ink); margin-top:6px; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
+  tr.detail-row > td { background:#fbfcfb; padding:0; }
+  .empty { padding:22px; color:var(--muted); }
+
+  /* drill-down */
+  .detail { padding:16px 18px 18px; border-left:5px solid var(--stripe, var(--line)); }
+  .headline { display:flex; flex-wrap:wrap; gap:8px 12px; align-items:center; }
+  .headline .sig { font-size:15px; padding:8px 12px 7px; }
+  .facts { display:grid; grid-template-columns:repeat(auto-fit, minmax(170px, 1fr)); gap:10px; margin:14px 0; }
+  .fact { background:var(--surface); border:1px solid var(--line); border-radius:8px; padding:9px 12px; }
+  .fact .k { font-size:12px; color:var(--muted); } .fact .v { font:600 20px/1.2 var(--num); font-stretch:87.5%; margin-top:2px; }
+  .cols { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  .panel { background:var(--surface); border:1px solid var(--line); border-radius:8px; padding:12px 14px; }
+  .panel h3 { font:600 14px var(--text); margin:0 0 8px; }
+  .veto { border-left:4px solid var(--avoid); background:#fff5f4; padding:7px 10px; margin:6px 0; border-radius:4px; font-size:13px; }
+  .gate { border-left:4px solid #e0a43a; background:#fffaf0; padding:6px 10px; margin:6px 0; border-radius:4px; font-size:13px; }
+  .msg { background:var(--soft); padding:7px 10px; border-radius:6px; font-size:13px; margin:6px 0; }
+  .err { background:#fff1f0; color:#a1261b; border:1px solid #f4c7c3; padding:10px 12px; border-radius:8px; margin:8px 0; }
+  .pbar { height:7px; background:var(--soft); border-radius:4px; overflow:hidden; margin-bottom:6px; } .pbar > span { display:block; height:100%; background:var(--ink); }
+  .kv { display:flex; justify-content:space-between; gap:10px; font-size:13px; margin:3px 0; }
+  table.mini { width:100%; border-collapse:collapse; font-size:12.5px; margin-top:6px; }
+  table.mini th, table.mini td { padding:4px 6px; border-bottom:1px solid var(--line); text-align:right; }
+  table.mini th:first-child, table.mini td:first-child { text-align:left; }
+  details summary { cursor:pointer; color:var(--link); font-size:13px; margin:6px 0; }
+  code { font-size:11px; word-break:break-all; }
+  .ok { color:var(--strong); font-weight:600; } .bad { color:var(--avoid); font-weight:600; } .muted { color:var(--muted); }
+  section.block { margin-top:18px; }
+  section.block h2 { font:600 17px var(--num); font-stretch:87.5%; margin:0 0 8px; }
+
+  /* past tab summary doubles as the filter */
+  .sumbar { display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:8px; margin-bottom:10px; }
+  .sumbar button { text-align:left; background:var(--surface); border:1px solid var(--line); border-radius:8px; padding:9px 12px; cursor:pointer; font:inherit; color:inherit; }
+  .sumbar button.on { border-color:var(--ink); box-shadow:inset 0 0 0 1px var(--ink); }
+  .sumbar .big { font:600 18px var(--num); font-stretch:87.5%; margin-top:6px; display:block; }
+  input.search { font:inherit; padding:6px 10px; border:1px solid var(--line); border-radius:8px; min-width:220px; }
+
+  /* manual tab (form kept from v1.2) */
+  main#tab-manual.on { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr); gap:18px; }
+  .card { background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:14px 16px; margin-bottom:14px; }
+  .card h2 { font:600 15px var(--text); margin:0 0 10px; display:flex; justify-content:space-between; gap:8px; }
+  .card h2 small { color:var(--muted); font-weight:400; font-size:12px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(150px,1fr)); gap:10px; }
+  label { display:block; font-size:12px; color:var(--muted); }
+  input[type=text], input[type=number], input[type=date], select, textarea { width:100%; margin-top:3px; padding:7px 8px; border:1px solid var(--line); border-radius:7px; font:inherit; background:#fff; color:var(--ink); }
+  textarea { min-height:110px; font-family:ui-monospace, Consolas, monospace; font-size:13px; }
+  .check { display:flex; gap:6px; align-items:center; font-size:13px; color:var(--ink); margin-top:6px; }
+  .bar { display:flex; flex-wrap:wrap; gap:10px; align-items:end; } .bar > div { min-width:170px; flex:1; }
+  #tab-manual button { font:500 14px var(--text); border-radius:8px; border:1px solid var(--ink); background:var(--ink); color:#fff; padding:9px 16px; cursor:pointer; }
+  #tab-manual button.ghost { background:#fff; color:var(--ink); }
+  .actions { display:flex; gap:10px; position:sticky; bottom:0; background:var(--paper); padding:10px 0; }
+  .card table { width:100%; border-collapse:collapse; font-size:13px; } .card th, .card td { padding:4px; }
+  .full-only.hidden { display:none; }
+
+  @media (max-width: 1100px) { .cols { grid-template-columns:1fr; } main#tab-manual.on { grid-template-columns:1fr; } }
+  @media (min-width: 861px) and (max-width: 1180px) { .sub { grid-template-columns:auto 1fr; } }
+  /* phones and narrow windows: every IPO becomes a card, nothing scrolls sideways */
+  @media (max-width: 860px) {
+    table.tbl thead, table.tbl colgroup { display:none; }
+    table.tbl, table.tbl tbody, table.tbl tr, table.tbl td { display:block; width:100%; }
+    tr.ipo-row, tr.card-row { border-bottom:1px solid var(--line); box-shadow: inset 5px 0 0 var(--stripe, transparent); padding:10px 12px 12px 18px;
+                 display:grid !important; grid-template-columns:1fr 1fr; gap:8px 14px; }
+    tr.ipo-row > td, tr.card-row > td { border:0; padding:0 !important; box-shadow:none !important; }
+    table.tbl td.lead { grid-column:1 / -1; order:-2; }
+    tr.ipo-row > td.sigcell { grid-column:1 / -1; order:-1; }
+    tr.ipo-row > td[data-label]::before, tr.card-row > td[data-label]::before { content:attr(data-label); display:block; font-size:11px; color:var(--muted); }
+    table.tbl td.lead::before, tr.ipo-row > td.sigcell::before { display:none !important; }
+    table.tbl td.r { text-align:left; }
+    tr.detail-row { display:block; }
+  }
+  @media (max-width: 520px) { nav.tabs button { padding:10px 8px 9px; font-size:13px; } .market { gap:4px 12px; } }
+  @media (prefers-reduced-motion: no-preference) { tr.detail-row .detail { animation: open .18s ease-out; } }
+  @keyframes open { from { opacity:0; transform:translateY(-4px); } to { opacity:1; transform:none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div>
+    <h1>IPO Model Research Score <span class="ver" id="app-version"></span><span class="crowd-pill" id="sent-pill" title="External sentiment switch (status bar below)">crowd off</span></h1>
+    <div class="lede">Mainboard IPOs straight from NSE, with an estimated listing price worked out from subscription, valuation and anchor data. No grey-market premium is used. Private research for invited testers, not investment advice.</div>
+  </div>
+  <div class="market" id="market"></div>
+</header>
+<nav class="tabs" role="tablist">
+  <button data-tab="live" class="on" role="tab">Live and upcoming</button>
+  <button data-tab="past" role="tab">Past IPOs</button>
+  <button data-tab="manual" role="tab">Score by hand</button>
+</nav>
+
+<section class="tab on" id="tab-live">
+  <div class="toolbar">
+    <div id="live-filters" class="toolbar" style="margin:0"></div>
+    <div class="grow"></div>
+    <span class="note" id="live-meta">loading from NSE…</span>
+    <button class="act ghost" id="live-refresh">Refresh now</button>
+  </div>
+  <div id="live-errors"></div>
+  <div class="statusbar" id="statusbar">Loading status…</div>
+  <div class="board">
+    <table class="tbl" id="live-table">
+      <colgroup><col style="width:21%"><col style="width:10%"><col style="width:11%"><col style="width:15%"><col style="width:13%"><col style="width:10%"><col style="width:20%"></colgroup>
+      <thead><tr><th>IPO and status</th><th>Dates</th><th>Issue price and lot</th><th>Live subscription</th><th>Est. listing price</th><th class="r">Est. profit per lot</th><th>Signal</th></tr></thead>
+      <tbody id="live-body"><tr><td colspan="7" class="empty">Fetching from NSE…</td></tr></tbody>
+    </table>
+  </div>
+  <p class="note">Click an IPO for the full breakdown. Every open and upcoming IPO has an estimate. Before the closing day it is early: from bids so far (past IPOs whose final subscription was at least this much), from RHP data when it has been parsed, or from the typical recent listing when there is nothing else yet. On the closing day it switches to the subscription estimate tested on past IPOs, firm from 2:30 pm.</p>
+  <section class="block ext-sent" id="sent-board"><h3 id="sent-board-title">External Market &amp; Social Sentiment (0% Weight Impact)</h3>
+    <div class="note" id="sent-board-note">Crowd mood for each live IPO from Google News India and Reddit, loaded after the board. With the switch OFF it changes nothing above. Grey-market items are dropped and only counted. Click an IPO above for its headlines.</div>
+    <div class="board" style="margin-top:8px"><table class="tbl" id="sent-table"><tbody><tr><td class="empty">Waiting for the live board…</td></tr></tbody></table></div>
+  </section>
+  <section class="block"><h2>What each signal has meant</h2><div id="tier-legend" class="note">loading…</div></section>
+  <section class="block"><h2>Recently listed</h2>
+    <div class="board"><table class="tbl" id="recent-table"></table></div></section>
+</section>
+
+<section class="tab" id="tab-past">
+  <div class="sumbar" id="past-sum"></div>
+  <div class="toolbar">
+    <input class="search" type="search" id="past-search" placeholder="Search company">
+    <div class="grow"></div>
+    <span class="note" id="past-meta">loading…</span>
+    <button class="act ghost" id="past-refresh">Update recent listings from NSE</button>
+  </div>
+  <div id="past-errors"></div>
+  <div class="board"><table class="tbl" id="past-table"></table></div>
+  <p class="note">Each row shows what the signal would have been at 3:15 pm on the closing day, using only IPOs that had listed before it.</p>
+</section>
+</div>
+
+<main class="tab wrap" id="tab-manual">
+<section id="form-col">
+  <div class="card">
+    <div class="bar">
+      <div><label>APPLY bar for the 5-pillar score
+        <select id="strict">
+          <option value="75">Strict: 75+ (right 96% in the backtest)</option>
+          <option value="65">Balanced: 65+ (right 92%)</option>
+        </select></label></div>
+      <div><label>Mode
+        <select id="mode" data-path="mode">
+          <option value="QUICK">Quick: subscription + market (backtested)</option>
+          <option value="FULL">Full: all five pillars (locked live rules)</option>
+        </select></label></div>
+      <div><label>Snapshot
+        <select data-path="snapshot_type">
+          <option value="FINAL_D3_1515">FINAL: Day-3 decision (15:15 IST)</option>
+          <option value="PRELIM">Early read (Day 1–2 numbers)</option>
+        </select></label></div>
+      <div><label>Load example <select id="examples"><option value="">—</option></select></label></div>
+      <div><label>Load saved <select id="saved"><option value="">—</option></select></label></div>
+    </div>
+  </div>
+
+  <div class="card"><h2>1 · Issue basics <small>required: name, issue price</small></h2>
+    <div class="grid">
+      <label>Company<input type="text" data-path="issue.company" placeholder="e.g. Skyways Air Services"></label>
+      <label>Issue price / upper band (₹)<input type="number" step="any" data-path="issue.cap_price"></label>
+      <label>Lower band (₹)<input type="number" step="any" data-path="issue.price_band_low"></label>
+      <label>Lot size (shares)<input type="number" step="1" data-path="issue.lot_size"></label>
+      <label>Issue size (₹ cr)<input type="number" step="any" data-path="issue.issue_size_cr"></label>
+      <label>Fresh issue (₹ cr)<input type="number" step="any" data-path="issue.fresh_cr"></label>
+      <label>OFS (₹ cr)<input type="number" step="any" data-path="issue.ofs_cr"></label>
+      <label>Issue close date<input type="date" data-path="issue.close_date"></label>
+      <label>ICDR route<select data-path="issue.route"><option value="REG_6_1">Reg 6(1) profitable</option><option value="REG_6_2">Reg 6(2) QIB route</option></select></label>
+      <label>Sector type<select data-path="issue.sector_class"><option value="NON_FINANCIAL">Non-financial</option><option value="BFSI">Bank / NBFC / insurer</option></select></label>
+      <label>Sector (text)<input type="text" data-path="issue.sector"></label>
+      <label>Your application (₹)<input type="number" step="any" data-path="application_amount_inr" placeholder="lot × price, or 15000"></label>
+    </div>
+  </div>
+
+  <div class="card"><h2>2 · Subscription <small>QIB is ex-anchor · in times (x)</small></h2>
+    <div class="grid">
+      <label>QIB (x)<input type="number" step="any" data-path="subscription.qib_x"></label>
+      <label>bNII &gt;₹10L (x)<input type="number" step="any" data-path="subscription.bnii_x"></label>
+      <label>sNII ₹2–10L (x)<input type="number" step="any" data-path="subscription.snii_x"></label>
+      <label>NII total (x) if no split<input type="number" step="any" data-path="subscription.nii_x"></label>
+      <label>Retail (x)<input type="number" step="any" data-path="subscription.retail_x"></label>
+      <label>Total (x)<input type="number" step="any" data-path="subscription.total_x"></label>
+      <label>Numbers read at (HH:MM)<input type="text" data-path="subscription.read_at" placeholder="15:10"></label>
+      <label>These numbers are<select data-path="subscription.numbers_basis"><option value="LIVE_1515">Live Day-3 (~15:15)</option><option value="FINAL_EOD">Final, after close</option></select></label>
+      <label>Day-2 close QIB (x), optional<input type="number" step="any" data-path="subscription.qib_d2_close_x"></label>
+    </div>
+  </div>
+
+  <div class="card"><h2>3 · Market (optional) <small>use yesterday's closes</small></h2>
+    <div class="grid">
+      <label>Nifty 50 close<input type="number" step="any" data-path="macro.nifty_close"></label>
+      <label>Nifty 50-day avg<input type="number" step="any" data-path="macro.nifty_dma50"></label>
+      <label>Nifty 200-day avg<input type="number" step="any" data-path="macro.nifty_dma200"></label>
+      <label>Nifty 5-day change %<input type="number" step="any" data-path="macro.nifty_5d_ret_pct"></label>
+      <label>India VIX<input type="number" step="any" data-path="macro.india_vix"></label>
+      <label>Midcap 150 20-day %<input type="number" step="any" data-path="macro.midcap150_20d_ret_pct"></label>
+      <label>Last 10 listings opened ≥ issue (%)<input type="number" step="any" data-path="macro.trailing_hit_rate_pct"></label>
+      <label>Sector listing median % (if known)<input type="number" step="any" data-path="macro.sector_trailing_listing_median_pct"></label>
+    </div>
+  </div>
+
+  <div class="card full-only"><h2>4 · Valuation <small>Full mode · from RHP "Basis for Offer Price"</small></h2>
+    <div class="grid">
+      <label>Post-issue shares (count)<input type="number" step="any" data-path="issue.post_issue_shares"></label>
+      <label>or post-issue market cap (₹ cr)<input type="number" step="any" data-path="issue.post_issue_mcap_cr"></label>
+    </div>
+    <div class="grid" style="margin-top:8px">
+      <label>Peer P/E list (comma separated)<input type="text" data-path="valuation.peer_pe" placeholder="32, 28, 35"></label>
+      <label>Peer EV/EBITDA list (same order)<input type="text" data-path="valuation.peer_ev_ebitda"></label>
+      <label>BFSI: peer P/B list<input type="text" data-path="valuation.peer_pb"></label>
+      <label>BFSI: peer ROE % list<input type="text" data-path="valuation.peer_roe"></label>
+    </div>
+    <label class="check"><input type="checkbox" data-path="valuation.no_listed_peers"> No listed peers in the RHP</label>
+  </div>
+
+  <div class="card full-only"><h2>5 · Fundamentals <small>Full mode · ₹ cr, full audited years, oldest first</small></h2>
+    <table>
+      <tr><th>Year</th><th>Revenue</th><th>EBITDA</th><th>PAT</th><th>Op. cash flow</th></tr>
+      <tr><td><input type="text" data-path="fundamentals.years.0.label" placeholder="FY24"></td><td><input type="number" step="any" data-path="fundamentals.years.0.revenue_cr"></td><td><input type="number" step="any" data-path="fundamentals.years.0.ebitda_cr"></td><td><input type="number" step="any" data-path="fundamentals.years.0.pat_cr"></td><td><input type="number" step="any" data-path="fundamentals.years.0.cfo_cr"></td></tr>
+      <tr><td><input type="text" data-path="fundamentals.years.1.label" placeholder="FY25"></td><td><input type="number" step="any" data-path="fundamentals.years.1.revenue_cr"></td><td><input type="number" step="any" data-path="fundamentals.years.1.ebitda_cr"></td><td><input type="number" step="any" data-path="fundamentals.years.1.pat_cr"></td><td><input type="number" step="any" data-path="fundamentals.years.1.cfo_cr"></td></tr>
+      <tr><td><input type="text" data-path="fundamentals.years.2.label" placeholder="FY26"></td><td><input type="number" step="any" data-path="fundamentals.years.2.revenue_cr"></td><td><input type="number" step="any" data-path="fundamentals.years.2.ebitda_cr"></td><td><input type="number" step="any" data-path="fundamentals.years.2.pat_cr"></td><td><input type="number" step="any" data-path="fundamentals.years.2.cfo_cr"></td></tr>
+    </table>
+    <div class="grid" style="margin-top:10px">
+      <label>Net worth, pre-issue<input type="number" step="any" data-path="fundamentals.net_worth_pre_cr"></label>
+      <label>Total debt, pre-issue<input type="number" step="any" data-path="fundamentals.total_debt_pre_cr"></label>
+      <label>Cash, pre-issue<input type="number" step="any" data-path="fundamentals.cash_pre_cr"></label>
+      <label>Total assets (BFSI)<input type="number" step="any" data-path="fundamentals.total_assets_cr"></label>
+      <label>Objects: capex<input type="number" step="any" data-path="fundamentals.capex_cr"></label>
+      <label>Objects: working capital<input type="number" step="any" data-path="fundamentals.working_capital_cr"></label>
+      <label>Objects: debt repayment<input type="number" step="any" data-path="fundamentals.debt_repayment_cr"></label>
+      <label>Objects: general corporate<input type="number" step="any" data-path="fundamentals.gcp_cr"></label>
+      <label>Objects: unidentified acquisitions<input type="number" step="any" data-path="fundamentals.unidentified_acquisitions_cr"></label>
+      <label>Promoter holding post-issue %<input type="number" step="any" data-path="fundamentals.promoter_post_pct"></label>
+      <label>WACA, last 18 months (₹/share)<input type="number" step="any" data-path="fundamentals.waca_18m_inr"></label>
+      <label>Litigation + contingent (₹ cr)<input type="number" step="any" data-path="fundamentals.litigation_contingent_cr"></label>
+      <label>Related-party revenue %<input type="number" step="any" data-path="fundamentals.rpt_pct_revenue"></label>
+    </div>
+    <label class="check"><input type="checkbox" data-path="fundamentals.no_identifiable_promoter"> No identifiable promoter</label>
+    <label class="check"><input type="checkbox" data-path="fundamentals.waca_not_applicable"> RHP says no share transactions in 18 months (WACA n/a)</label>
+    <label class="check"><input type="checkbox" data-path="fundamentals.auditor_qualification"> Auditor qualification / adverse CARO remark</label>
+    <label class="check"><input type="checkbox" data-path="fundamentals.auditor_resigned_24m"> Auditor resigned in last 24 months</label>
+    <label class="check"><input type="checkbox" data-path="fundamentals.enforcement_action"> SEBI / ED / CBI action against company or promoter</label>
+    <label class="check"><input type="checkbox" data-path="fundamentals.wilful_defaulter"> Promoter or company is a wilful defaulter</label>
+  </div>
+
+  <div class="card full-only"><h2>6 · Anchor book <small>Full mode · from the T-1 anchor allocation</small></h2>
+    <div class="grid">
+      <label>Anchor price (₹)<input type="number" step="any" data-path="anchor.anchor_price"></label>
+    </div>
+    <label class="check"><input type="checkbox" data-path="anchor.no_anchor_portion"> Issue had no anchor portion</label>
+    <label style="margin-top:8px">One anchor per line: name, amount in ₹ crore
+      <textarea data-path="anchor.entries_text" placeholder="SBI Mutual Fund A/C SBI Small Cap Fund, 20&#10;Life Insurance Corporation of India, 6"></textarea></label>
+  </div>
+
+  <div class="card"><h2>Owner only: save RHP data to the IPO's profile <small>the live board then uses it for everyone</small></h2>
+    <div class="bar"><div><label>NSE symbol <input type="text" id="profile-symbol" placeholder="e.g. CARLSBERG"></label></div>
+    <div style="flex:0"><button class="ghost" id="save-profile">Save valuation / fundamentals / anchors</button></div></div>
+    <div id="profile-msg" class="small"></div></div>
+  <div class="actions">
+    <button id="score">Score this IPO</button>
+    <button class="ghost" id="clear">Clear</button>
+  </div>
+</section>
+
+<section id="result-col">
+  <div class="card" id="placeholder">
+    <h2>Result</h2>
+    <p class="muted">Fill in at least the issue basics and the subscription numbers, then press <b>Score this IPO</b>. Or load an example to see how it works.</p>
+    <div id="accuracy-intro"></div>
+  </div>
+  <div id="result"></div>
+</section>
+</main>
+<script>
+const $ = (s, el=document) => el.querySelector(s);
+const $$ = (s, el=document) => Array.from(el.querySelectorAll(s));
+const isNum = x => x !== null && x !== undefined && !Number.isNaN(Number(x));
+const fmt = (x, d=1) => isNum(x) ? Number(x).toFixed(d) : "–";
+const pct = (x, d=0) => isNum(x) ? (100 * x).toFixed(d) + "%" : "–";
+const sgn = (x, d=1) => isNum(x) ? (x >= 0 ? "+" : "−") + Math.abs(Number(x)).toFixed(d) + "%" : "–";
+const inr = x => isNum(x) ? (x < 0 ? "−₹" : "₹") + Math.abs(Math.round(x)).toLocaleString("en-IN") : "–";
+const sinr = x => isNum(x) ? (x >= 0 ? "+₹" : "−₹") + Math.abs(Math.round(x)).toLocaleString("en-IN") : "–";
+const rs = x => isNum(x) ? "₹" + Number(x).toLocaleString("en-IN", {maximumFractionDigits: Number(x) < 100 ? 2 : 0}) : "–";
+const xx = v => isNum(v) ? (Number(v) >= 100 ? Math.round(v) : Number(v) >= 10 ? Number(v).toFixed(1) : Number(v).toFixed(2)) + "x" : "–";
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const gcls = g => !isNum(g) ? "" : g >= 3 ? "g-pos" : g < 0 ? "g-neg" : "g-flat";
+const T = () => { const s = document.getElementById("strict"); return s ? s.value : "75"; };
+const dshort = s => s ? new Date(s + (s.length === 10 ? "T00:00:00" : "")).toLocaleDateString("en-IN", {day: "numeric", month: "short"}) : "–";
+function drange(a, b) {
+  if (!a || !b) return `${dshort(a)} – ${dshort(b)}`;
+  const A = new Date(a + "T00:00:00"), B = new Date(b + "T00:00:00");
+  return A.getMonth() === B.getMonth() ? `${A.getDate()}–${dshort(b)}` : `${dshort(a)} – ${dshort(b)}`;
+}
+const tshort = s => s ? new Date(s).toLocaleTimeString("en-IN", {hour: "numeric", minute: "2-digit"}) : "";
+
+const BADGE = {STRONG_APPLY: "STRONG APPLY", APPLY_GOOD: "APPLY / GOOD", WATCH_MODERATE: "WATCH / MODERATE", AVOID: "AVOID", PENDING: "PENDING"};
+const STATUS = {OPEN: "Open", UPCOMING: "Upcoming", CLOSING_TODAY: "Closes today", CLOSED: "Closed"};
+const codeOf = a => (a && BADGE[a.badge]) ? a.badge : "PENDING";
+function sig(a) {
+  if (!a) return "–";
+  const code = codeOf(a);
+  let tag = "";
+  if (code === "AVOID") tag = a.avoid_kind === "HARD_VETO" ? "hard veto" : "low gain";
+  else if (a.provisional && code !== "PENDING") tag = a.stage === "DAY3_LIVE" ? "live" : "early";
+  const f = a.flags || [];
+  const extra = f.includes("EARLY_QIB_STRONG") || f.includes("EARLY_QIB") ? `<span class="tag tag-qib">institutions bidding early</span>`
+    : f.includes("WEAK_EARLY_DEMAND") ? `<span class="tag">weak so far</span>` : "";
+  return `<span class="sig s-${code}">${BADGE[code]}</span>${tag ? `<span class="tag">${tag}</span>` : ""}${extra}`;
+}
+async function api(path, opts) {
+  try { const r = await fetch(path, opts); return await r.json(); }
+  catch (e) { return {ok: false, error: "The local server did not answer. Is python app.py still running?"}; }
+}
+
+// ------------------------------------------------------------------ tabs
+$$("nav.tabs button").forEach(b => b.addEventListener("click", () => showTab(b.dataset.tab)));
+function showTab(name) {
+  $$("nav.tabs button").forEach(b => b.classList.toggle("on", b.dataset.tab === name));
+  $$(".tab").forEach(t => t.classList.toggle("on", t.id === "tab-" + name));
+  if (name === "past" && !pastLoaded) loadPast(false);
+}
+
+// ------------------------------------------------------------------ live board
+let liveRows = [], liveFilter = "", liveTiers = [];
+function daysTo(s) { if (!s) return null; const d = new Date(s + "T00:00:00"), t = new Date(); t.setHours(0, 0, 0, 0); return Math.round((d - t) / 864e5); }
+function whenText(r) {
+  if (r.status === "UPCOMING") { const n = daysTo(r.open_date); return n === null ? "dates not announced" : n <= 1 ? "opens tomorrow" : `opens in ${n} days`; }
+  if (r.status === "OPEN") { const n = daysTo(r.close_date); return n === 1 ? "closes tomorrow" : `closes in ${n} days`; }
+  if (r.status === "CLOSING_TODAY") return r.stage === "DAY3_LIVE" ? "firm signal at 2:30 pm" : r.stage === "DAY3_ACTIONABLE" ? "bids close at 5 pm" : "bidding closed";
+  return "waiting to list";
+}
+function subCell(r) {
+  if (!isNum(r.total_x)) return `<span class="meta">${r.status === "UPCOMING" ? "Bidding not started" : "No numbers from NSE yet"}</span>`;
+  return `<div class="sub"><span>QIB</span><b>${xx(r.qib_x)}</b><span>NII</span><b>${xx(r.nii_x)}</b>
+    <span>Retail</span><b>${xx(r.retail_x)}</b><span>Total</span><b class="tot">${xx(r.total_x)}</b></div>
+    <div class="meta">${r.subscription_as_of ? "as of " + dshort(r.subscription_as_of.slice(0, 10)) + ", " + tshort(r.subscription_as_of) : ""}</div>`;
+}
+const BASIS_LABEL = {EARLY_BIDS: "early, from bids so far", RHP_QUALITY: "early, from RHP data", BASE_RATE: "early, typical listing"};
+const RHP_REASON = {OK: "read", NO_SOURCE: "no RHP found on NSE or SEBI yet", DOWNLOAD_FAILED: "download failed",
+  NOT_A_PDF: "link returned a web page, not a PDF", BAD_PDF: "PDF could not be opened", SCANNED_NO_TEXT: "scanned PDF with no text layer",
+  SECTION_NOT_FOUND: "section not found", HEADER_NOT_FOUND: "table header not recognised", ROW_NOT_FOUND: "row not found",
+  UNIT_UNKNOWN: "unit (lakh / million / crore) unknown", SANITY_REJECTED: "rejected by a sanity check"};
+const FIELD_NAME = {document: "Document", issue_structure: "Issue structure", financials: "Financials", eps: "EPS", peers: "Peer P/E",
+  market_cap: "Market cap", anchor: "Anchor book"};
+function rhpTooltip(d) {
+  if (!d) return "";
+  const lines = [d.reason || d.note || ""];
+  (d.problems || []).filter(x => x.code !== "OK").forEach(x => lines.push(`${FIELD_NAME[x.field] || x.field}: ${RHP_REASON[x.code] || x.code}${x.detail ? " – " + x.detail : ""}`));
+  (d.attempts || []).forEach(a => lines.push(`Tried ${a.url}: ${a.result}`));
+  if (d.text && d.text.pages_read) lines.push(`Read ${d.text.pages_read} pages, ${d.text.chars} characters${d.text.ocr ? " (OCR)" : ""}.`);
+  lines.push("Full log: data/logs/rhp_fetcher.log");
+  return lines.filter(Boolean).join("\n");
+}
+function rhpShort(d) {
+  const f = d.fields || {};
+  const bad = Object.entries(f).filter(([, c]) => c !== "OK");
+  if (!bad.length) return d.reason || d.note || "read";
+  const [field, code] = f.document && f.document !== "OK" ? ["document", f.document] : bad[0];
+  const det = ((d.problems || []).slice().reverse().find(x => x.field === field && x.code === code) || {}).detail || "";
+  const head = field === "document" ? "" : (FIELD_NAME[field] || field) + ": ";
+  return head + (RHP_REASON[code] || code) + (det && det.length < 60 ? ` (${det})` : "") + (bad.length > 1 ? ` +${bad.length - 1} more` : "");
+}
+function rhpStatus(r) {
+  const p = r.profile || {}, d = (p.documents || {}).rhp, s = r.rhp_summary;
+  if (p.source === "manual") return `<div class="meta rhp">RHP: owner's data in use</div>`;
+  const tip = esc(rhpTooltip(d));
+  const partial = d && d.fields && Object.entries(d.fields).some(([, c]) => c !== "OK");
+  if (s) return rhpLine(s) + (partial ? `<div class="meta rhp-why" title="${tip}">Partly read: ${esc(rhpShort(d))} <span class="info">ⓘ</span></div>` : "");
+  if (d) return `<div class="meta rhp-why bad-why" title="${tip}">RHP not read: ${esc(rhpShort(d))} <span class="info">ⓘ</span></div>`;
+  return `<div class="meta">RHP: not checked yet (the reader runs every 10 minutes)</div>`;
+}
+function rhpLine(s) {
+  if (!s) return "";
+  const bits = [];
+  if (isNum(s.pe_at_upper_band)) bits.push(`P/E ${fmt(s.pe_at_upper_band, 1)}${isNum(s.peer_median_pe) ? " vs peers " + fmt(s.peer_median_pe, 1) : ""}`);
+  const f = (s.financials || []);
+  if (f.length >= 2 && f[0].pat_cr > 0) { const g = Math.pow(f[f.length - 1].pat_cr / f[0].pat_cr, 1 / (f.length - 1)) - 1; bits.push(`PAT ${g >= 0 ? "+" : "−"}${Math.abs(100 * g).toFixed(0)}%/yr`); }
+  if (s.anchor && isNum(s.anchor.domestic_mf_share)) bits.push(`anchors ${pct(s.anchor.domestic_mf_share)} MF`);
+  return bits.length ? `<div class="meta rhp">RHP: ${bits.join(", ")}</div>` : `<div class="meta rhp">RHP read automatically</div>`;
+}
+function rhpPanel(s) {
+  if (!s) return "";
+  const cr = x => isNum(x) ? "₹" + Number(x).toLocaleString("en-IN", {maximumFractionDigits: 1}) + " cr" : "–";
+  const is = s.issue || {};
+  let h = `<details open style="margin-top:6px"><summary>From the RHP, read automatically</summary><div class="panel">`;
+  const fl = s.fields || {};
+  if (Object.keys(fl).length) h += `<div class="note" style="margin-bottom:6px">${Object.entries(fl).map(([k, c]) =>
+      `<span class="${c === "OK" ? "ok" : "bad"}">${c === "OK" ? "✓" : "✗"}</span> ${esc(FIELD_NAME[k] || k)}${c === "OK" ? "" : ": " + esc(RHP_REASON[c] || c)}`).join(" &nbsp; ")}</div>`;
+  if (isNum(is.total_cr)) h += `<div class="kv"><span>Issue size (${esc(is.source || "")})</span><span class="fig">${cr(is.total_cr)}: fresh ${cr(is.fresh_cr)}, offer for sale ${cr(is.ofs_cr)}${isNum(is.fresh_pct) ? ` (${fmt(is.fresh_pct, 0)}% fresh)` : ""}</span></div>`;
+  if (!(s.financials || []).length && (s.financials_parsed || []).length) h += `<div class="gate">Financials were found but not used in the score (see the ✗ above). As read:</div>
+      <table class="mini"><tr><th>Restated${s.financials_parsed[0].unit ? " (raw, unit unknown)" : " (₹ cr)"}</th>${s.financials_parsed.map(y => `<th>${esc(y.year)}</th>`).join("")}</tr>
+      <tr><td>Revenue</td>${s.financials_parsed.map(y => `<td>${fmt(y.revenue_cr, 1)}</td>`).join("")}</tr>
+      <tr><td>PAT</td>${s.financials_parsed.map(y => `<td>${fmt(y.pat_cr, 1)}</td>`).join("")}</tr></table>`;
+  if ((s.financials || []).length) h += `<table class="mini"><tr><th>Restated (₹ cr)</th>${s.financials.map(y => `<th>${esc(y.year)}</th>`).join("")}</tr>
+      <tr><td>Revenue</td>${s.financials.map(y => `<td>${fmt(y.revenue_cr, 1)}</td>`).join("")}</tr>
+      <tr><td>EBITDA</td>${s.financials.map(y => `<td>${fmt(y.ebitda_cr, 1)}</td>`).join("")}</tr>
+      <tr><td>PAT</td>${s.financials.map(y => `<td>${fmt(y.pat_cr, 1)}</td>`).join("")}</tr></table>`;
+  if (isNum(s.eps_basic)) h += `<div class="kv"><span>Basic EPS (${esc(s.eps_year || "")}) and P/E at the upper band</span><span class="fig">₹${fmt(s.eps_basic, 2)}, P/E ${fmt(s.pe_at_upper_band, 1)}${isNum(s.peer_median_pe) ? `, peer median ${fmt(s.peer_median_pe, 1)}` : ""}</span></div>`;
+  else if (isNum(s.peer_median_pe)) h += `<div class="kv"><span>Peer median P/E</span><span class="fig">${fmt(s.peer_median_pe, 1)}</span></div>`;
+  if (isNum(s.post_issue_mcap_cr)) h += `<div class="kv"><span>Post-issue market cap at the upper band</span><span class="fig">${cr(s.post_issue_mcap_cr)}</span></div>`;
+  const a = s.anchor;
+  if (a) h += a.roster === false ? `<div class="kv"><span>Anchor portion (NSE table)</span><span class="fig">${cr(a.total_cr)}</span></div>`
+    : `<div class="kv"><span>Anchor book</span><span class="fig">${a.anchors} anchors, ${cr(a.total_cr)}; mutual funds ${pct(a.domestic_mf_share)}, insurers and pensions ${pct(a.insurer_pension_share)}, FPIs ${pct(a.fpi_share)}; ${a.tier1_mf_count} top-10 AMCs${isNum(a.anchor_price_ratio) ? `; anchor price ${fmt(100 * a.anchor_price_ratio, 0)}% of upper band` : ""}</span></div>`;
+  if ((s.checks || []).length) h += `<div class="note" style="margin-top:6px">${s.checks.map(c => `<span class="${c.ok ? "ok" : "bad"}">${c.ok ? "✓" : "✗"}</span> ${esc(c.check)} (${esc(c.detail)})`).join("<br>")}</div>`;
+  if ((s.not_used_because || []).length) h += `<div class="gate">Not used in the score because a check failed: ${esc(s.not_used_because.join(", "))}.</div>`;
+  const src = Object.entries(s.sources || {}).filter(([, u]) => u);
+  if (src.length) h += `<div class="note">Sources: ${src.map(([k, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${k === "rhp" ? "RHP" : "anchor allocation"}</a>`).join(", ")}${s.parsed_at ? `, read ${esc(new Date(s.parsed_at).toLocaleString("en-IN", {day: "numeric", month: "short", hour: "numeric", minute: "2-digit"}))}` : ""}.</div>`;
+  return h + `</div></details>`;
+}
+function basisLabel(e) {
+  if (e.basis === "DAY3_SUBSCRIPTION") return e.validated ? "closing-day estimate" : "live Day 3, firm at 2:30 pm";
+  if (e.basis === "EARLY_BIDS" && e.components && e.components.quality_shift_pct) return "early, bids + RHP";
+  return BASIS_LABEL[e.basis] || "early estimate";
+}
+// ------------------------------------------------------------------ external sentiment switch
+let sentState = {enabled: false, weight: 0.05, weight_pct: 5, choices_pct: [5, 10, 15, 20], default_pct: 5, max_pct: 20};
+let sentBusy = false, sentCounts = null;
+const adjOf = r => (r && r.adjusted && r.adjusted.counted) ? r.adjusted : null;
+const viewOf = r => { const a = adjOf(r); return a ? {...r, estimate: a.estimate || r.estimate, action: a.action || r.action} : r; };
+const wPct = () => sentState.enabled ? Math.round(sentState.weight_pct) : 0;
+function sentTitle() { return `External Market & Social Sentiment (${wPct()}% Weight Impact)`; }
+function crowdNote(r) {
+  const a = r.adjusted;
+  if (!a) return "";
+  if (!a.counted) return `<div class="meta" title="${esc(a.why_not || "")}">crowd not counted: ${esc(a.why_not || "no read")}</div>`;
+  return "";
+}
+function estCell(r) {
+  const e = r.estimate;
+  if (!e && r.action && r.action.avoid_kind === "HARD_VETO") return `<span class="meta">Not estimated: a hard veto applies</span>`;
+  if (!e) return `<span class="meta">${r.status === "CLOSED" ? "No subscription numbers yet" : "–"}</span>`;
+  const range = isNum(e.est_listing_low) && isNum(e.est_listing_high) ? `likely ${rs(e.est_listing_low)}–${rs(e.est_listing_high)}`
+    : isNum(e.low_pct) ? `likely ${sgn(e.low_pct, 0)} to ${sgn(e.high_pct, 0)}` : "";
+  const head = isNum(e.est_listing_price) ? `${rs(e.est_listing_price)} <span class="${gcls(e.median_pct)}" style="font-size:15px">${sgn(e.median_pct)}</span>`
+    : `<span class="${gcls(e.median_pct)}">${sgn(e.median_pct)}</span>`;
+  const adj = adjOf(r), core = r._core_estimate;
+  const crowd = adj ? `<div><span class="crowd-tag">incl. crowd ${Math.round(adj.weight_pct)}%</span></div>${core && isNum(core.median_pct) ? `<div class="meta">model alone ${isNum(core.est_listing_price) ? rs(core.est_listing_price) + ", " : ""}${sgn(core.median_pct)}</div>` : ""}` : crowdNote(r);
+  return `<div class="px">${head}</div>${crowd}<div class="meta">${range}${range ? "<br>" : ""}${basisLabel(e)}${isNum(e.est_listing_price) ? "" : ", price band not out"}</div>`;
+}
+function profitCell(r) {
+  const e = r.estimate;
+  if (!e || !isNum(e.profit_per_lot)) return `<span class="meta">–</span>`;
+  return `<div class="px ${gcls(e.median_pct)}">${sinr(e.profit_per_lot)}</div><div class="meta">if allotted 1 lot</div>`;
+}
+function liveRow(r0) {
+  const r = viewOf(r0);
+  if (adjOf(r0)) r._core_estimate = r0.estimate;
+  const a = r.action || {}, code = codeOf(a), adj = adjOf(r0);
+  const coreA = r0.action || {};
+  const was = adj && adj.badge_changed ? `<div class="meta">Model alone: ${esc(coreA.label || codeOf(coreA))}</div>` : "";
+  const band = isNum(r.price_high) ? (isNum(r.price_low) && r.price_low !== r.price_high ? `₹${r.price_low}–${r.price_high}` : `₹${r.price_high}`) : "–";
+  return `<tr class="ipo-row r-${code}" data-sym="${esc(r.symbol)}" tabindex="0" aria-expanded="false">
+    <td data-label="IPO" class="lead"><div class="name">${esc(r.company)}</div>
+      <div class="meta"><span class="st st-${esc(r.status)}">${STATUS[r.status] || esc(r.status)}</span>${esc(r.symbol)}${r.industry ? ", " + esc(r.industry) : ""}</div>${rhpStatus(r)}</td>
+    <td data-label="Dates"><div class="fig" style="font-size:14.5px">${drange(r.open_date, r.close_date)}</div><div class="meta">${whenText(r)}</div></td>
+    <td data-label="Issue price and lot"><div class="fig" style="font-size:15px">${band}</div><div class="meta">${r.lot_size ? `${r.lot_size} shares, ${inr(r.lot_value)}` : ""}</div></td>
+    <td data-label="Live subscription">${subCell(r)}</td>
+    <td data-label="Est. listing price">${estCell(r)}</td>
+    <td data-label="Est. profit per lot" class="r">${profitCell(r)}</td>
+    <td data-label="Signal" class="sigcell">${sig(a)}${adj ? ` <span class="crowd-tag">incl. crowd ${Math.round(adj.weight_pct)}%</span>` : ""}${was}<div class="why" title="${esc(a.reason)}">${esc(a.reason)}</div></td></tr>`;
+}
+function drawLive() {
+  const order = ["", "CLOSING_TODAY", "OPEN", "UPCOMING", "CLOSED"];
+  const names = {"": "All", CLOSING_TODAY: "Closes today", OPEN: "Open", UPCOMING: "Upcoming", CLOSED: "Closed, not listed"};
+  $("#live-filters").innerHTML = order.map(k => {
+    const n = k ? liveRows.filter(r => r.status === k).length : liveRows.length;
+    return (k && !n) ? "" : `<button class="chip ${liveFilter === k ? "on" : ""}" data-f="${k}">${names[k]}<span class="n">${n}</span></button>`;
+  }).join("");
+  $$("#live-filters .chip").forEach(b => b.addEventListener("click", () => { liveFilter = b.dataset.f; drawLive(); }));
+  const rows = liveRows.filter(r => !liveFilter || r.status === liveFilter);
+  $("#live-body").innerHTML = rows.length ? rows.map(liveRow).join("")
+    : `<tr><td colspan="7" class="empty">${liveRows.length ? "Nothing in this group right now." : "NSE lists no open or upcoming Mainboard IPOs right now. Check back when the next one is announced."}</td></tr>`;
+  $$("#live-body tr.ipo-row").forEach(tr => {
+    tr.addEventListener("click", () => toggleDetail(tr));
+    tr.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggleDetail(tr); } });
+  });
+}
+async function loadLive(refresh) {
+  $("#live-meta").textContent = refresh ? "refreshing from NSE…" : "loading…";
+  const d = await api(`/api/live?t=${T()}` + (refresh ? "&refresh=1" : ""));
+  if (!d.ok) {
+    $("#live-meta").textContent = "not loaded";
+    $("#live-errors").innerHTML = `<div class="err">NSE data could not be fetched: ${esc(d.error)}. Check the internet connection and press Refresh now in a minute. If it keeps failing, NSE may be blocking automated requests from this network.</div>`;
+    liveRows = []; drawLive(); drawStatus(); return;
+  }
+  const m = d.macro || {};
+  $("#market").innerHTML = [
+    ["India VIX", isNum(m.india_vix) ? fmt(m.india_vix) : "–"], ["Nifty, 1 week", sgn(m.nifty_5d_ret_pct)],
+    ["Midcap 150, 1 month", sgn(m.midcap150_20d_ret_pct)],
+    ["Last 10 listings at or above issue", d.hit_rate === null || d.hit_rate === undefined ? "–" : `${Math.round(d.hit_rate * d.hit_rate_n)} of ${d.hit_rate_n}`],
+  ].map(([k, v]) => `<span>${k}<b>${v}</b></span>`).join("");
+  $("#live-meta").textContent = `updated ${new Date(d.fetched_at).toLocaleTimeString("en-IN", {hour: "numeric", minute: "2-digit"})}${d.from_cache ? " (cached)" : ""}, refreshes every 5 min`;
+  $("#live-errors").innerHTML = (d.errors || []).map(e => `<div class="gate">Partly missing: ${esc(e)}</div>`).join("");
+  liveRows = d.rows || []; liveTiers = d.tiers || [];
+  if (d.sentiment) { sentState = {...sentState, ...d.sentiment}; sentCounts = d.sentiment.enabled ? d.sentiment : null; updateSentBadge(); }
+  drawLive();
+  drawStatus();
+  loadSentimentBoard();
+  $("#tier-legend").innerHTML = tierLegend(liveTiers) + (sentState.enabled ? `<div class="note" style="margin-top:6px">These results are for the model alone (switch OFF). The crowd adjustment has not been tested against listings.</div>` : "");
+  $("#recent-table").innerHTML = pastTableHtml(d.recent_listed || [], true);
+}
+let appMeta = {};
+function drawStatus() {
+  const live = liveRows.filter(r => ["OPEN", "UPCOMING", "CLOSING_TODAY"].includes(r.status));
+  const docs = r => ((r.profile || {}).documents || {}).rhp;
+  const partialOf = r => docs(r) && docs(r).fields && Object.values(docs(r).fields).some(c => c !== "OK");
+  const full = live.filter(r => r.rhp_summary && !partialOf(r)).length;
+  const part = live.filter(r => r.rhp_summary && partialOf(r)).length;
+  const notRead = live.filter(r => !r.rhp_summary && docs(r)).length;
+  $("#statusbar").innerHTML = `<span><b>Fundamental / RHP status:</b> ${full} of ${live.length} open or upcoming IPOs read fully${part ? `, ${part} partly` : ""}${notRead ? `, ${notRead} not read` : ""}. Hover an IPO's RHP line for the exact reason. The reader checks NSE and SEBI every 10 minutes.</span>
+    ${sentControlHtml()}
+    <span><b>Version:</b> ${esc(appMeta.model_version || "?")}</span>`;
+  bindSentControls();
+}
+function sentControlHtml() {
+  const on = !!sentState.enabled, w = Math.round(sentState.weight_pct || sentState.default_pct || 5);
+  const busy = sentBusy ? ` aria-busy="true"` : "";
+  const opts = (sentState.choices_pct || [5, 10, 15, 20]).map(c => `<option value="${c}"${c === w ? " selected" : ""}>${c}%</option>`).join("");
+  const counted = on && sentCounts ? `<span class="note">counted for ${sentCounts.counted} of ${sentCounts.counted + sentCounts.not_counted} IPOs${sentCounts.not_counted ? " (others: low buzz or no source)" : ""}</span>` : "";
+  return `<span class="sent-ctl"><b id="sent-lbl">External sentiment:</b>
+    <button type="button" class="switch${on ? " on" : ""}" id="sent-switch" role="switch" aria-checked="${on}" aria-labelledby="sent-lbl"${busy}
+      title="${on ? "Turn off: scores, estimates and signals go back to the 5 pillars only" : "Turn on: count the crowd rating in scores, estimates and signals"}"><span class="knob"></span><span>${on ? "ON" : "OFF"}</span></button>
+    <label class="note">weight <select id="sent-weight" aria-label="External sentiment weight"${busy}>${opts}</select></label>
+    <span class="mix">${on ? `5 pillars ${100 - w}% + crowd ${w}%` : "5 pillars 100%, crowd 0%"}</span>${counted}</span>`;
+}
+function bindSentControls() {
+  const sw = $("#sent-switch"), sel = $("#sent-weight");
+  if (sw) sw.addEventListener("click", () => setSentiment({enabled: !sentState.enabled}));
+  if (sel) sel.addEventListener("change", () => setSentiment({weight: Number(sel.value)}));
+}
+function updateSentBadge() {
+  const on = !!sentState.enabled, w = Math.round(sentState.weight_pct || 5);
+  const pill = $("#sent-pill");
+  if (pill) { pill.textContent = on ? `crowd ${w}% on` : "crowd off"; pill.classList.toggle("on", on); }
+  const t = $("#sent-board-title"); if (t) t.textContent = sentTitle();
+  const n = $("#sent-board-note");
+  if (n) n.textContent = on
+    ? `Crowd mood for each live IPO from Google News India and Reddit. It is counted at ${w}% in the figures marked "incl. crowd ${w}%" above, but never overrides a red flag or the 5-pillar score. IPOs with fewer than 3 relevant mentions are not adjusted. Grey-market items are dropped and only counted.`
+    : "Crowd mood for each live IPO from Google News India and Reddit, loaded after the board. With the switch OFF it changes nothing above. Grey-market items are dropped and only counted. Click an IPO above for its headlines.";
+}
+async function setSentiment(change) {
+  if (sentBusy) return;
+  const enabled = change.enabled !== undefined ? change.enabled : sentState.enabled;
+  const weight = change.weight !== undefined ? change.weight : Math.round(sentState.weight_pct || 5);
+  sentBusy = true; drawStatus();
+  const wasOn = sentState.enabled;
+  $("#live-meta").textContent = enabled ? `recalculating with the crowd at ${weight}%…` : "recalculating with the 5 pillars only…";
+  try {
+    const d = await api("/api/settings/sentiment", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({enabled, weight})});
+    if (!d.ok) { $("#live-errors").innerHTML = `<div class="err">External sentiment setting not saved: ${esc(d.error)}</div>`; return; }
+    sentState = {...sentState, ...d.sentiment};
+    updateSentBadge();
+    if (enabled || wasOn) await loadLive(false);
+  } finally { sentBusy = false; drawStatus(); }
+}
+let sentBoardBusy = false;
+async function loadSentimentBoard() {
+  if (sentBoardBusy) return;
+  sentBoardBusy = true;
+  const rows = liveRows.filter(r => r.status !== "CLOSED" || r.estimate);
+  if (!rows.length) { $("#sent-table").innerHTML = `<tbody><tr><td class="empty">No live IPOs.</td></tr></tbody>`; sentBoardBusy = false; return; }
+  $("#sent-table").innerHTML = `<colgroup><col style="width:26%"><col style="width:12%"><col style="width:13%"><col style="width:13%"><col style="width:12%"><col></colgroup>
+    <thead><tr><th>IPO</th><th class="r">Crowd Rating (1–5)</th><th>Crowd Mood</th><th class="r">Bullish / Bearish</th><th class="r">GMP Noise Filtered</th><th>Crowd vs model</th></tr></thead>
+    <tbody>${rows.map(r => `<tr class="card-row" data-sym="${esc(r.symbol)}"><td class="lead"><div class="name" style="font-size:13.5px">${esc(r.company)}</div></td>
+      <td class="r fig" data-label="Crowd Rating (1–5)">…</td><td data-label="Crowd Mood"></td><td class="r fig" data-label="Bullish / Bearish"></td>
+      <td class="r fig" data-label="GMP Noise Filtered"></td><td data-label="Crowd vs model" class="note">loading…</td></tr>`).join("")}</tbody>`;
+  for (const r of rows) {
+    const d = await api("/api/sentiment?symbol=" + encodeURIComponent(r.symbol));
+    const tr = $(`#sent-table tr[data-sym="${CSS.escape(r.symbol)}"]`);
+    if (!tr) continue;
+    const td = tr.children;
+    if (!d.ok) { td[5].textContent = d.error || "not available"; continue; }
+    const s = d.external_sentiment;
+    td[1].textContent = `${fmt(s.crowd_rating_5, 1)} / 5`;
+    td[2].innerHTML = `<span class="tone tone-${s.sentiment_label === "BULLISH" ? "BULLISH" : s.sentiment_label === "BEARISH" ? "BEARISH" : "NEUTRAL"}">${esc(s.sentiment_label)}</span><span class="meta">${s.buzz_count} mentions</span>`;
+    td[3].innerHTML = `<span class="ok">${s.bullish_count}</span> / <span class="bad">${s.bearish_count}</span>`;
+    td[4].textContent = s.gmp_noise_filtered;
+    td[5].innerHTML = s.divergence === "HYPE WARNING" ? `<span class="warnbox" style="display:inline-block;margin:0">Hype warning</span>`
+      : s.divergence === "CONTRARIAN OPPORTUNITY" ? `<span class="infobox" style="display:inline-block;margin:0">Contrarian case</span>`
+      : `<span class="note">Consensus${(s.errors || []).length ? "; could not reach " + esc(s.errors.join(", ")) : ""}</span>`;
+  }
+  sentBoardBusy = false;
+}
+function tierLegend(tiers) {
+  if (!tiers.length) return "";
+  const n = tiers.reduce((s, t) => s + t.n, 0);
+  const rng = t => t.from_pct === null ? `below +${t.to_pct}%` : t.to_pct === null ? `+${t.from_pct}% or more` : `+${t.from_pct}% to +${t.to_pct}%`;
+  return `<div class="board"><table class="tbl"><colgroup><col style="width:20%"><col style="width:16%"><col><col><col><col><col></colgroup>
+    <thead><tr><th>Signal on the closing day</th><th>Estimated gain</th><th class="r">IPOs</th><th class="r">Opened at or above issue</th><th class="r">Average open</th><th class="r">Lost 5% or more</th><th class="r">Gained 10% or more</th></tr></thead>
+    <tbody>${tiers.map(t => `<tr class="card-row r-${t.code}"><td class="lead">${sig({badge: t.code})}</td><td class="fig" data-label="Estimated gain">${rng(t)}</td><td class="r fig" data-label="IPOs">${t.n}</td>
+      <td class="r fig" data-label="Opened at or above issue">${t.opened_at_or_above_issue} (${pct(t.share)})</td><td class="r fig ${gcls(t.avg_actual_pct)}" data-label="Average open">${sgn(t.avg_actual_pct)}</td>
+      <td class="r fig" data-label="Lost 5% or more">${pct(t.share_lost_5pct_plus)}</td><td class="r fig" data-label="Gained 10% or more">${pct(t.share_gained_10pct_plus)}</td></tr>`).join("")}</tbody></table></div>
+    <p class="note">Walk-forward test on ${n} Mainboard IPOs, 2021–2026: each IPO was judged only with IPOs that listed before it. A hard veto (debt bailout, governance flag, hollow anchor book, loss-making owners selling out, and similar) makes any IPO AVOID. Early estimates before the closing day are not part of this test.</p>`;
+}
+
+// ------------------------------------------------------------------ drill-down
+async function toggleDetail(tr) {
+  const next = tr.nextElementSibling;
+  if (next && next.classList.contains("detail-row")) { next.remove(); tr.setAttribute("aria-expanded", "false"); return; }
+  $$("#live-body tr.detail-row").forEach(x => x.remove());
+  $$("#live-body tr.ipo-row").forEach(x => x.setAttribute("aria-expanded", "false"));
+  const sym = tr.dataset.sym;
+  const row = document.createElement("tr");
+  row.className = "detail-row " + [...tr.classList].find(c => c.startsWith("r-"));
+  row.innerHTML = `<td colspan="7"><div class="detail muted">Loading ${esc(sym)}…</div></td>`;
+  tr.after(row); tr.setAttribute("aria-expanded", "true");
+  const d = await api(`/api/live/detail?t=${T()}&symbol=` + encodeURIComponent(sym));
+  if (!d.ok) { row.innerHTML = `<td colspan="7"><div class="detail"><div class="err">${esc(d.error)}</div></div></td>`; return; }
+  row.innerHTML = `<td colspan="7"><div class="detail">${resultHtml(d, true)}</div></td>`;
+  loadSentiment(row.querySelector(".ext-sent"));
+  const btn = row.querySelector(".to-manual");
+  if (btn) btn.addEventListener("click", e => { e.stopPropagation(); fill({...d.form, mode: "FULL"}); $("#profile-symbol").value = sym; showTab("manual"); });
+}
+function basisText(e, a) {
+  if (!e) return "";
+  if (e.basis === "DAY3_SUBSCRIPTION") return a && a.stage === "DAY3_LIVE" ? "From live closing-day subscription. Bids are still coming in; the number firms up by 2:30 pm."
+    : "From closing-day subscription: the median opening of the 25 most similar past IPOs. This is the method behind the accuracy table (What each signal has meant).";
+  if (e.basis === "EARLY_BIDS") return "Early estimate from bids so far: how past IPOs opened when their final subscription was at least today's numbers, weighted by how much retail and NII demand usually still arrives at this stage. Institutions mostly bid on the last day, so QIB is left open. Not backtested: no day-by-day history exists yet (the app now logs it).";
+  if (e.basis === "RHP_QUALITY") return "Early estimate before bidding: the typical recent listing, adjusted for the RHP quality score (valuation against peers, anchor book, financials, market). Not backtested, because no past RHP data has been parsed.";
+  if (e.basis === "BASE_RATE") return "No bids or RHP data yet, so this is how a typical recent Mainboard IPO opened, adjusted for current market conditions. It says nothing specific about this company.";
+  return "";
+}
+function breakdownHtml(e, row) {
+  const c = e.components;
+  let parts = [];
+  if (c) {
+    parts.push(`<div class="kv"><span>Typical recent listing (base)</span><span class="fig">${sgn(c.base_rate_pct)}</span></div>`);
+    if (isNum(c.bids_pct)) parts.push(`<div class="kv"><span>From bids so far (${fmt(c.progress, 1)} of 3 bidding days)</span><span class="fig">${sgn(c.bids_pct)}</span></div>`);
+    if (c.quality_shift_pct) parts.push(`<div class="kv"><span>RHP quality adjustment (score ${fmt(c.quality, 0)})</span><span class="fig">${c.quality_shift_pct > 0 ? "+" : "−"}${fmt(Math.abs(c.quality_shift_pct))} pts</span></div>`);
+    if (c.structure_pct) parts.push(`<div class="kv"><span>Issue structure: ${esc((c.structure_notes || []).join("; "))}</span><span class="fig">${c.structure_pct > 0 ? "+" : "−"}${fmt(Math.abs(c.structure_pct))} pts</span></div>`);
+    if (isNum(c.macro_multiplier)) parts.push(`<div class="kv"><span>Market conditions (VIX, Nifty week, last 10 listings)</span><span class="fig">× ${fmt(c.macro_multiplier, 2)}</span></div>`);
+    if (isNum(e.share_opened_at_or_above_issue)) parts.push(`<div class="kv"><span>Comparable past IPOs that opened at or above issue</span><span class="fig">${pct(e.share_opened_at_or_above_issue)} of about ${e.n_neighbours}</span></div>`);
+  }
+  const size = row.issue_size_cr, fr = row.fresh_cr, of = row.ofs_cr;
+  if (isNum(size) || isNum(fr)) {
+    const fs = isNum(fr) && isNum(of) && fr + of > 0 ? `${Math.round(100 * fr / (fr + of))}% fresh, ${Math.round(100 * of / (fr + of))}% offer for sale` : "";
+    parts.push(`<div class="kv"><span>Issue (from NSE)</span><span class="fig">${isNum(size) ? "₹" + Math.round(size).toLocaleString("en-IN") + " cr" : ""}${fs ? ", " + fs : ""}${row.route_inferred === "REG_6_2" ? ", Reg 6(2)" : ""}</span></div>`);
+  }
+  const docs = (row.profile || {}).documents || {};
+  const dd = Object.entries(docs).map(([k, v]) => `${k === "rhp" ? "RHP" : "Anchor allocation"}: ${v.ok ? "read automatically" + (v.parsed ? " (" + v.parsed.join(", ").replaceAll("_", " ") + ")" : v.entries ? ` (${v.entries} anchors)` : "") : "could not be read (" + esc(v.note || "format not recognised") + ")"}`);
+  if (dd.length) parts.push(`<div class="note">${dd.join(". ")}.</div>`);
+  if ((row.profile || {}).source === "auto_parser") parts.push(`<div class="note">RHP numbers in this profile were parsed automatically from the exchange document.</div>`);
+  return parts.length ? `<details open style="margin-top:6px"><summary>How this estimate was built</summary><div class="panel">${parts.join("")}</div></details>` : "";
+}
+function resultHtml(d, live) {
+  const adj = d.adjusted && d.adjusted.counted ? d.adjusted : null;
+  const coreA = d.action || {}, coreE = d.estimate || (d.row || {}).estimate || null;
+  const a = adj && adj.action ? adj.action : coreA, s1 = d.stage1 || coreA.stage1 || {}, row = d.row || {};
+  const e = adj && adj.estimate ? adj.estimate : coreE;
+
+  const v = d.verdicts ? d.verdicts.DEFAULT : null, sn = d.verdicts ? d.verdicts.SNIPER : null, g = d.gain || {};
+  const code = codeOf(a);
+  let h = `<div class="headline">${sig(a)}${adj ? `<span class="crowd-tag">incl. crowd ${Math.round(adj.weight_pct)}%</span>` : ""}<span class="name">${esc(d.company)}</span></div>
+    <div style="margin-top:8px;font-size:14px">${esc(a.reason || "")}</div>`;
+  if (adj) h += `<div class="infobox"><b>Crowd counted at ${Math.round(adj.weight_pct)}%</b> (rating ${fmt(adj.crowd_rating_5, 1)} / 5, ${esc((adj.sentiment_label || "").toLowerCase())}).
+      Model alone: ${esc(coreA.label || codeOf(coreA))}${coreE && isNum(coreE.median_pct) ? `, est. ${sgn(coreE.median_pct)}${isNum(coreE.est_listing_price) ? " (" + rs(coreE.est_listing_price) + ")" : ""}` : ""}${isNum(adj.core_score) ? `, 5-pillar score ${fmt(adj.core_score)}` : ""}.
+      With the crowd: ${esc(a.label || codeOf(a))}${e && isNum(e.median_pct) ? `, est. ${sgn(e.median_pct)}` : ""}${isNum(adj.score) ? `, blended score ${fmt(adj.score)}` : ""}. The crowd only moves the estimate inside the model's own likely range.</div>`;
+  else if (d.adjusted && d.adjusted.on) h += `<div class="note">External sentiment is on, but not counted for this IPO: ${esc(d.adjusted.why_not || "no read")}.</div>`;
+  if (e) {
+    h += `<div class="facts">
+      <div class="fact"><div class="k">Est. listing price</div><div class="v">${rs(e.est_listing_price)}</div><div class="meta">${isNum(e.est_listing_low) ? `likely ${rs(e.est_listing_low)}–${rs(e.est_listing_high)}` : ""}</div></div>
+      <div class="fact"><div class="k">Est. listing gain</div><div class="v ${gcls(e.median_pct)}">${sgn(e.median_pct)}</div><div class="meta">on the issue price of ${rs(e.issue_price)}</div></div>
+      <div class="fact"><div class="k">Est. profit per lot</div><div class="v ${gcls(e.median_pct)}">${sinr(e.profit_per_lot)}</div><div class="meta">${e.lot_size ? `${e.lot_size} shares, ${inr(e.lot_value)} invested` : "lot size not known"}</div></div>
+      ${isNum(e.share_opened_at_or_above_issue) ? `<div class="fact"><div class="k">Similar past IPOs at or above issue</div><div class="v">${Math.round(e.share_opened_at_or_above_issue * (e.n_neighbours || 25))} of ${e.n_neighbours || 25}</div><div class="meta">${e.validated ? "closing-day numbers" : e.basis === "EARLY_BIDS" || e.basis === "DAY3_SUBSCRIPTION" ? "on today's numbers" : "typical recent listings"}</div></div>` : ""}
+    </div><div class="note">${esc(basisText(e, a))}</div>${breakdownHtml(e, row)}${rhpPanel(row.rhp_summary)}
+    ${a.avoid_kind === "HARD_VETO" ? `<div class="veto">These numbers are for reference only. The hard veto overrides them, so the signal stays AVOID.</div>` : ""}`;
+  } else {
+    h += `<div class="msg">No listing estimate yet. ${a.stage === "PRE_OPEN" ? "It appears once bids build up (Day 1–2) or once RHP data is in the IPO's profile, and switches to the tested estimate on the closing day." : "NSE has not published subscription numbers for this issue."}</div>`;
+  }
+  (d.messages || []).forEach(m => h += `<div class="msg">${esc(m)}</div>`);
+
+  // two panels: company quality before the close, demand on the closing day
+  const hard = s1.hard_vetoes || [];
+  h += `<div class="cols" style="margin-top:12px"><div class="panel"><h3>Company quality before the close</h3>
+      ${s1.intrinsic_quality_score === null || s1.intrinsic_quality_score === undefined
+        ? `<div class="muted" style="font-size:13px">No quality score yet: ${esc(s1.reason || "")}</div>`
+        : `<div class="kv"><span>Quality score (valuation, anchors, financials, market)</span><b class="fig" style="font-size:16px">${fmt(s1.intrinsic_quality_score, 0)}/100</b></div>`}
+      <div class="meta">Used: ${esc((s1.pillars_used || []).join(", ") || "none")}. Missing: ${esc((s1.pillars_missing || []).join(", ") || "none")}.</div>
+      ${hard.map(x => `<div class="veto"><b>${esc(x.code)} ${esc(x.name.replaceAll("_", " ").toLowerCase())}</b><br>${esc(x.detail)}</div>`).join("")}
+      <details><summary>Checks that wait for closing-day demand</summary><ul class="note">${(s1.pending_day3_checks || []).map(x => `<li>${esc(x)}</li>`).join("")}</ul></details>
+      ${live && (s1.pillars_missing || []).some(x => x !== "macro") ? `<div class="note">No RHP numbers yet. The app reads the RHP and anchor allocation from NSE automatically when it can; if a document's layout isn't recognised, the owner can add the numbers once. <button class="act ghost to-manual" style="margin-top:6px">Add RHP data (owner)</button></div>` : ""}
+    </div><div class="panel"><h3>Demand on the closing day</h3>`;
+  if (g.available) {
+    const m = g.money || {};
+    h += `<div class="kv"><span>Est. open from subscription</span><b class="${gcls(g.median_pct)}">${sgn(g.median_pct)}</b></div>
+      <div class="kv"><span>Wide range (10th–90th percentile)</span><span>${sgn(g.p10_pct)} to ${sgn(g.p90_pct)}</span></div>
+      <div class="kv"><span>Chance of a retail allotment (about 1 ÷ retail x)</span><b>${pct(m.p_allot)}</b></div>
+      <div class="kv"><span>Expected gain per application (${inr(m.application_inr)})</span><b>${inr(m.expected_inr)}</b></div>
+      <details><summary>Most similar past IPOs</summary><table class="mini"><tr><th>IPO</th><th>Year</th><th>QIB</th><th>NII</th><th>Retail</th><th>Open</th></tr>
+      ${(g.neighbours || []).map(n => `<tr><td>${esc(n.company)}</td><td>${n.year}</td><td>${xx(n.qib_x)}</td><td>${xx(n.nii_x)}</td><td>${xx(n.retail_x)}</td><td class="${gcls(n.open_gain_pct)}">${sgn(n.open_gain_pct)}</td></tr>`).join("")}</table></details>`;
+  } else {
+    h += `<div class="muted" style="font-size:13px">${esc(g.reason || "Starts on the closing day, when institutional (QIB) demand becomes visible.")}</div>`;
+  }
+  h += `</div></div>`;
+
+  if (v) {
+    h += `<details style="margin-top:10px"><summary>Five-pillar Model Research Score: ${fmt(v.score)} / 100${adj && isNum(adj.score) ? ` (with crowd ${Math.round(adj.weight_pct)}%: ${fmt(adj.score)}, verdict ${esc((adj.verdict || "").replaceAll("_", " ").toLowerCase())})` : ""}</summary><div class="panel" style="margin-top:6px">
+      <div class="note" style="margin-bottom:8px">Subscription, valuation, anchor book, fundamentals and market, combined. The signal above already includes its red-flag checks; this breakdown is for reference. APPLY bar ${fmt(d.apply_threshold, 0)}; QIB 100x+ check ${sn && sn.verdict === "HIGH_CONFIDENCE_APPLY" ? "passed" : "not passed"}; market regime ${esc(v.regime)}.</div>`;
+    for (const [name, p] of Object.entries(v.pillars)) {
+      const w = p.max ? Math.max(0, Math.min(100, 100 * p.points / p.max)) : 0;
+      const note = !p.counted ? "not counted" : (!p.available ? "missing data, 40% credit" : "");
+      h += `<div class="kv"><span>${esc(name)}</span><span class="fig">${fmt(p.points)} / ${fmt(p.max, 0)}${note ? ` <span class="muted">(${note})</span>` : ""}</span></div><div class="pbar"><span style="width:${w}%"></span></div>`;
+    }
+    v.vetoes.forEach(x => h += `<div class="veto"><b>${esc(x.code)} ${esc(x.name)}</b><br>${esc(x.detail)}</div>`);
+    v.gates.forEach(x => h += `<div class="gate">${esc(x)}</div>`);
+    h += `<details><summary>Explanations and flags</summary><ul class="note">${v.explanations.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
+      ${v.vetoes_unevaluable.length ? `<div class="note">Checks skipped for missing data: ${esc(v.vetoes_unevaluable.join(", "))}</div>` : ""}
+      <div class="note">Frozen hash: <code>${esc(v.sha256)}</code>${d.saved_as ? `<br>Saved as ${esc(d.saved_as)}` : ""}</div></details></div></details>`;
+  }
+  if (!live && d.accuracy) h += `<details><summary>How accurate is this?</summary>${tierLegend(((d.accuracy || {}).listing_gain || {}).tiers || [])}</details>`;
+  h += `<section class="ext-sent" data-company="${esc(d.company)}" data-symbol="${esc(d.symbol || "")}" data-badge="${esc(a.badge || "")}"
+          data-verdict="${esc(v ? v.verdict : "")}">${d.external_sentiment ? sentimentHtml(d.external_sentiment) : sentimentShell("Loading news and forum mentions…")}</section>`;
+  return h;
+}
+
+// ------------------------------------------------------------------ external sentiment panel
+function sentimentShell(msg) {
+  return `<h3>${sentTitle()}</h3><div class="note">${esc(msg)}</div>`;
+}
+function sentimentHtml(s) {
+  if (!s) return sentimentShell("Not available.");
+  const n = s.buzz_count || 0;
+  const used = sentState.enabled && s.buzz_count >= 3 && s.available !== false;
+  let h = `<h3>${sentTitle()}</h3>
+    <div class="note">Mood from Google News India and Reddit (r/IndianStockMarket, r/IPO). ${sentState.enabled
+      ? (used ? `Counted at ${wPct()}% in the figures marked "incl. crowd". It never overrides a red flag or the 5-pillar score.` : "Not counted for this IPO: fewer than 3 relevant mentions or no source reached.")
+      : "With the switch OFF it does not change the score, the estimate or the signal above."} Grey-market items are removed before scoring and only counted. Not tested against listing outcomes.</div>
+    <div class="facts">
+      <div class="fact"><div class="k">Crowd Rating (1–5)</div><div class="v">${fmt(s.crowd_rating_5, 1)} / 5</div><div class="meta">${n} relevant mention${n === 1 ? "" : "s"}</div></div>
+      <div class="fact"><div class="k">Crowd Mood</div><div class="v" style="font-size:16px">${esc(s.sentiment_label)}</div><div class="meta">${s.neutral_count || 0} neutral</div></div>
+      <div class="fact"><div class="k">Bullish / Bearish</div><div class="v"><span class="ok">${s.bullish_count}</span> / <span class="bad">${s.bearish_count}</span></div><div class="meta">mentions by tone</div></div>
+      <div class="fact"><div class="k">GMP Noise Filtered</div><div class="v">${s.gmp_noise_filtered}</div><div class="meta">grey-market items dropped, not shown</div></div>
+    </div>`;
+  const stays = sentState.enabled ? "Compared with the model alone." : "The model's signal above stays as it is.";
+  if (s.divergence === "HYPE WARNING") h += `<div class="warnbox"><b>Hype warning.</b> ${esc(s.divergence_note)} ${stays}</div>`;
+  else if (s.divergence === "CONTRARIAN OPPORTUNITY") h += `<div class="infobox"><b>Contrarian case.</b> ${esc(s.divergence_note)} ${stays}</div>`;
+  else h += `<div class="note">Consensus: ${esc(s.divergence_note)}</div>`;
+  const m = s.sample_mentions || [];
+  if (m.length) h += `<details><summary>Recent news and forum mentions (${m.length})</summary><ul class="mentions">${m.map(x =>
+      `<li><span class="tone tone-${esc(x.tone)}">${esc(x.tone.toLowerCase())}</span><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.title)}</a>
+       <span class="meta">${esc(x.source)}${x.published ? ", " + esc(new Date(x.published).toLocaleDateString("en-IN", {day: "numeric", month: "short"})) : ""}</span></li>`).join("")}</ul></details>`;
+  if ((s.errors || []).length) h += `<div class="note">Could not reach: ${esc(s.errors.join(", "))}.</div>`;
+  return h;
+}
+async function loadSentiment(box) {
+  if (!box || box.dataset.loaded) return;
+  box.dataset.loaded = "1";
+  const q = box.dataset.symbol ? `symbol=${encodeURIComponent(box.dataset.symbol)}`
+    : `company=${encodeURIComponent(box.dataset.company)}&badge=${encodeURIComponent(box.dataset.badge)}&verdict=${encodeURIComponent(box.dataset.verdict)}`;
+  const d = await api("/api/sentiment?" + q);
+  box.innerHTML = d.ok ? sentimentHtml(d.external_sentiment) : sentimentShell(d.error || "Not available.");
+}
+
+// ------------------------------------------------------------------ past
+let pastLoaded = false, pastRows = [], pastFilter = "";
+function outcome(action, actual) {
+  if (action === "STRONG_APPLY" || action === "APPLY_GOOD") return actual >= 0 ? `<span class="ok">✓ at or above issue</span>` : `<span class="bad">✗ below issue</span>`;
+  if (action === "AVOID") return actual < 0 ? `<span class="ok">✓ loss avoided</span>` : actual < 10 ? `<span class="muted">small gain missed</span>` : `<span class="bad">gain missed</span>`;
+  return `<span class="muted">${actual >= 0 ? "opened at or above" : "opened below"}</span>`;
+}
+function pastTableHtml(rows, compact) {
+  if (!rows.length) return `<tbody><tr><td class="empty">Nothing to show.</td></tr></tbody>`;
+  const head = `<colgroup><col style="width:9%"><col style="width:22%"><col style="width:8%"><col style="width:15%"><col style="width:12%"><col style="width:12%"><col style="width:12%"><col style="width:10%"></colgroup>
+    <thead><tr><th>Listed</th><th>IPO</th><th class="r">Issue price</th><th>Subscription (QIB, NII, retail)</th><th>Est. listing price</th><th>Actual open</th><th>Signal</th><th>Result</th></tr></thead>`;
+  return head + "<tbody>" + rows.map(r => `<tr class="card-row r-${r.action}">
+    <td class="fig" data-label="Listed">${esc(r.listing_date)}</td><td class="lead"><div class="name" style="font-size:13.5px">${esc(r.company)}</div></td>
+    <td class="r fig" data-label="Issue price">${rs(r.issue_price)}</td><td class="fig" data-label="QIB, NII, retail">${xx(r.qib_x)}, ${xx(r.nii_x)}, ${xx(r.retail_x)}</td>
+    <td class="fig" data-label="Est. listing price">${rs(r.est_listing_price)} <span class="${gcls(r.est_median_pct)}">${sgn(r.est_median_pct)}</span></td>
+    <td class="fig" data-label="Actual open"><b>${rs(r.actual_open_price)}</b> <span class="${gcls(r.actual_open_pct)}">${sgn(r.actual_open_pct)}</span></td>
+    <td data-label="Signal">${sig({badge: r.action, avoid_kind: r.avoid_kind})}</td><td style="font-size:12.5px" data-label="Result">${outcome(r.action, r.actual_open_pct)}</td></tr>`).join("") + "</tbody>";
+}
+async function loadPast(refresh) {
+  $("#past-meta").textContent = refresh ? "fetching recent listings from NSE (can take a minute)…" : "loading…";
+  const d = await api(`/api/past?t=${T()}` + (refresh ? "&refresh=1" : ""));
+  if (!d.ok) { $("#past-meta").textContent = "not loaded"; $("#past-errors").innerHTML = `<div class="err">${esc(d.error)}</div>`; return; }
+  pastLoaded = true; pastRows = d.rows;
+  $("#past-meta").textContent = `${d.n} IPOs, latest listing ${d.latest_listing || "–"}, ${d.recent_from_nse} added from NSE`;
+  const bs = d.by_signal || {};
+  $("#past-sum").innerHTML = [["", "All signals", {n: d.n}]].concat(Object.entries(bs).map(([k, s]) => [k, BADGE[k], s])).map(([k, label, s]) =>
+    `<button data-f="${k}" class="${pastFilter === k ? "on" : ""}">${k ? sig({badge: k}) : `<b>${label}</b>`}
+      <span class="big">${k ? `${s.opened_at_or_above_issue} of ${s.n}` : s.n}</span>
+      <span class="note">${k ? `opened at or above issue, average ${sgn(s.avg_open_pct)}` : "Mainboard IPOs since 2021"}</span></button>`).join("");
+  $$("#past-sum button").forEach(b => b.addEventListener("click", () => { pastFilter = b.dataset.f; $$("#past-sum button").forEach(x => x.classList.toggle("on", x === b)); drawPast(); }));
+  $("#past-errors").innerHTML = (d.errors || []).map(e => `<div class="gate">${esc(e)}</div>`).join("");
+  drawPast();
+}
+function drawPast() {
+  const q = $("#past-search").value.trim().toLowerCase();
+  const rows = pastRows.filter(r => (!pastFilter || r.action === pastFilter) && (!q || r.company.toLowerCase().includes(q)));
+  $("#past-table").innerHTML = pastTableHtml(rows.slice(0, 400));
+}
+$("#past-search").addEventListener("input", drawPast);
+$("#past-refresh").addEventListener("click", () => loadPast(true));
+$("#live-refresh").addEventListener("click", () => loadLive(true));
+setInterval(() => { if ($("#tab-live").classList.contains("on")) loadLive(false); }, 5 * 60 * 1000);
+
+// ------------------------------------------------------------------ score by hand (form kept from v1.2)
+function setPath(obj, path, value) {
+  const keys = path.split(".");
+  let cur = obj;
+  keys.forEach((k, i) => {
+    const last = i === keys.length - 1, nextIsIndex = !last && /^\d+$/.test(keys[i + 1]);
+    if (last) { cur[k] = value; return; }
+    if (cur[k] === undefined) cur[k] = nextIsIndex ? [] : {};
+    cur = cur[k];
+  });
+}
+const getPath = (obj, path) => path.split(".").reduce((o, k) => (o === undefined || o === null) ? undefined : o[k], obj);
+function collect() {
+  const form = {};
+  $$("[data-path]").forEach(el => setPath(form, el.dataset.path, el.type === "checkbox" ? el.checked : (el.value.trim() === "" ? null : el.value.trim())));
+  form.apply_threshold = T();
+  if (form.fundamentals && Array.isArray(form.fundamentals.years)) form.fundamentals.years = form.fundamentals.years.filter(Boolean);
+  return form;
+}
+function fill(form) {
+  $$("[data-path]").forEach(el => {
+    const v = getPath(form, el.dataset.path);
+    if (el.type === "checkbox") el.checked = !!v;
+    else if (el.tagName === "SELECT") { if (v !== undefined && v !== null) el.value = v; }
+    else el.value = (v === undefined || v === null) ? "" : v;
+  });
+  toggleMode();
+}
+function toggleMode() { const full = $("#mode").value === "FULL"; $$(".full-only").forEach(el => el.classList.toggle("hidden", !full)); }
+$("#mode").addEventListener("change", toggleMode);
+async function loadMeta(selectSaved) {
+  const m = await api("/api/meta");
+  if (!m.examples) return;
+  appMeta = m;
+  $("#app-version").textContent = m.model_version || "";
+  if (m.sentiment) { sentState = {...sentState, ...m.sentiment}; updateSentBadge(); }
+  if (liveRows.length) drawStatus();
+  const ex = $("#examples");
+  if (ex.options.length === 1) m.examples.forEach(n => ex.add(new Option(n, n)));
+  const sv = $("#saved"); sv.length = 1;
+  m.saved.forEach(n => sv.add(new Option(n.replace(/\.json$/, ""), n)));
+  if (selectSaved) sv.value = selectSaved;
+  $("#accuracy-intro").innerHTML = `<h2 style="margin-top:12px">How accurate is the signal?</h2>` + tierLegend(((m.accuracy || {}).listing_gain || {}).tiers || []);
+}
+function showMsg(t) { if (t) { $("#placeholder").style.display = ""; $("#accuracy-intro").insertAdjacentHTML("beforebegin", `<div class="msg">${esc(t)}</div>`); } }
+function renderManual(d) {
+  $("#placeholder").style.display = "none";
+  const code = codeOf(d.adjusted && d.adjusted.counted ? d.adjusted.action : d.action);
+  $("#result").innerHTML = `<div class="card detail r-${code}">${resultHtml(d, false)}</div>
+    <div class="note">Private research output for an invite-only group. Not investment advice. No GMP data is collected, stored or shown.</div>`;
+  $("#result").scrollIntoView({behavior: "smooth", block: "start"});
+  loadSentiment($("#result .ext-sent"));
+}
+$("#examples").addEventListener("change", async e => {
+  if (!e.target.value) return;
+  const d = await api("/api/example?name=" + encodeURIComponent(e.target.value));
+  if (d.ok) { fill(d.form); showMsg(d.note); }
+});
+$("#saved").addEventListener("change", async e => {
+  if (!e.target.value) return;
+  const d = await api("/api/saved?file=" + encodeURIComponent(e.target.value));
+  if (d.ok) { fill(d.form); if (d.result) renderManual(d.result); }
+});
+$("#clear").addEventListener("click", () => { fill({mode: $("#mode").value, snapshot_type: "FINAL_D3_1515", issue: {route: "REG_6_1", sector_class: "NON_FINANCIAL"}, subscription: {numbers_basis: "LIVE_1515"}}); $("#result").innerHTML = ""; $("#placeholder").style.display = ""; });
+$("#score").addEventListener("click", async () => {
+  const btn = $("#score"); btn.disabled = true; btn.textContent = "Scoring…";
+  try {
+    const d = await api("/api/score", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(collect())});
+    if (!d.ok) { $("#placeholder").style.display = "none"; $("#result").innerHTML = `<div class="card err"><b>Check the inputs:</b> ${esc(d.error)}</div>`; return; }
+    renderManual(d); loadMeta(d.saved_as);
+  } finally { btn.disabled = false; btn.textContent = "Score this IPO"; }
+});
+$("#save-profile").addEventListener("click", async () => {
+  const form = {...collect(), mode: "FULL", profile_symbol: $("#profile-symbol").value.trim()};
+  const d = await api("/api/profile", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(form)});
+  $("#profile-msg").innerHTML = d.ok ? `<span class="ok">${esc(d.message)}</span>` : `<span class="bad">${esc(d.error)}</span>`;
+});
+$("#strict").addEventListener("change", () => { pastLoaded = false; loadLive(false); });
+
+toggleMode();
+loadMeta();
+loadLive(false);
+</script>
+</body>
+</html>

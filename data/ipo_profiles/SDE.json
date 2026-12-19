@@ -1,0 +1,323 @@
+{
+  "symbol": "SDE",
+  "company": "Sagar Defence Engineering Limited",
+  "auto": {
+    "documents_status": {
+      "anchor": {
+        "url": "https://nsearchives.nseindia.com/content/ipo/PREANCHOR_PARAMETERS_SDE.zip",
+        "ok": false,
+        "entries": 0,
+        "note": "no allottee rows matched shares x price",
+        "at": "2026-12-18T19:44:17+05:30"
+      },
+      "rhp": {
+        "url": "https://nsearchives.nseindia.com/content/ipo/RHP_SDE.zip",
+        "via": "NSE",
+        "ok": true,
+        "fields": {
+          "document": "OK",
+          "issue_structure": "OK",
+          "peers": "OK",
+          "eps": "OK",
+          "financials": "SANITY_REJECTED",
+          "market_cap": "SECTION_NOT_FOUND",
+          "anchor": "ROW_NOT_FOUND"
+        },
+        "problems": [
+          {
+            "field": "financials",
+            "code": "OK",
+            "detail": "revenue taken from 'Total income' (no 'Revenue from operations' row)"
+          },
+          {
+            "field": "financials",
+            "code": "OK",
+            "detail": "revenue taken from 'Total income' (no 'Revenue from operations' row)"
+          },
+          {
+            "field": "financials",
+            "code": "OK",
+            "detail": "revenue taken from 'Total income' (no 'Revenue from operations' row)"
+          },
+          {
+            "field": "financials",
+            "code": "OK",
+            "detail": "revenue taken from 'Total income' (no 'Revenue from operations' row)"
+          },
+          {
+            "field": "financials",
+            "code": "OK",
+            "detail": "revenue taken from 'Total income' (no 'Revenue from operations' row)"
+          },
+          {
+            "field": "financials",
+            "code": "OK",
+            "detail": "revenue taken from 'Total income' (no 'Revenue from operations' row)"
+          },
+          {
+            "field": "financials",
+            "code": "OK",
+            "detail": "revenue taken from 'Total income' (no 'Revenue from operations' row)"
+          },
+          {
+            "field": "financials",
+            "code": "OK",
+            "detail": "revenue taken from 'Total income' (no 'Revenue from operations' row)"
+          },
+          {
+            "field": "financials",
+            "code": "OK",
+            "detail": "revenue taken from 'Total income' (no 'Revenue from operations' row)"
+          },
+          {
+            "field": "financials",
+            "code": "OK",
+            "detail": "revenue taken from 'Total income' (no 'Revenue from operations' row)"
+          },
+          {
+            "field": "financials",
+            "code": "OK",
+            "detail": "revenue taken from 'Total income' (no 'Revenue from operations' row)"
+          },
+          {
+            "field": "financials",
+            "code": "OK",
+            "detail": "revenue taken from 'Total income' (no 'Revenue from operations' row)"
+          },
+          {
+            "field": "financials",
+            "code": "OK",
+            "detail": "revenue taken from 'Total income' (no 'Revenue from operations' row)"
+          },
+          {
+            "field": "financials",
+            "code": "OK",
+            "detail": "revenue taken from 'Total income' (no 'Revenue from operations' row)"
+          },
+          {
+            "field": "financials",
+            "code": "OK",
+            "detail": "revenue taken from 'Total income' (no 'Revenue from operations' row)"
+          },
+          {
+            "field": "eps",
+            "code": "OK",
+            "detail": "from the restated summary's Basic EPS row"
+          },
+          {
+            "field": "financials",
+            "code": "UNIT_INFERRED",
+            "detail": "million"
+          },
+          {
+            "field": "financials",
+            "code": "SANITY_REJECTED",
+            "detail": "revenue is zero or negative in a year"
+          },
+          {
+            "field": "market_cap",
+            "code": "SECTION_NOT_FOUND",
+            "detail": "no 'market capitalisation at the upper end' sentence"
+          },
+          {
+            "field": "anchor",
+            "code": "ROW_NOT_FOUND",
+            "detail": "no allottee rows matched shares x price"
+          }
+        ],
+        "parsed": [
+          "eps",
+          "issue_structure",
+          "peers"
+        ],
+        "reason": "Partly read. Financials: rejected by a sanity check (revenue is zero or negative in a year); Market cap: section not found (no 'market capitalisation at the upper end' sentence); Anchor: row not found (no allottee rows matched shares x price).",
+        "note": "Partly read. Financials: rejected by a sanity check (revenue is zero or negative in a year); Market cap: section not found (no 'market capitalisation at the upper end' sentence); Anchor: row not found (no allottee rows matched shares x price).",
+        "attempts": [
+          {
+            "url": "https://nsearchives.nseindia.com/content/ipo/RHP_SDE.zip",
+            "result": "ok"
+          }
+        ],
+        "text": {
+          "pages_read": 542,
+          "chars": 2202034,
+          "ocr": false,
+          "bytes": 11248740
+        },
+        "at": "2026-12-18T19:44:17+05:30"
+      }
+    },
+    "rhp_url": "https://nsearchives.nseindia.com/content/ipo/RHP_SDE.zip",
+    "fresh_cr": 1200.0,
+    "ofs_cr": 2209.5,
+    "issue_size_cr": 3409.5,
+    "lot_size": 153,
+    "price_low": 93.0,
+    "price_high": 98.0,
+    "open_date": "2026-12-22",
+    "close_date": "2026-12-24",
+    "status": "UPCOMING",
+    "documents": [
+      {
+        "title": "Ratios / Basis of Issue Price",
+        "url": "https://nsearchives.nseindia.com/content/ipo/RATIOS_SDE.zip"
+      },
+      {
+        "title": "Red Herring Prospectus",
+        "url": "https://nsearchives.nseindia.com/content/ipo/RHP_SDE.zip"
+      },
+      {
+        "title": "Bidding Centers",
+        "url": "https://nsearchives.nseindia.com/content/ipo/BIDDING_CENTERS_SDE.zip"
+      },
+      {
+        "title": "Sample Application Forms",
+        "url": "https://nsearchives.nseindia.com/content/ipo/FORMS_SDE.zip"
+      },
+      {
+        "title": "Security Parameters (Pre Anchor)",
+        "url": "https://nsearchives.nseindia.com/content/ipo/PREANCHOR_PARAMETERS_SDE.zip"
+      },
+      {
+        "title": "Processing of ASBA Applications",
+        "url": "https://archives.nseindia.com/content/circulars/IPO53197.pdf"
+      }
+    ],
+    "fetched_at": "2026-12-19T18:58:10+05:30"
+  },
+  "updated_at": "2026-12-19T18:58:10+05:30",
+  "rhp": {
+    "valuation": {
+      "peers": [
+        {
+          "name": "Industry P/E (highest)",
+          "pe": 229.89,
+          "ev_ebitda": null,
+          "pb": null,
+          "roe_pct": null,
+          "ev_sales": null,
+          "ltp": null,
+          "eps": null,
+          "bvps": null,
+          "source_page": null
+        },
+        {
+          "name": "Industry P/E (lowest)",
+          "pe": 30.35,
+          "ev_ebitda": null,
+          "pb": null,
+          "roe_pct": null,
+          "ev_sales": null,
+          "ltp": null,
+          "eps": null,
+          "bvps": null,
+          "source_page": null
+        },
+        {
+          "name": "Industry P/E (average)",
+          "pe": 109.75,
+          "ev_ebitda": null,
+          "pb": null,
+          "roe_pct": null,
+          "ev_sales": null,
+          "ltp": null,
+          "eps": null,
+          "bvps": null,
+          "source_page": null
+        }
+      ],
+      "peer_table_page": null
+    },
+    "source": "auto_parser",
+    "saved_at": "2026-12-18T19:44:17+05:30"
+  },
+  "rhp_summary": {
+    "issue": {
+      "fresh_cr": 1200.0,
+      "ofs_cr": 2209.5,
+      "total_cr": 3409.5,
+      "source": "RHP cover page",
+      "fresh_pct": 35.2
+    },
+    "financials": [],
+    "financials_parsed": [
+      {
+        "year": "Y-1",
+        "revenue_cr": null,
+        "ebitda_cr": null,
+        "pat_cr": null,
+        "eps": 2.0
+      },
+      {
+        "year": "FY24",
+        "revenue_cr": -2.121,
+        "ebitda_cr": null,
+        "pat_cr": -6.26,
+        "eps": null
+      },
+      {
+        "year": "FY25",
+        "revenue_cr": 14.782,
+        "ebitda_cr": null,
+        "pat_cr": 30.858,
+        "eps": null
+      },
+      {
+        "year": "FY26",
+        "revenue_cr": 22.422,
+        "ebitda_cr": null,
+        "pat_cr": 87.903,
+        "eps": null
+      }
+    ],
+    "eps_basic": 2.0,
+    "eps_year": "FY01",
+    "pe_at_upper_band": 49.0,
+    "pe_stated": null,
+    "peer_pe": [
+      {
+        "name": "Industry P/E (highest)",
+        "pe": 229.89
+      },
+      {
+        "name": "Industry P/E (lowest)",
+        "pe": 30.35
+      },
+      {
+        "name": "Industry P/E (average)",
+        "pe": 109.75
+      }
+    ],
+    "peer_median_pe": 109.75,
+    "post_issue_mcap_cr": null,
+    "anchor": null,
+    "checks": [
+      {
+        "check": "NSE fresh + OFS = issue size",
+        "ok": true,
+        "detail": "1200.0 + 2209.5 vs 3409.5"
+      },
+      {
+        "check": "RHP cover matches NSE issue size",
+        "ok": true,
+        "detail": "RHP 3409.5 vs NSE 3409.5 crore"
+      }
+    ],
+    "fields": {
+      "document": "OK",
+      "issue_structure": "OK",
+      "peers": "OK",
+      "eps": "OK",
+      "financials": "SANITY_REJECTED",
+      "market_cap": "SECTION_NOT_FOUND",
+      "anchor": "ROW_NOT_FOUND"
+    },
+    "reason": "Partly read. Financials: rejected by a sanity check (revenue is zero or negative in a year); Market cap: section not found (no 'market capitalisation at the upper end' sentence); Anchor: row not found (no allottee rows matched shares x price).",
+    "sources": {
+      "anchor": "https://nsearchives.nseindia.com/content/ipo/PREANCHOR_PARAMETERS_SDE.zip",
+      "rhp": "https://nsearchives.nseindia.com/content/ipo/RHP_SDE.zip"
+    },
+    "engine_source": "auto_parser",
+    "parsed_at": "2026-12-18T19:44:17+05:30"
+  }
+}

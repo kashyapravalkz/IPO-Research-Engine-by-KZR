@@ -1,0 +1,198 @@
+{
+  "issue": {
+    "ipo_id": "NSE-2026",
+    "company": "National Stock Exchange of India Ltd",
+    "segment": "MAINBOARD",
+    "route": "REG_6_1",
+    "sector_class": "NON_FINANCIAL",
+    "sector": null,
+    "cap_price": 1785.0,
+    "price_band_low": null,
+    "issue_size_cr": 22563.0,
+    "fresh_cr": 0.0,
+    "ofs_cr": 22563.0,
+    "post_issue_shares": null,
+    "post_issue_mcap_cr": 441787.0,
+    "open_date": null,
+    "close_date": "2026-09-18",
+    "lot_size": null
+  },
+  "fundamentals": {
+    "years": [
+      {
+        "label": "FY24",
+        "revenue_cr": 16400.0,
+        "ebitda_cr": 11200.0,
+        "pat_cr": 8300.0,
+        "cfo_cr": 9000.0
+      },
+      {
+        "label": "FY25",
+        "revenue_cr": 19200.0,
+        "ebitda_cr": 13300.0,
+        "pat_cr": 10500.0,
+        "cfo_cr": 11800.0
+      },
+      {
+        "label": "FY26",
+        "revenue_cr": 21000.0,
+        "ebitda_cr": 14600.0,
+        "pat_cr": 12000.0,
+        "cfo_cr": 13100.0
+      }
+    ],
+    "stub_period": null,
+    "net_worth_pre_cr": 34000.0,
+    "total_debt_pre_cr": 0.0,
+    "cash_pre_cr": 30000.0,
+    "total_assets_cr": null,
+    "capex_cr": null,
+    "working_capital_cr": null,
+    "debt_repayment_cr": null,
+    "gcp_cr": null,
+    "unidentified_acquisitions_cr": null,
+    "promoter_post_pct": null,
+    "no_identifiable_promoter": true,
+    "waca_18m_inr": null,
+    "waca_not_applicable": true,
+    "litigation_contingent_cr": 900.0,
+    "rpt_pct_revenue": null,
+    "auditor_qualification": false,
+    "auditor_resigned_24m": false,
+    "enforcement_action": false,
+    "wilful_defaulter": false,
+    "citations": {}
+  },
+  "valuation": {
+    "peers": [
+      {
+        "name": "Exchange peer A",
+        "pe": 40.0,
+        "ev_ebitda": null,
+        "pb": null,
+        "roe_pct": null,
+        "ev_sales": null,
+        "ltp": null,
+        "eps": null,
+        "bvps": null,
+        "source_page": null
+      },
+      {
+        "name": "Exchange peer B",
+        "pe": 38.0,
+        "ev_ebitda": null,
+        "pb": null,
+        "roe_pct": null,
+        "ev_sales": null,
+        "ltp": null,
+        "eps": null,
+        "bvps": null,
+        "source_page": null
+      },
+      {
+        "name": "Depository peer C",
+        "pe": 42.0,
+        "ev_ebitda": null,
+        "pb": null,
+        "roe_pct": null,
+        "ev_sales": null,
+        "ltp": null,
+        "eps": null,
+        "bvps": null,
+        "source_page": null
+      }
+    ],
+    "peer_table_page": null
+  },
+  "anchor": {
+    "has_anchor_portion": true,
+    "anchor_price": 1785.0,
+    "entries": [
+      {
+        "name": "SBI Mutual Fund A/C SBI Small Cap Fund",
+        "amount_cr": 1200.0,
+        "category": null,
+        "tier": null
+      },
+      {
+        "name": "HDFC Mutual Fund - HDFC Mid-Cap Opportunities",
+        "amount_cr": 900.0,
+        "category": null,
+        "tier": null
+      },
+      {
+        "name": "ICICI Prudential Mutual Fund - Smallcap",
+        "amount_cr": 720.0,
+        "category": null,
+        "tier": null
+      },
+      {
+        "name": "Nippon Life India Trustee Ltd - Growth Fund",
+        "amount_cr": 600.0,
+        "category": null,
+        "tier": null
+      },
+      {
+        "name": "Kotak Mahindra Trustee Co - Emerging Equity",
+        "amount_cr": 480.0,
+        "category": null,
+        "tier": null
+      },
+      {
+        "name": "Life Insurance Corporation of India",
+        "amount_cr": 360.0,
+        "category": null,
+        "tier": null
+      },
+      {
+        "name": "HDFC Life Insurance Company Limited",
+        "amount_cr": 240.0,
+        "category": null,
+        "tier": null
+      },
+      {
+        "name": "Government of Singapore",
+        "amount_cr": 600.0,
+        "category": null,
+        "tier": null
+      },
+      {
+        "name": "Smallcap World Fund Inc",
+        "amount_cr": 480.0,
+        "category": null,
+        "tier": null
+      },
+      {
+        "name": "Alpha Opportunities Fund PCC",
+        "amount_cr": 420.0,
+        "category": null,
+        "tier": null
+      }
+    ]
+  },
+  "subscription": {
+    "captured_at": "2026-09-18T15:05:00+05:30",
+    "source": "NSE",
+    "qib_x": 12.68,
+    "nii_x": 6.5,
+    "bnii_x": null,
+    "snii_x": null,
+    "retail_x": 2.5,
+    "total_x": 5.71,
+    "qib_d2_close_x": null
+  },
+  "macro": {
+    "as_of": "2026-09-17",
+    "nifty_close": 25400.0,
+    "nifty_dma50": 25450.0,
+    "nifty_dma200": 24850.0,
+    "nifty_5d_ret_pct": 0.2,
+    "india_vix": 14.0,
+    "midcap150_20d_ret_pct": 0.8,
+    "trailing_hit_rate": 0.7,
+    "trailing_n": 10,
+    "sector_trailing_listing_median_pct": null
+  },
+  "snapshot_type": "FINAL_D3_1515",
+  "decision_at": "2026-09-18T15:15:00+05:30"
+}

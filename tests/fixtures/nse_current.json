@@ -1,0 +1,32 @@
+[
+ {
+  "companyName": "Matangi Rubber Limited",
+  "issueEndDate": "03-Dec-2026",
+  "issuePrice": "Rs.163 to Rs.172",
+  "issueSize": "5093891",
+  "issueStartDate": "01-Dec-2026",
+  "orderEndDate": "2026-12-03 00:00:00",
+  "orderStartDate": "2026-12-01 00:00:00",
+  "segment": "Equity",
+  "series": "EQ",
+  "status": "Active",
+  "symbol": "MATANGI",
+  "category": "Total",
+  "noOfSharesOffered": "5093891.0",
+  "noOfTime": "127.93500783585671",
+  "noOfsharesBid": "6.51686985E8",
+  "srNo": "None"
+ },
+ {
+  "companyName": "AJ Pack SME Limited",
+  "issueEndDate": "04-Dec-2026",
+  "issuePrice": "Rs.50 to Rs.52",
+  "issueSize": "100000",
+  "issueStartDate": "02-Dec-2026",
+  "segment": "SME",
+  "series": "SME",
+  "status": "Active",
+  "symbol": "AJPACK",
+  "noOfTime": "12.1"
+ }
+]

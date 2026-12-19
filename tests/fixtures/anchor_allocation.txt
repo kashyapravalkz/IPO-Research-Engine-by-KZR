@@ -1,0 +1,8 @@
+ANCHOR INVESTOR ALLOCATION
+The Anchor Investor Allocation Price has been finalised at Rs. 200 per Equity Share.
+Sr. No. Name of Anchor Investor No. of Equity Shares allotted % of Anchor Portion Bid Amount (Rs.)
+1 SBI Mutual Fund - SBI Small Cap Fund 10,00,000 33.33 20,00,00,000
+2 HDFC Mutual Fund - HDFC Mid Cap Opportunities Fund 7,50,000 25.00 15,00,00,000
+3 Life Insurance Corporation of India 5,00,000 16.67 10,00,00,000
+4 Goldman Sachs (Singapore) Pte - ODI 7,50,000 25.00 15,00,00,000
+Total 30,00,000 100.00 60,00,00,000

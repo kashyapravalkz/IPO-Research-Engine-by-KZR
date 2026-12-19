@@ -1,0 +1,30 @@
+{
+ "data": [
+  {
+   "symbol": "MAHACOAL",
+   "companyName": "Maha Coal Limited",
+   "securityType": "Equity",
+   "priceRange": "Rs.100 to Rs.105",
+   "issuePrice": "105",
+   "ipoStartDate": "17-Nov-2026",
+   "ipoEndDate": "19-Nov-2026",
+   "listingDate": "24-Nov-2026"
+  },
+  {
+   "symbol": "SHREESIDHI",
+   "companyName": "Shree Sidhi SME",
+   "securityType": "SME",
+   "issuePrice": "40",
+   "ipoStartDate": "10-Nov-2026",
+   "ipoEndDate": "12-Nov-2026",
+   "listingDate": "17-Nov-2026"
+  },
+  {
+   "symbol": "OLDREIT",
+   "companyName": "Old REIT",
+   "securityType": "REIT",
+   "issuePrice": "100",
+   "listingDate": "20-Nov-2026"
+  }
+ ]
+}

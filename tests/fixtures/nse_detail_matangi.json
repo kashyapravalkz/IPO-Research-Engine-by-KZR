@@ -1,0 +1,106 @@
+{
+ "companyName": "MATANGI",
+ "metaInfo": {
+  "industry": "Rubber Products"
+ },
+ "bidDetails": [
+  {
+   "category": "Qualified Institutional Buyers(QIBs)",
+   "noOfSharesOffered": "1455395",
+   "noOfTime": "86.90",
+   "noOfsharesBid": "126475293",
+   "srNo": "1"
+  },
+  {
+   "category": "Total",
+   "noOfSharesOffered": "5093891",
+   "noOfTime": "127.94",
+   "noOfsharesBid": "651686985",
+   "srNo": null
+  }
+ ],
+ "issueInfo": {
+  "symbol": "MATANGI",
+  "dataList": [
+   {
+    "title": "Issue Size",
+    "value": "Fresh Issue of 50,58,139 Equity Shares aggregating up to Rs. 87.00 crore and Offer for Sale of 22,09,302 Equity Shares aggregating up to Rs. 38.00 crore"
+   },
+   {
+    "title": "Price Range",
+    "value": "Rs.163 to Rs.172"
+   },
+   {
+    "title": "Bid Lot",
+    "value": "87 Equity Shares and in multiples thereof"
+   },
+   {
+    "title": "Red Herring Prospectus",
+    "value": "<a href='https://nsearchives.nseindia.com/content/ipo/RHP_MATANGI.pdf'>Link</a>"
+   }
+  ]
+ },
+ "activeCat": {
+  "heading": null,
+  "symbol": null,
+  "updateTime": "Updated as on 03-Dec-2026 18:57:00",
+  "dataList": [
+   {
+    "srNo": "Sr.No.",
+    "category": "Category",
+    "noOfShareOffered": "No.of shares offered/reserved",
+    "noOfSharesBid": "No. of shares bid for",
+    "noOfTotalMeant": "No. of times of total meant for the category"
+   },
+   {
+    "srNo": "1",
+    "category": "Qualified Institutional Buyers(QIBs)",
+    "noOfShareOffered": "1455395",
+    "noOfSharesBid": "126475293",
+    "noOfTotalMeant": "86.9"
+   },
+   {
+    "srNo": "2",
+    "category": "Non Institutional Investors",
+    "noOfShareOffered": "1091546",
+    "noOfSharesBid": "220000000",
+    "noOfTotalMeant": "201.55"
+   },
+   {
+    "srNo": "2.1",
+    "category": "Bidding above ₹10 lakh",
+    "noOfShareOffered": "727697",
+    "noOfSharesBid": "160000000",
+    "noOfTotalMeant": "219.87"
+   },
+   {
+    "srNo": "2.2",
+    "category": "Bidding between ₹2 lakh and ₹10 lakh",
+    "noOfShareOffered": "363849",
+    "noOfSharesBid": "60000000",
+    "noOfTotalMeant": "164.9"
+   },
+   {
+    "srNo": "3",
+    "category": "Retail Individual Investors(RIIs)",
+    "noOfShareOffered": "2546950",
+    "noOfSharesBid": "300000000",
+    "noOfTotalMeant": "117.79"
+   },
+   {
+    "srNo": "4",
+    "category": "Employees",
+    "noOfShareOffered": "0",
+    "noOfSharesBid": "0",
+    "noOfTotalMeant": "0"
+   },
+   {
+    "srNo": null,
+    "category": "Total",
+    "noOfShareOffered": "5093891",
+    "noOfSharesBid": "651686985",
+    "noOfTotalMeant": "127.94"
+   }
+  ]
+ }
+}

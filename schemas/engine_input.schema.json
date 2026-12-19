@@ -1,0 +1,1057 @@
+{
+  "$defs": {
+    "AnchorBook": {
+      "additionalProperties": false,
+      "properties": {
+        "has_anchor_portion": {
+          "default": true,
+          "title": "Has Anchor Portion",
+          "type": "boolean"
+        },
+        "anchor_price": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Anchor Price"
+        },
+        "entries": {
+          "items": {
+            "$ref": "#/$defs/AnchorEntry"
+          },
+          "title": "Entries",
+          "type": "array"
+        }
+      },
+      "title": "AnchorBook",
+      "type": "object"
+    },
+    "AnchorCategory": {
+      "enum": [
+        "MF",
+        "INSURER",
+        "PENSION",
+        "FPI",
+        "SOVEREIGN",
+        "AIF",
+        "BANK",
+        "BODY_CORPORATE",
+        "OTHER"
+      ],
+      "title": "AnchorCategory",
+      "type": "string"
+    },
+    "AnchorEntry": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "amount_cr": {
+          "exclusiveMinimum": 0,
+          "title": "Amount Cr",
+          "type": "number"
+        },
+        "category": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AnchorCategory"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "tier": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AnchorTier"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "name",
+        "amount_cr"
+      ],
+      "title": "AnchorEntry",
+      "type": "object"
+    },
+    "AnchorTier": {
+      "enum": [
+        "T1",
+        "T2",
+        "T3",
+        "UNKNOWN"
+      ],
+      "title": "AnchorTier",
+      "type": "string"
+    },
+    "FinancialYear": {
+      "additionalProperties": false,
+      "properties": {
+        "label": {
+          "description": "e.g. FY24",
+          "minLength": 2,
+          "title": "Label",
+          "type": "string"
+        },
+        "revenue_cr": {
+          "title": "Revenue Cr",
+          "type": "number"
+        },
+        "ebitda_cr": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ebitda Cr"
+        },
+        "pat_cr": {
+          "title": "Pat Cr",
+          "type": "number"
+        },
+        "cfo_cr": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Cfo Cr"
+        }
+      },
+      "required": [
+        "label",
+        "revenue_cr",
+        "pat_cr"
+      ],
+      "title": "FinancialYear",
+      "type": "object"
+    },
+    "Fundamentals": {
+      "additionalProperties": false,
+      "description": "Raw RHP/Abridged-Prospectus numbers. The engine computes every ratio.",
+      "properties": {
+        "years": {
+          "description": "Full audited FYs, oldest -> latest",
+          "items": {
+            "$ref": "#/$defs/FinancialYear"
+          },
+          "maxItems": 5,
+          "minItems": 1,
+          "title": "Years",
+          "type": "array"
+        },
+        "stub_period": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/FinancialYear"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Informational only, never annualised"
+        },
+        "net_worth_pre_cr": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Net Worth Pre Cr"
+        },
+        "total_debt_pre_cr": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Total Debt Pre Cr"
+        },
+        "cash_pre_cr": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Cash Pre Cr"
+        },
+        "total_assets_cr": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Needed for BFSI ROA",
+          "title": "Total Assets Cr"
+        },
+        "capex_cr": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Capex Cr"
+        },
+        "working_capital_cr": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Working Capital Cr"
+        },
+        "debt_repayment_cr": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Debt Repayment Cr"
+        },
+        "gcp_cr": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Gcp Cr"
+        },
+        "unidentified_acquisitions_cr": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Unidentified Acquisitions Cr"
+        },
+        "promoter_post_pct": {
+          "anyOf": [
+            {
+              "maximum": 100,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Promoter Post Pct"
+        },
+        "no_identifiable_promoter": {
+          "default": false,
+          "title": "No Identifiable Promoter",
+          "type": "boolean"
+        },
+        "waca_18m_inr": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Weighted avg cost of acquisition, last 18m",
+          "title": "Waca 18M Inr"
+        },
+        "waca_not_applicable": {
+          "default": false,
+          "description": "RHP states no transactions in the window",
+          "title": "Waca Not Applicable",
+          "type": "boolean"
+        },
+        "litigation_contingent_cr": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Litigation Contingent Cr"
+        },
+        "rpt_pct_revenue": {
+          "anyOf": [
+            {
+              "maximum": 100,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rpt Pct Revenue"
+        },
+        "auditor_qualification": {
+          "default": false,
+          "title": "Auditor Qualification",
+          "type": "boolean"
+        },
+        "auditor_resigned_24m": {
+          "default": false,
+          "title": "Auditor Resigned 24M",
+          "type": "boolean"
+        },
+        "enforcement_action": {
+          "default": false,
+          "title": "Enforcement Action",
+          "type": "boolean"
+        },
+        "wilful_defaulter": {
+          "default": false,
+          "title": "Wilful Defaulter",
+          "type": "boolean"
+        },
+        "citations": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "description": "field -> RHP/abridged page number",
+          "title": "Citations",
+          "type": "object"
+        }
+      },
+      "required": [
+        "years"
+      ],
+      "title": "Fundamentals",
+      "type": "object"
+    },
+    "IssueInfo": {
+      "additionalProperties": false,
+      "properties": {
+        "ipo_id": {
+          "minLength": 1,
+          "title": "Ipo Id",
+          "type": "string"
+        },
+        "company": {
+          "minLength": 1,
+          "title": "Company",
+          "type": "string"
+        },
+        "segment": {
+          "const": "MAINBOARD",
+          "default": "MAINBOARD",
+          "title": "Segment",
+          "type": "string"
+        },
+        "route": {
+          "$ref": "#/$defs/Route",
+          "default": "REG_6_1"
+        },
+        "sector_class": {
+          "$ref": "#/$defs/SectorClass",
+          "default": "NON_FINANCIAL"
+        },
+        "sector": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sector"
+        },
+        "cap_price": {
+          "description": "Upper end of price band, INR/share",
+          "exclusiveMinimum": 0,
+          "title": "Cap Price",
+          "type": "number"
+        },
+        "price_band_low": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Price Band Low"
+        },
+        "issue_size_cr": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Required live; may be unknown in history",
+          "title": "Issue Size Cr"
+        },
+        "fresh_cr": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Fresh Cr"
+        },
+        "ofs_cr": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ofs Cr"
+        },
+        "post_issue_shares": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Fully diluted post-issue share count",
+          "title": "Post Issue Shares"
+        },
+        "post_issue_mcap_cr": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Used if share count is unknown",
+          "title": "Post Issue Mcap Cr"
+        },
+        "open_date": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Open Date"
+        },
+        "close_date": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Close Date"
+        },
+        "lot_size": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Lot Size"
+        }
+      },
+      "required": [
+        "ipo_id",
+        "company",
+        "cap_price"
+      ],
+      "title": "IssueInfo",
+      "type": "object"
+    },
+    "MacroSnapshot": {
+      "additionalProperties": false,
+      "description": "All values must be known BEFORE the decision (use T-1 closes).",
+      "properties": {
+        "as_of": {
+          "format": "date",
+          "title": "As Of",
+          "type": "string"
+        },
+        "nifty_close": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Nifty Close"
+        },
+        "nifty_dma50": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Nifty Dma50"
+        },
+        "nifty_dma200": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Nifty Dma200"
+        },
+        "nifty_5d_ret_pct": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Nifty 5D Ret Pct"
+        },
+        "india_vix": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "India Vix"
+        },
+        "midcap150_20d_ret_pct": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Midcap150 20D Ret Pct"
+        },
+        "trailing_hit_rate": {
+          "anyOf": [
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Last N mainboard opens >= issue",
+          "title": "Trailing Hit Rate"
+        },
+        "trailing_n": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Trailing N",
+          "type": "integer"
+        },
+        "sector_trailing_listing_median_pct": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sector Trailing Listing Median Pct"
+        }
+      },
+      "required": [
+        "as_of"
+      ],
+      "title": "MacroSnapshot",
+      "type": "object"
+    },
+    "Peer": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "pe": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Pe"
+        },
+        "ev_ebitda": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ev Ebitda"
+        },
+        "pb": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Pb"
+        },
+        "roe_pct": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Roe Pct"
+        },
+        "ev_sales": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ev Sales"
+        },
+        "ltp": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ltp"
+        },
+        "eps": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Eps"
+        },
+        "bvps": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Bvps"
+        },
+        "source_page": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Page"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "title": "Peer",
+      "type": "object"
+    },
+    "Route": {
+      "enum": [
+        "REG_6_1",
+        "REG_6_2"
+      ],
+      "title": "Route",
+      "type": "string"
+    },
+    "SectorClass": {
+      "enum": [
+        "NON_FINANCIAL",
+        "BFSI"
+      ],
+      "title": "SectorClass",
+      "type": "string"
+    },
+    "SnapshotType": {
+      "enum": [
+        "PRELIM",
+        "FINAL_D3_1515"
+      ],
+      "title": "SnapshotType",
+      "type": "string"
+    },
+    "SubscriptionSnapshot": {
+      "additionalProperties": false,
+      "properties": {
+        "captured_at": {
+          "format": "date-time",
+          "title": "Captured At",
+          "type": "string"
+        },
+        "source": {
+          "$ref": "#/$defs/SubscriptionSource"
+        },
+        "qib_x": {
+          "description": "QIB ex-anchor",
+          "minimum": 0,
+          "title": "Qib X",
+          "type": "number"
+        },
+        "nii_x": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Nii X"
+        },
+        "bnii_x": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "NII > INR 10 lakh",
+          "title": "Bnii X"
+        },
+        "snii_x": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "NII INR 2-10 lakh",
+          "title": "Snii X"
+        },
+        "retail_x": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Retail X"
+        },
+        "total_x": {
+          "minimum": 0,
+          "title": "Total X",
+          "type": "number"
+        },
+        "qib_d2_close_x": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Day-2 close QIB, for velocity",
+          "title": "Qib D2 Close X"
+        }
+      },
+      "required": [
+        "captured_at",
+        "source",
+        "qib_x",
+        "total_x"
+      ],
+      "title": "SubscriptionSnapshot",
+      "type": "object"
+    },
+    "SubscriptionSource": {
+      "enum": [
+        "NSE",
+        "BSE",
+        "MANUAL",
+        "HISTORICAL"
+      ],
+      "title": "SubscriptionSource",
+      "type": "string"
+    },
+    "Valuation": {
+      "additionalProperties": false,
+      "description": "peers=[] means the issuer genuinely has no listed peers (NO_PEER_ANCHOR).",
+      "properties": {
+        "peers": {
+          "items": {
+            "$ref": "#/$defs/Peer"
+          },
+          "title": "Peers",
+          "type": "array"
+        },
+        "peer_table_page": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Peer Table Page"
+        }
+      },
+      "title": "Valuation",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "issue": {
+      "$ref": "#/$defs/IssueInfo"
+    },
+    "fundamentals": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Fundamentals"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "valuation": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Valuation"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "anchor": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/AnchorBook"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "subscription": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/SubscriptionSnapshot"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "macro": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/MacroSnapshot"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "snapshot_type": {
+      "$ref": "#/$defs/SnapshotType"
+    },
+    "decision_at": {
+      "format": "date-time",
+      "title": "Decision At",
+      "type": "string"
+    }
+  },
+  "required": [
+    "issue",
+    "snapshot_type",
+    "decision_at"
+  ],
+  "title": "EngineInput",
+  "type": "object"
+}

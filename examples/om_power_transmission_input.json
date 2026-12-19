@@ -1,0 +1,144 @@
+{
+  "issue": {
+    "ipo_id": "OMPOWER-2026",
+    "company": "Om Power Transmission Ltd",
+    "segment": "MAINBOARD",
+    "route": "REG_6_1",
+    "sector_class": "NON_FINANCIAL",
+    "sector": null,
+    "cap_price": 175.0,
+    "price_band_low": null,
+    "issue_size_cr": 150.0,
+    "fresh_cr": 120.0,
+    "ofs_cr": 30.0,
+    "post_issue_shares": null,
+    "post_issue_mcap_cr": 700.0,
+    "open_date": null,
+    "close_date": "2026-04-09",
+    "lot_size": null
+  },
+  "fundamentals": {
+    "years": [
+      {
+        "label": "FY23",
+        "revenue_cr": 250.0,
+        "ebitda_cr": 30.0,
+        "pat_cr": 17.0,
+        "cfo_cr": 15.0
+      },
+      {
+        "label": "FY24",
+        "revenue_cr": 300.0,
+        "ebitda_cr": 38.0,
+        "pat_cr": 22.0,
+        "cfo_cr": 18.0
+      },
+      {
+        "label": "FY25",
+        "revenue_cr": 360.0,
+        "ebitda_cr": 46.0,
+        "pat_cr": 28.0,
+        "cfo_cr": 24.0
+      }
+    ],
+    "stub_period": null,
+    "net_worth_pre_cr": 160.0,
+    "total_debt_pre_cr": 60.0,
+    "cash_pre_cr": 10.0,
+    "total_assets_cr": null,
+    "capex_cr": 70.0,
+    "working_capital_cr": 40.0,
+    "debt_repayment_cr": null,
+    "gcp_cr": 10.0,
+    "unidentified_acquisitions_cr": null,
+    "promoter_post_pct": 68.0,
+    "no_identifiable_promoter": false,
+    "waca_18m_inr": 90.0,
+    "waca_not_applicable": false,
+    "litigation_contingent_cr": 4.0,
+    "rpt_pct_revenue": null,
+    "auditor_qualification": false,
+    "auditor_resigned_24m": false,
+    "enforcement_action": false,
+    "wilful_defaulter": false,
+    "citations": {}
+  },
+  "valuation": {
+    "peers": [
+      {
+        "name": "EPC peer A",
+        "pe": 30.0,
+        "ev_ebitda": 16.0,
+        "pb": null,
+        "roe_pct": null,
+        "ev_sales": null,
+        "ltp": null,
+        "eps": null,
+        "bvps": null,
+        "source_page": null
+      },
+      {
+        "name": "EPC peer B",
+        "pe": 28.0,
+        "ev_ebitda": 15.0,
+        "pb": null,
+        "roe_pct": null,
+        "ev_sales": null,
+        "ltp": null,
+        "eps": null,
+        "bvps": null,
+        "source_page": null
+      },
+      {
+        "name": "EPC peer C",
+        "pe": 34.0,
+        "ev_ebitda": 18.0,
+        "pb": null,
+        "roe_pct": null,
+        "ev_sales": null,
+        "ltp": null,
+        "eps": null,
+        "bvps": null,
+        "source_page": null
+      }
+    ],
+    "peer_table_page": null
+  },
+  "anchor": {
+    "has_anchor_portion": true,
+    "anchor_price": 175.0,
+    "entries": [
+      {
+        "name": "Single Foreign Anchor Entity",
+        "amount_cr": 45.0,
+        "category": "FPI",
+        "tier": null
+      }
+    ]
+  },
+  "subscription": {
+    "captured_at": "2026-04-09T15:05:00+05:30",
+    "source": "NSE",
+    "qib_x": 60.0,
+    "nii_x": 70.0,
+    "bnii_x": null,
+    "snii_x": null,
+    "retail_x": 30.0,
+    "total_x": 55.0,
+    "qib_d2_close_x": null
+  },
+  "macro": {
+    "as_of": "2026-04-08",
+    "nifty_close": 23500.0,
+    "nifty_dma50": 23300.0,
+    "nifty_dma200": 23400.0,
+    "nifty_5d_ret_pct": 0.5,
+    "india_vix": 14.5,
+    "midcap150_20d_ret_pct": 1.0,
+    "trailing_hit_rate": 0.6,
+    "trailing_n": 10,
+    "sector_trailing_listing_median_pct": null
+  },
+  "snapshot_type": "FINAL_D3_1515",
+  "decision_at": "2026-04-09T15:15:00+05:30"
+}

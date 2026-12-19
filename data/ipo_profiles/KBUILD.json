@@ -1,0 +1,416 @@
+{
+  "symbol": "KBUILD",
+  "company": "Krishna Buildspace Limited",
+  "auto": {
+    "documents_status": {
+      "anchor": {
+        "url": "https://nsearchives.nseindia.com/content/ipo/PREANCHOR_PARAMETERS_KBUILD.zip",
+        "ok": false,
+        "entries": 0,
+        "note": "no allottee rows matched shares x price",
+        "at": "2026-12-18T19:20:56+05:30"
+      },
+      "rhp": {
+        "url": "https://nsearchives.nseindia.com/content/ipo/RHP_KBUILD.zip",
+        "via": "NSE",
+        "ok": true,
+        "fields": {
+          "document": "OK",
+          "issue_structure": "OK",
+          "peers": "OK",
+          "eps": "ROW_NOT_FOUND",
+          "financials": "OK",
+          "market_cap": "SECTION_NOT_FOUND",
+          "anchor": "ROW_NOT_FOUND"
+        },
+        "problems": [
+          {
+            "field": "financials",
+            "code": "OK",
+            "detail": "revenue taken from 'Total income' (no 'Revenue from operations' row)"
+          },
+          {
+            "field": "financials",
+            "code": "OK",
+            "detail": "revenue taken from 'Total income' (no 'Revenue from operations' row)"
+          },
+          {
+            "field": "financials",
+            "code": "OK",
+            "detail": "revenue taken from 'Total income' (no 'Revenue from operations' row)"
+          },
+          {
+            "field": "financials",
+            "code": "OK",
+            "detail": "revenue taken from 'Total income' (no 'Revenue from operations' row)"
+          },
+          {
+            "field": "financials",
+            "code": "OK",
+            "detail": "revenue taken from 'Total income' (no 'Revenue from operations' row)"
+          },
+          {
+            "field": "financials",
+            "code": "OK",
+            "detail": "revenue taken from 'Total income' (no 'Revenue from operations' row)"
+          },
+          {
+            "field": "financials",
+            "code": "OK",
+            "detail": "revenue taken from 'Total income' (no 'Revenue from operations' row)"
+          },
+          {
+            "field": "financials",
+            "code": "OK",
+            "detail": "revenue taken from 'Total income' (no 'Revenue from operations' row)"
+          },
+          {
+            "field": "financials",
+            "code": "OK",
+            "detail": "revenue taken from 'Total income' (no 'Revenue from operations' row)"
+          },
+          {
+            "field": "financials",
+            "code": "OK",
+            "detail": "revenue taken from 'Total income' (no 'Revenue from operations' row)"
+          },
+          {
+            "field": "financials",
+            "code": "OK",
+            "detail": "revenue taken from 'Total income' (no 'Revenue from operations' row)"
+          },
+          {
+            "field": "financials",
+            "code": "OK",
+            "detail": "revenue taken from 'Total income' (no 'Revenue from operations' row)"
+          },
+          {
+            "field": "financials",
+            "code": "OK",
+            "detail": "revenue taken from 'Total income' (no 'Revenue from operations' row)"
+          },
+          {
+            "field": "financials",
+            "code": "OK",
+            "detail": "revenue taken from 'Total income' (no 'Revenue from operations' row)"
+          },
+          {
+            "field": "financials",
+            "code": "OK",
+            "detail": "revenue taken from 'Total income' (no 'Revenue from operations' row)"
+          },
+          {
+            "field": "financials",
+            "code": "OK",
+            "detail": "revenue taken from 'Total income' (no 'Revenue from operations' row)"
+          },
+          {
+            "field": "eps",
+            "code": "ROW_NOT_FOUND",
+            "detail": "no Basic EPS in 'Basis for Offer Price' or the restated summary"
+          },
+          {
+            "field": "financials",
+            "code": "OK",
+            "detail": "7 year(s), consolidated, unit million"
+          },
+          {
+            "field": "market_cap",
+            "code": "SECTION_NOT_FOUND",
+            "detail": "no 'market capitalisation at the upper end' sentence"
+          },
+          {
+            "field": "anchor",
+            "code": "ROW_NOT_FOUND",
+            "detail": "no allottee rows matched shares x price"
+          }
+        ],
+        "parsed": [
+          "financials",
+          "issue_structure",
+          "peers"
+        ],
+        "reason": "Partly read. Eps: row not found (no Basic EPS in 'Basis for Offer Price' or the restated summary); Market cap: section not found (no 'market capitalisation at the upper end' sentence); Anchor: row not found (no allottee rows matched shares x price).",
+        "note": "Partly read. Eps: row not found (no Basic EPS in 'Basis for Offer Price' or the restated summary); Market cap: section not found (no 'market capitalisation at the upper end' sentence); Anchor: row not found (no allottee rows matched shares x price).",
+        "attempts": [
+          {
+            "url": "https://nsearchives.nseindia.com/content/ipo/RHP_KBUILD.zip",
+            "result": "ok"
+          }
+        ],
+        "text": {
+          "pages_read": 609,
+          "chars": 2208956,
+          "ocr": false,
+          "bytes": 12206973
+        },
+        "at": "2026-12-18T19:20:56+05:30"
+      }
+    },
+    "rhp_url": "https://nsearchives.nseindia.com/content/ipo/RHP_KBUILD.zip",
+    "lot_size": 110,
+    "price_low": 129.0,
+    "price_high": 136.0,
+    "open_date": "2026-12-22",
+    "close_date": "2026-12-24",
+    "status": "UPCOMING",
+    "documents": [
+      {
+        "title": "Ratios / Basis of Issue Price",
+        "url": "https://nsearchives.nseindia.com/content/ipo/RATIOS_KBUILD.zip"
+      },
+      {
+        "title": "Red Herring Prospectus",
+        "url": "https://nsearchives.nseindia.com/content/ipo/RHP_KBUILD.zip"
+      },
+      {
+        "title": "Bidding Centers",
+        "url": "https://nsearchives.nseindia.com/content/ipo/BIDDING_CENTERS_KBUILD.zip"
+      },
+      {
+        "title": "Sample Application Forms",
+        "url": "https://nsearchives.nseindia.com/content/ipo/FORMS_KBUILD.zip"
+      },
+      {
+        "title": "Security Parameters (Pre Anchor)",
+        "url": "https://nsearchives.nseindia.com/content/ipo/PREANCHOR_PARAMETERS_KBUILD.zip"
+      },
+      {
+        "title": "Processing of ASBA Applications",
+        "url": "https://archives.nseindia.com/content/circulars/IPO53197.pdf"
+      }
+    ],
+    "fetched_at": "2026-12-19T18:58:10+05:30"
+  },
+  "updated_at": "2026-12-19T18:58:10+05:30",
+  "rhp": {
+    "fundamentals": {
+      "years": [
+        {
+          "label": "Y2",
+          "revenue_cr": 9.932,
+          "ebitda_cr": null,
+          "pat_cr": 0.818,
+          "cfo_cr": null
+        },
+        {
+          "label": "Y3",
+          "revenue_cr": 183.287,
+          "ebitda_cr": null,
+          "pat_cr": 15.101,
+          "cfo_cr": null
+        },
+        {
+          "label": "Y4",
+          "revenue_cr": 9.958,
+          "ebitda_cr": null,
+          "pat_cr": 0.976,
+          "cfo_cr": null
+        },
+        {
+          "label": "Y5",
+          "revenue_cr": 255.814,
+          "ebitda_cr": null,
+          "pat_cr": 25.078,
+          "cfo_cr": null
+        },
+        {
+          "label": "Y6",
+          "revenue_cr": 9.932,
+          "ebitda_cr": null,
+          "pat_cr": 0.88,
+          "cfo_cr": null
+        }
+      ],
+      "stub_period": null,
+      "net_worth_pre_cr": null,
+      "total_debt_pre_cr": null,
+      "cash_pre_cr": null,
+      "total_assets_cr": null,
+      "capex_cr": null,
+      "working_capital_cr": null,
+      "debt_repayment_cr": null,
+      "gcp_cr": null,
+      "unidentified_acquisitions_cr": null,
+      "promoter_post_pct": null,
+      "no_identifiable_promoter": false,
+      "waca_18m_inr": null,
+      "waca_not_applicable": false,
+      "litigation_contingent_cr": null,
+      "rpt_pct_revenue": null,
+      "auditor_qualification": false,
+      "auditor_resigned_24m": false,
+      "enforcement_action": false,
+      "wilful_defaulter": false,
+      "citations": {}
+    },
+    "valuation": {
+      "peers": [
+        {
+          "name": "Industry P/E (lowest)",
+          "pe": 9.15,
+          "ev_ebitda": null,
+          "pb": null,
+          "roe_pct": null,
+          "ev_sales": null,
+          "ltp": null,
+          "eps": null,
+          "bvps": null,
+          "source_page": null
+        },
+        {
+          "name": "Industry P/E (average)",
+          "pe": 194.48,
+          "ev_ebitda": null,
+          "pb": null,
+          "roe_pct": null,
+          "ev_sales": null,
+          "ltp": null,
+          "eps": null,
+          "bvps": null,
+          "source_page": null
+        }
+      ],
+      "peer_table_page": null
+    },
+    "source": "auto_parser",
+    "saved_at": "2026-12-18T19:20:56+05:30"
+  },
+  "rhp_summary": {
+    "issue": {
+      "fresh_cr": 122.4,
+      "ofs_cr": 12.24,
+      "total_cr": 134.64,
+      "source": "RHP cover page",
+      "fresh_pct": 90.9
+    },
+    "financials": [
+      {
+        "year": "Y2",
+        "revenue_cr": 9.932,
+        "ebitda_cr": null,
+        "pat_cr": 0.818
+      },
+      {
+        "year": "Y3",
+        "revenue_cr": 183.287,
+        "ebitda_cr": null,
+        "pat_cr": 15.101
+      },
+      {
+        "year": "Y4",
+        "revenue_cr": 9.958,
+        "ebitda_cr": null,
+        "pat_cr": 0.976
+      },
+      {
+        "year": "Y5",
+        "revenue_cr": 255.814,
+        "ebitda_cr": null,
+        "pat_cr": 25.078
+      },
+      {
+        "year": "Y6",
+        "revenue_cr": 9.932,
+        "ebitda_cr": null,
+        "pat_cr": 0.88
+      }
+    ],
+    "financials_parsed": [
+      {
+        "year": "Y-1",
+        "revenue_cr": 9.961,
+        "ebitda_cr": null,
+        "pat_cr": 0.654,
+        "eps": null
+      },
+      {
+        "year": "Y-2",
+        "revenue_cr": 172.083,
+        "ebitda_cr": null,
+        "pat_cr": 11.3,
+        "eps": null
+      },
+      {
+        "year": "Y-3",
+        "revenue_cr": 9.932,
+        "ebitda_cr": null,
+        "pat_cr": 0.818,
+        "eps": null
+      },
+      {
+        "year": "Y-4",
+        "revenue_cr": 183.287,
+        "ebitda_cr": null,
+        "pat_cr": 15.101,
+        "eps": null
+      },
+      {
+        "year": "Y-5",
+        "revenue_cr": 9.958,
+        "ebitda_cr": null,
+        "pat_cr": 0.976,
+        "eps": null
+      },
+      {
+        "year": "Y-6",
+        "revenue_cr": 255.814,
+        "ebitda_cr": null,
+        "pat_cr": 25.078,
+        "eps": null
+      },
+      {
+        "year": "Y-7",
+        "revenue_cr": 9.932,
+        "ebitda_cr": null,
+        "pat_cr": 0.88,
+        "eps": null
+      }
+    ],
+    "eps_basic": null,
+    "eps_year": null,
+    "pe_at_upper_band": null,
+    "pe_stated": null,
+    "peer_pe": [
+      {
+        "name": "Industry P/E (lowest)",
+        "pe": 9.15
+      },
+      {
+        "name": "Industry P/E (average)",
+        "pe": 194.48
+      }
+    ],
+    "peer_median_pe": 101.81,
+    "post_issue_mcap_cr": null,
+    "anchor": null,
+    "checks": [
+      {
+        "check": "At least one full year of restated results",
+        "ok": true,
+        "detail": "5 year(s)"
+      },
+      {
+        "check": "Revenue is positive in every year",
+        "ok": true,
+        "detail": "revenue of every year"
+      }
+    ],
+    "fields": {
+      "document": "OK",
+      "issue_structure": "OK",
+      "peers": "OK",
+      "eps": "ROW_NOT_FOUND",
+      "financials": "OK",
+      "market_cap": "SECTION_NOT_FOUND",
+      "anchor": "ROW_NOT_FOUND"
+    },
+    "reason": "Partly read. Eps: row not found (no Basic EPS in 'Basis for Offer Price' or the restated summary); Market cap: section not found (no 'market capitalisation at the upper end' sentence); Anchor: row not found (no allottee rows matched shares x price).",
+    "sources": {
+      "anchor": "https://nsearchives.nseindia.com/content/ipo/PREANCHOR_PARAMETERS_KBUILD.zip",
+      "rhp": "https://nsearchives.nseindia.com/content/ipo/RHP_KBUILD.zip"
+    },
+    "engine_source": "auto_parser",
+    "parsed_at": "2026-12-18T19:20:56+05:30"
+  }
+}
